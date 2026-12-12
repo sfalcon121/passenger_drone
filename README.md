@@ -56,6 +56,13 @@ To keep the pro bono intent clear:
 - **Safety first.** Any build should begin with uncrewed, tethered, or ground testing only.
   Passenger flight is outside the project's intent and is not supported by this reference design.
 
+**Why the target is so far below a commercial estimate.** Doc 17 prices a prototype at
+$2.6M–$7.2M, but that figure uses commercial rates: parts bought new from suppliers who build in
+margin, overhead and certification cost, plus paid assembly labor. The challenge is to work
+around that cost structure. That means building from enthusiast-made parts, surplus and
+salvaged components, shared tooling, and volunteer time, not reproducing a for-profit production
+line. Builders are encouraged to document which line items they beat, and how.
+
 The $65,000 target is an aspiration for raw-material cost only. It does not include
 certification, engineering review, hangar, insurance, test equipment, travel, or labor.
 

@@ -21,6 +21,9 @@ What the cost numbers are, and aren't:
   (a new 600 kW turbine is $0.5–1M; the V8 system $0.1–0.2M) and the **eight 7 m rotors**.
 - **Not included:** engineering, ground and flight testing to fly the prototype (**$8–25M**),
   and a full FAA certification program (**~$300M–1B**, the order seen in public eVTOL programs).
+- **These are commercial-rate figures.** The project's community build challenge (README)
+  targets under $65,000 in raw materials by avoiding that cost structure: enthusiast-built
+  parts, surplus and salvaged components, shared tools and volunteer labor.
 - **Cheapest ways down:** an overhauled (not new) turboshaft, buying rotor blades from an
   existing helicopter supplier instead of custom tooling, and a sub-scale demonstrator first
   (doc 08) to retire risk before spending on full-scale hardware.
