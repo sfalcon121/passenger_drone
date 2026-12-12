@@ -73,5 +73,19 @@ report updates. Python 3.10+, no dependencies.
 
 ## AI assistance
 
-The local `drone` model (llama-swap) reviewed the sizing assumptions and red-teamed the
-hazard list. Accepted and rejected points are recorded in docs 03 and 05.
+A locally hosted model reviewed the sizing assumptions and red-teamed the hazard list.
+Accepted and rejected points are recorded in docs 03 and 05.
+
+## Contact and contributions
+
+- **Questions, feedback, corrections:** open an issue on this repository. That's the way to
+  reach the author.
+- **Changes:** this repository is maintained by its author only and doesn't accept pull
+  requests. If you spot an error, please describe it in an issue instead.
+- You're free to fork and build on it under the license below.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE). Provided "as is", without warranty of any kind.
+This is a conceptual design; nothing here is flight-qualified, and no one should fly in
+anything built from it.
