@@ -10,20 +10,21 @@ design can go before licensed engineering, testing and the FAA take over.
 
 **Primary design** (chosen as the most robust: sturdy, low maintenance, safest; doc 15): a 4-arm aircraft with
 **two stacked, co-rotating, 7.0 m variable-pitch rotors per arm** (8 motors) and a
-**series-hybrid** powertrain with a **600 shp-class turboshaft generator**. It closes at
-**MTOW ≈ 3,172 kg (6,994 lb)** and carries **1,400 lb 500 km into a 25 kt headwind** (770 km
+**series-hybrid** powertrain: a **600 kW turbogenerator with two generators**, 8 isolated
+battery modules and amphibious float gear (doc 16). It closes at **MTOW ≈ 3,582 kg (7,897 lb)**
+and carries **1,400 lb 500 km into a 25 kt headwind** (772 km
 in still air) at 162 km/h, with a 14.3 m footprint and every requested safety system. The
-generator loafs at ~60 % in cruise. That reserve gives ~28 min continuous hover, 10 m/s
+generator loafs at ~49 % in cruise. That reserve gives unlimited hover on the generator alone, 13 m/s
 climb, a 3,200 m hot-day hover ceiling and
 fully electric quiet takeoffs and landings. It survives any single motor failure, any two on
 different arms, a generator failure and a battery-string failure. **It can't survive losing
 both motors on the same arm.** No 4-arm layout can; that needs design segregation plus the
 parachutes, or a 6-arm layout. The **budget alternative** swaps in a 600 hp marine-duty V8
-generator on the same rotor layout (3,708 kg, 757 km). Battery-only reaches ~50 km.
+generator on the same rotor layout (3,853 kg, 754 km). Battery-only reaches ~47 km.
 AUTO mode uses the wind: it picks the cruise altitude with the best winds aloft.
 
 The **efficiency alternative** is a winged VTOL version (doc 14: tandem wings, boom-mounted
-lift rotors, twin pushers). It uses 36 % less fuel and cruises at ~200 km/h, at the cost of
+lift rotors, twin pushers). It uses 43 % less fuel and cruises at ~200 km/h, at the cost of
 weight, hover time, complexity and higher design risk.
 
 ## Layout
@@ -46,6 +47,7 @@ docs/
   13_wind_energy.md          using the wind: what works (altitude, rising air) and what doesn't
   14_tandem_quadplane.md     efficiency alternative: tandem-wing quadplane
   15_design_selection.md     why the primary is primary: robustness scorecard and ranking rule
+  16_borrowed_ideas.md       eight ideas adopted from other aircraft and research, with sources
   generated/analysis_report.md   all numbers (regenerate, don't edit)
 pdrone/                      Python, standard library only
   config.py        every assumption, in one place
@@ -66,7 +68,7 @@ pdrone/                      Python, standard library only
 tools/run_analysis.py        regenerates docs/generated/analysis_report.md
 tools/lever_studies.py       regenerates docs/generated/lever_studies.md
 tools/quadplane_study.py     regenerates docs/generated/quadplane_study.md
-tests/                       67 unit tests
+tests/                       72 unit tests
 ```
 
 ## Use

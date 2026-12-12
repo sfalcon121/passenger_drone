@@ -32,6 +32,14 @@ def geometry(d: Design) -> Geometry:
     return Geometry(arm, 2 * arm * math.cos(math.radians(45)) + r.diameter_m, math.pi * radius ** 2)
 
 
+def drag_area(d: Design) -> float:
+    """Equivalent flat-plate drag area including the landing gear type."""
+    f = d.eff.flat_plate_area_m2
+    if d.frac.gear_type == "amphibious_floats":
+        f += d.frac.float_gear_drag_m2
+    return f
+
+
 def hover_power_shaft(d: Design, weight_n: float, lifting_arms: float | None = None) -> float:
     r = d.rotors
     n = lifting_arms or r.n_arms
@@ -45,7 +53,7 @@ def forward_power_shaft(d: Design, weight_n: float, V: float) -> float:
     r, rho = d.rotors, d.mission.rho
     A = geometry(d).disk_area_per_arm_m2
     n = r.n_arms
-    drag = 0.5 * rho * V ** 2 * d.eff.flat_plate_area_m2
+    drag = 0.5 * rho * V ** 2 * drag_area(d)
     T = math.hypot(weight_n, drag) / n
     tilt = math.atan2(drag, weight_n)
     vh2 = T / (2 * rho * A)
@@ -144,7 +152,9 @@ def size(d: Design, mtow_guess: float = 3000.0, max_mtow: float = 25000.0) -> Si
             if h.genset_basis == "hover":
                 p_gen = max(p_gen, 1.05 * p_hover)
             p_gen = max(p_gen, h.genset_fixed_kw * 1000)
-            masses["genset"] = p_gen / 1000 / h.genset_kw_per_kg + h.engine_derate_mass_kg
+            masses["genset"] = (p_gen / 1000 / h.genset_kw_per_kg
+                                * (h.dual_generator_mass_factor if h.n_generators > 1 else 1.0)
+                                + h.engine_derate_mass_kg)
             e_fuel = (e_mission + e_reserve) / 1000          # kWh electrical from fuel (conservative)
             masses["fuel_and_tank"] = e_fuel * h.fuel_kg_per_kwh_e * h.tank_factor
             e_batt = (p_cruise * h.battery_only_cruise_min / 60 + p_hover * h.battery_only_hover_s / 3600) / 1000
@@ -159,10 +169,14 @@ def size(d: Design, mtow_guess: float = 3000.0, max_mtow: float = 25000.0) -> Si
             masses["battery"] = max(e_batt / usable_per_kg,
                                     p_batt / 1000 / b.max_c_rate / (b.specific_energy_whkg / 1000))
 
+        masses["battery"] *= 1 + (d.battery.module_overhead if d.battery.n_strings > 2 else 0.0)
         masses["payload"] = m.payload_kg
         masses["motors_inverters"] = n_rotors * p_motor_cont / 1000 / eq.motor_kw_per_kg
         masses["structure"] = fr.structure * mtow
-        masses["landing_gear_wheels"] = fr.landing_gear_wheels * mtow + eq.taxi_motors_kg
+        if fr.gear_type == "amphibious_floats":
+            masses["landing_gear_wheels"] = fr.amphibious_gear_frac * mtow + eq.taxi_motors_kg
+        else:
+            masses["landing_gear_wheels"] = fr.landing_gear_wheels * mtow + eq.taxi_motors_kg
         masses["hv_wiring"] = fr.hv_wiring * mtow
         masses["avionics_fcs"] = eq.avionics_fcs_kg
         masses["collision_sensors"] = eq.collision_sensors_kg
@@ -172,7 +186,7 @@ def size(d: Design, mtow_guess: float = 3000.0, max_mtow: float = 25000.0) -> Si
                                       + eq.fire_battery_bay_kg)
         masses["parachutes"] = eq.n_parachutes * (eq.parachute_fixed_kg + eq.parachute_mtow_fraction * mtow)
         float_vol = mtow * eq.flotation_margin / 1025.0
-        masses["flotation"] = float_vol * eq.flotation_kg_per_m3
+        masses["flotation"] = 0.0 if fr.gear_type == "amphibious_floats" else float_vol * eq.flotation_kg_per_m3
         masses["solar"] = eq.solar_area_m2 * eq.solar_kg_per_m2 + eq.solar_mppt_kg
 
         new = sum(masses.values())

@@ -147,12 +147,16 @@ def capabilities(d: Design, r: SizingResult) -> Capabilities:
                  f"at {v_e * 3.6:.0f} km/h; {climb_rate_mps(d, mtow, gen, v_e):.1f} m/s on genset alone"))
     keep = hover_power_shaft(d, W) / eta / 1000 * 120 / 3600
     he = hover_endurance_min(d, r, mtow, keep)
-    rows.append(("Continuous hover at MTOW", "unlimited" if math.isinf(he) else f"{he:.1f} min",
-                 f"genset {gen:.0f} kW < hover {r.powers_kw['hover']:.0f} kW: battery covers the gap; "
-                 "2-min genset-out landing kept"))
+    if math.isinf(he):
+        rows.append(("Continuous hover at MTOW", "unlimited",
+                     f"genset {gen:.0f} kW ≥ hover {r.powers_kw['hover']:.0f} kW: hovers on the generator alone"))
+    else:
+        rows.append(("Continuous hover at MTOW", f"{he:.1f} min",
+                     f"genset {gen:.0f} kW < hover {r.powers_kw['hover']:.0f} kW: battery covers the gap; "
+                     "2-min genset-out landing kept"))
     for label, dT in (("ISA", 0.0), ("ISA+20 °C (hot day)", 20.0)):
         hc = hover_ceiling_m(d, r, mtow, dT)
-        rows.append((f"Hover ceiling OGE at MTOW, {label}", f"{hc:,.0f} m ({hc * 3.281:,.0f} ft)", "genset + battery continuous; time-limited like all hover"))
+        rows.append((f"Hover ceiling OGE at MTOW, {label}", f"{hc:,.0f} m ({hc * 3.281:,.0f} ft)", "power-limited; blade stall at altitude not modelled"))
     rows.append(("Max hold-position wind", "≈ 87 kt (quasi-steady)", "see wind section; gusts need HQ sim"))
     rows.append(("Two-motor failure (different arms)", "controlled hover and landing",
                  "24/24 cases; motors at emergency rating"))
@@ -162,8 +166,13 @@ def capabilities(d: Design, r: SizingResult) -> Capabilities:
                  f"min margin {sim.min_genset_out_margin_kwh:.1f} kWh over the 500 km mission (simulated)"))
     ns = d.battery.n_strings
     one_string_kw = gen + r.powers_kw["battery_peak"] * (ns - 1) / ns
-    rows.append(("Battery string failure", "continue and land vertically" if one_string_kw >= r.powers_kw["hover"] else "NOT hover-capable",
-                 f"genset {gen:.0f} kW + remaining {ns - 1} of {ns} strings = {one_string_kw:.0f} kW vs hover {r.powers_kw['hover']:.0f} kW"))
+    rows.append(("Battery module failure", "continue and land vertically" if one_string_kw >= r.powers_kw["hover"] else "NOT hover-capable",
+                 f"genset {gen:.0f} kW + remaining {ns - 1} of {ns} modules = {one_string_kw:.0f} kW vs hover {r.powers_kw['hover']:.0f} kW"))
+    ng = d.hybrid.n_generators
+    if ng > 1:
+        half = gen * (ng - 1) / ng
+        rows.append(("One of two generators fails", "continue the mission" if half >= r.powers_kw["cruise"] else "divert",
+                     f"remaining generator {half:.0f} kW vs cruise {r.powers_kw['cruise']:.0f} kW; battery covers hover peaks"))
     rows.append(("Payload", "4 seats, 1,400 lb (635 kg)", ""))
     rows.append(("Footprint / rotor diameter", f"{r.info['footprint_m']:.1f} m square / {d.rotors.diameter_m} m", ""))
 

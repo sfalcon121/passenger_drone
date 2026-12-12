@@ -42,7 +42,11 @@ class TestQuadplane(unittest.TestCase):
         self.assertTrue(all(c.passed for c in res))
 
     def test_small_lift_rotors_do_not_close(self):
-        self.assertFalse(size_quadplane(default_quadplane(diameter_m=5.0)).closed)
+        self.assertFalse(size_quadplane(default_quadplane(diameter_m=4.0)).closed)
+
+    def test_front_wing_stalls_first(self):
+        from pdrone.quadplane import stall_order
+        self.assertEqual(stall_order(self.q), "front")
 
     def test_heavier_wing_costs_weight(self):
         r2 = size_quadplane(replace(self.q, wing=replace(self.q.wing, kg_per_m2=13.0)))

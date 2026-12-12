@@ -132,6 +132,52 @@ class PropulsionRegistry:
         return {p for p in self.positions if p not in self.units or not self.units[p].telemetry().healthy}
 
 
+# ------------------------------------------------------ battery modules (idea 5)
+
+@dataclass(frozen=True)
+class BatteryModuleSpec:
+    model: str
+    icd_version: str
+    energy_kwh: float
+    mass_kg: float
+    peak_power_kw: float              # short-time (< 60 s)
+    voltage_range_v: tuple[float, float]
+    has_internal_fire_barrier: bool = True
+    has_vent_port: bool = True        # thermal-runaway gases ducted overboard
+    swap_minutes: float = 10.0
+
+
+@dataclass
+class ModuleRequirement:
+    icd_major: str
+    min_energy_kwh: float
+    min_peak_power_kw: float
+    max_mass_kg: float = 50.0         # two-person handling
+    bus_voltage_v: tuple[float, float] = (600.0, 900.0)
+    max_swap_minutes: float = 15.0
+
+
+def check_battery_module(spec: BatteryModuleSpec, req: ModuleRequirement) -> list[str]:
+    """Empty list = the module may be installed in any of the 8 bays."""
+    problems = []
+    if spec.icd_version.split(".")[0] != req.icd_major:
+        problems.append(f"ICD {spec.icd_version} incompatible with airframe ICD {req.icd_major}.x")
+    if spec.energy_kwh < req.min_energy_kwh:
+        problems.append(f"energy {spec.energy_kwh:.1f} kWh < {req.min_energy_kwh:.1f} kWh")
+    if spec.peak_power_kw < req.min_peak_power_kw:
+        problems.append(f"peak power {spec.peak_power_kw:.0f} kW < {req.min_peak_power_kw:.0f} kW")
+    if spec.mass_kg > req.max_mass_kg:
+        problems.append(f"mass {spec.mass_kg:.0f} kg > {req.max_mass_kg:.0f} kg two-person limit")
+    lo, hi = req.bus_voltage_v
+    if spec.voltage_range_v[0] > lo or spec.voltage_range_v[1] < hi:
+        problems.append("voltage range does not cover airframe HV bus")
+    if not (spec.has_internal_fire_barrier and spec.has_vent_port):
+        problems.append("module lacks thermal-runaway barrier or overboard vent")
+    if spec.swap_minutes > req.max_swap_minutes:
+        problems.append(f"swap time {spec.swap_minutes:.0f} min > {req.max_swap_minutes:.0f} min")
+    return problems
+
+
 # ------------------------------------------------------ flight control
 
 @dataclass

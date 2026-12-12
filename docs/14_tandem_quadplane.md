@@ -32,7 +32,7 @@ Model: `pdrone/quadplane.py`. Numbers: `docs/generated/quadplane_study.md` (rege
   wing and one behind the rear wing on each boom. In cruise the rotors stop and lock fore-aft
   to cut drag.
 - **Two electric pushers** at the rear-wing/boom junctions. Either one alone can hold cruise.
-- **Same systems as the multicopter:** series hybrid, 2 battery strings, triplex fly-by-wire,
+- **Same systems as the multicopter:** series hybrid (600 kW, 2 generators), 8 battery modules, triplex fly-by-wire,
   2 parachutes, floats, 2 fire bottles per motor (10 motors), collision avoidance, wheels,
   three flight modes.
 
@@ -57,33 +57,34 @@ freedom-to-operate search: Joby, Archer, Wisk, Beta and others hold many eVTOL p
 
 | | Wingless multicopter | Tandem-wing quadplane |
 |---|---|---|
-| Takeoff weight | **3,172 kg** | 3,505 kg |
-| Fuel for the mission | 486 kg | **309 kg (−36 %)** |
-| Cruise speed | 162 km/h | **199 km/h** |
-| Engine load in cruise | 60 % | **47 %** |
-| Cruise lift-to-drag | 6.2 | **12.6** |
-| Continuous hover | **28 min** | 10 min |
-| Climb at full weight | **10.4 m/s** | 5.7 m/s |
-| Range, design tanks, still air / 25 kt | **770** / **550 km** | 689 / 519 km |
+| Takeoff weight | **3,582 kg** | 3,613 kg |
+| Fuel for the mission | 561 kg | **318 kg (−43 %)** |
+| Cruise speed | 162 km/h | **201 km/h** |
+| Engine load in cruise | 49 % | **35 %** |
+| Cruise lift-to-drag | 6.1 | **12.6** |
+| Continuous hover | **unlimited** | 66 min |
+| Climb at full weight | **13.1 m/s** | 5.6 m/s |
+| Range, design tanks, still air / 25 kt | **772** / **551 km** | 686 / 519 km |
 | Glide with total power loss | none | **11 : 1** |
 | Footprint | **14.3 × 14.3 m** | 14.3 × 16.7 m |
-| Lift motors running | whole flight | **~2 % of the flight** |
+| Lift motors running | whole flight | **~3 % of the flight** |
 | FAA category | special-class rotorcraft | powered-lift (SFAR / AC 21.17-4 path) |
-| Sensitivity to estimate errors | moderate | **high**: heavier wings alone add ~590 kg; all five pessimistic cases together don't close |
+| Sensitivity to estimate errors | moderate (biggest risk: the rotor stack) | **high**: heavier wings alone add ~455 kg; all five pessimistic cases together: 4,951 kg |
 
 ## Reading the result
 
-- **Efficiency:** the quadplane clearly wins: 36 % less fuel, the engine loafing at 47 %.
+- **Efficiency:** the quadplane clearly wins: 43 % less fuel, the engine loafing at 35 %.
 - **Range:** both meet the 500 km-into-25 kt design point. The multicopter shows more
   still-air range only because it carries bigger tanks. Fuel for fuel, the quadplane goes ~1.6×
   further.
-- **Performance:** split. The quadplane is faster and can glide. The multicopter hovers three
-  times longer, climbs nearly twice as fast and fits a smaller pad.
+- **Performance:** split. The quadplane is faster and can glide. The multicopter hovers without
+  limit, climbs over twice as fast and fits a smaller pad.
 - **Longevity:** the quadplane's lift motors work only ~2 % of the flight, and its generator
   runs lighter.
 - **Risk:** the quadplane is more complex (wings, transitions, pushers) and much more
-  sensitive to the wing weight and drag the engineers actually achieve.
-- **V8 budget version:** doesn't suit the quadplane (4,951 kg). The V8 stays the budget
+  sensitive to the wing weight and drag the engineers actually achieve (+1,338 kg if all five
+  pessimistic cases happen together).
+- **V8 budget version:** doesn't suit the quadplane (4,078 kg). The V8 stays the budget
   option for the multicopter.
 
 ## Open engineering items specific to the quadplane

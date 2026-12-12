@@ -7,13 +7,13 @@ exist from day one.
 
 ## 1. Propulsion unit (motor + inverter + rotor head), 8 positions A1U…A4L
 
-### Performance (from analysis, MTOW 3,172 kg)
+### Performance (from analysis, MTOW 3,582 kg)
 
 | Parameter | Requirement |
 |---|---|
-| Emergency thrust (≥ 2.5 min) | ≥ 9,333 N |
-| Continuous thrust | ≥ 7,466 N |
-| Emergency shaft power | ≥ 213 kW |
+| Emergency thrust (≥ 2.5 min) | ≥ 10,538 N |
+| Continuous thrust | ≥ 8,430 N |
+| Emergency shaft power | ≥ 238 kW |
 | Thrust response 10–90 % | ≤ 0.15 s (collective pitch) |
 | Rotor diameter | 7.0 m (envelope: rotor tip clearance 0.35 m) |
 | Rotation | Set by position: A1/A3 CCW, A2/A4 CW (stacked pair co-rotating) |

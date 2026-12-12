@@ -32,7 +32,12 @@ class Rotors:
     rotors_per_arm: int = 2
     diameter_m: float = 7.0                # primary design (most robust, doc 15); needs collective pitch
     figure_of_merit: float = 0.75         # good large-rotor value
-    stack_interference: float = 1.16       # induced-power factor for a 2-rotor stack vs 1 rotor
+    stack_interference: float = 1.08       # 2-rotor stack vs 1 rotor; "tuned" value (1.16 = untuned). NASA Langley
+                                           # stacked-rotor hover tests: ~7 % power saving vs a single-plane rotor
+                                           # at spacing 0.15 R, -60 deg offset (idea 6); to be proven on a whirl tower
+    stack_spacing_frac_r: float = 0.15     # vertical gap between the two rotors, as a fraction of radius
+    stack_index_deg: float = -60.0         # azimuthal offset of the lower rotor's blades
+    blades_per_rotor: int = 3              # equal blade spacing: quietest stack in Army/UT Austin tests
     torque_to_thrust_m: float = 0.11       # Q/T = R*Cq/Ct, for yaw authority
     tip_speed_mps: float = 180.0           # kept low for community noise
     induced_factor: float = 1.15           # non-ideal induced losses (k)
@@ -44,7 +49,7 @@ class Rotors:
 class Efficiencies:
     motor_inverter: float = 0.92
     distribution: float = 0.97
-    flat_plate_area_m2: float = 1.2        # streamlined cabin, faired arms, retracting wheels
+    flat_plate_area_m2: float = 1.2        # streamlined cabin, faired arms, hubs (gear drag added by gear type)
     side_flat_plate_area_m2: float = 3.5   # broadside: cabin side + arms + gear (crosswind hover)
     cp_height_above_cg_m: float = 0.6      # centre of side pressure above CG (wind rolling moment)
 
@@ -55,21 +60,26 @@ class Battery:
     usable_soc: float = 0.85             # local-AI review: 0.90 aggressive
     end_of_life_capacity: float = 0.80     # size for an aged pack
     continuous_c_rate: float = 3.0         # sustained discharge
-    n_strings: int = 2                     # independent strings; losing one must still allow hover with genset
+    n_strings: int = 8                     # idea 2: one isolated module per motor (own contactor, fuse, fire barrier),
+                                           # tied to bus A/B; losing one must still allow hover with the generator
+    module_overhead: float = 0.06          # extra mass for 8 enclosures, contactors, barriers (vs 2 big strings)
+    module_max_kg: float = 50.0            # idea 5: swappable by two people
     max_c_rate: float = 8.0                # short-time (<60 s) peak discharge, high-power aviation cells
 
 
 @dataclass
 class Hybrid:
     genset_type: str = "turboshaft_600"
-    fuel: str = "Jet-A"
+    fuel: str = "Jet-A / SAF"
     fuel_density_kg_l: float = 0.80
     genset_kw_per_kg: float = 2.5          # turbogenerator incl. generator + rectifier
     fuel_kg_per_kwh_e: float = 0.40        # Jet-A per kWh electrical; small turboshafts ~0.35-0.40 kg/kWh shaft
     tank_factor: float = 1.10              # tank structure + unusable fuel
     genset_margin: float = 1.15            # genset rated above cruise demand
     genset_basis: str = "cruise"           # "cruise" (lighter) or "hover" (sustained hover on fuel)
-    genset_fixed_kw: float = 425.0         # >0: generator rated at least this (electrical kW), e.g. a 600 hp engine
+    genset_fixed_kw: float = 600.0         # idea 4: 600 kW off-the-shelf turbogenerator class (e.g. Safran TG600)
+    n_generators: int = 2                  # idea 1: two generators on the one engine, one per bus half
+    dual_generator_mass_factor: float = 1.06  # two half-size generators weigh a little more than one
     engine_derate_mass_kg: float = 0.0     # extra engine mass for running below rating (bigger engine, same generator)
     idle_fuel_frac: float = 0.15           # fuel flow at idle, fraction of rated-power flow
     charge_power_frac: float = 0.25        # max recharge power, fraction of genset rating
@@ -80,7 +90,10 @@ class Hybrid:
 @dataclass
 class Fractions:
     structure: float = 0.20                # crash-rated composite cabin, arms, energy-absorbing floor (0.24 = conservative)
-    landing_gear_wheels: float = 0.035     # wheeled gear (requirement 11)
+    landing_gear_wheels: float = 0.035     # wheeled gear (requirement 11), used when gear_type == "wheels"
+    gear_type: str = "amphibious_floats"   # idea 7: floats with retractable wheels are the landing gear
+    amphibious_gear_frac: float = 0.065    # float gear incl. wheels, replaces wheels + inflatable floats
+    float_gear_drag_m2: float = 0.20       # extra drag area of the floats in cruise
     hv_wiring: float = 0.03
 
 
@@ -102,6 +115,8 @@ class Equipment:
     parachute_fixed_kg: float = 15.0       # local-AI review: heavier
     parachute_mtow_fraction: float = 0.012  # 0.020 = conservative
     parachute_descent_mps: float = 7.5
+    parachute_min_agl_m: float = 15.0      # idea 3: target (50 ft) with rocket extraction + rotor brakes; supplier to prove
+    rotor_brake_s: float = 1.5             # rotors stopped before the canopy line passes them
     parachute_cd: float = 1.30             # round canopy, on nominal area
     # Requirement 3: flotation
     flotation_margin: float = 1.30
@@ -146,8 +161,8 @@ class Design:
 _COMMON = dict(genset_fixed_kw=0.0, engine_derate_mass_kg=0.0)
 GENSETS = {
     # PRIMARY DESIGN. 600 shp-class helicopter turboshaft + high-speed generator.
-    "turboshaft_600": dict(_COMMON, genset_type="turboshaft_600", fuel="Jet-A", fuel_density_kg_l=0.80,
-                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.40, genset_fixed_kw=425.0),
+    "turboshaft_600": dict(_COMMON, genset_type="turboshaft_600", fuel="Jet-A / SAF", fuel_density_kg_l=0.80,
+                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.40, genset_fixed_kw=600.0),
     # BUDGET ALTERNATIVE (same 7.0 m rotor layout). 600 hp-continuous-class V8 (marine-duty), generator
     # rated for its full output. ~300 kg engine + ~100 kg turbo/cooling/exhaust/mounts
     # + ~55 kg generator + ~15 kg rectifier  =>  ~0.9 kW/kg at 425 kW.

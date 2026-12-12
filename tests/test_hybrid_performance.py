@@ -27,8 +27,11 @@ class TestHybrid(unittest.TestCase):
         self.assertGreater(q.electric_only_min, 5)
 
     def test_minimum_generator_cannot_do_quiet_departure(self):
-        d = with_genset(baseline(), "turboshaft_min")
-        d = replace(d, rotors=replace(d.rotors, diameter_m=6.0), mission=replace(d.mission, design_headwind_mps=0.0))
+        d = with_genset(baseline(), "turboshaft_min")   # previous-generation design, rebuilt explicitly
+        d = replace(d, rotors=replace(d.rotors, diameter_m=6.0, stack_interference=1.16),
+                    mission=replace(d.mission, design_headwind_mps=0.0),
+                    battery=replace(d.battery, n_strings=2), frac=replace(d.frac, gear_type="wheels"),
+                    hybrid=replace(d.hybrid, n_generators=1))
         q = simulate(d, size(d), POLICIES["quiet"])
         self.assertFalse(q.ok)
 
@@ -58,9 +61,13 @@ class TestPerformance(unittest.TestCase):
         f = self.r.info["fuel_usable_kg"]
         self.assertGreater(range_km(self.d, self.r, 0, f), range_km(self.d, self.r, 635, f))
 
-    def test_hover_is_battery_limited(self):
-        e = hover_endurance_min(self.d, self.r, self.r.mtow_kg, 20.0)
-        self.assertTrue(0 < e < math.inf)
+    def test_600kw_generator_hovers_unlimited(self):
+        self.assertTrue(math.isinf(hover_endurance_min(self.d, self.r, self.r.mtow_kg, 20.0)))
+
+    def test_425kw_generator_hover_is_battery_limited(self):
+        d = replace(self.d, hybrid=replace(self.d.hybrid, genset_fixed_kw=425.0))
+        r = size(d)
+        self.assertTrue(0 < hover_endurance_min(d, r, r.mtow_kg, 20.0) < math.inf)
 
     def test_hot_day_lowers_ceiling(self):
         self.assertLess(hover_ceiling_m(self.d, self.r, self.r.mtow_kg, 20),
@@ -69,7 +76,8 @@ class TestPerformance(unittest.TestCase):
     def test_survives_generator_and_battery_string_failure(self):
         rows = {a: b for a, b, _ in capabilities(self.d, self.r).rows}
         self.assertEqual(rows["Generator failure"], "battery-only landing")
-        self.assertEqual(rows["Battery string failure"], "continue and land vertically")
+        self.assertEqual(rows["Battery module failure"], "continue and land vertically")
+        self.assertEqual(rows["One of two generators fails"], "continue the mission")
 
 
 class TestV8Variant(unittest.TestCase):
@@ -82,10 +90,10 @@ class TestV8Variant(unittest.TestCase):
         self.assertLess(r.info["fuel_usable_kg"], t.info["fuel_usable_kg"])
         self.assertGreater(r.mtow_kg, t.mtow_kg)   # turbine is the lighter, higher-performance primary
 
-    def test_600hp_baseline_runs_cruise_near_60_percent(self):
+    def test_600kw_generator_loafs_in_cruise(self):
         r = size(baseline())
-        self.assertAlmostEqual(r.powers_kw["genset_rated"], 425.0, places=1)
-        self.assertLess(r.powers_kw["cruise"] / r.powers_kw["genset_rated"], 0.70)
+        self.assertAlmostEqual(r.powers_kw["genset_rated"], 600.0, places=1)
+        self.assertLess(r.powers_kw["cruise"] / r.powers_kw["genset_rated"], 0.60)
 
 
 if __name__ == "__main__":

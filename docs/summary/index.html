@@ -58,12 +58,12 @@ footer{font-size:14px;color:var(--mute)}
 <header class="band"><div class="wrap hero">
   <div>
     <h1>A four-seat hybrid multicopter carries 1,400 lb 500 km into a 25 kt headwind</h1>
-    <p class="lede">Conceptual reference design for a wingless passenger multicopter: four arms, two stacked 7&nbsp;m rotors per arm, and a series-hybrid powertrain with a 600 shp-class turboshaft generator that loafs at about 60&nbsp;% in cruise. It closes at a takeoff weight of 3,172&nbsp;kg with every requested safety system on board. It was chosen as the most robust option: sturdy, low maintenance and safest. A winged version is the efficiency alternative and a marine-duty V8 version the budget alternative.</p>
+    <p class="lede">Conceptual reference design for a wingless passenger multicopter: four arms, two stacked 7&nbsp;m rotors per arm, and a series-hybrid powertrain with a 600&nbsp;kW turbogenerator (two generators) that loafs at about 49&nbsp;% in cruise, eight isolated battery modules and amphibious float gear. It closes at a takeoff weight of 3,582&nbsp;kg with every requested safety system on board. It was chosen as the most robust option: sturdy, low maintenance and safest. A winged version is the efficiency alternative and a marine-duty V8 version the budget alternative.</p>
     <div class="figs">
-      <div class="fig"><b>770 km</b><span>range, full payload, still air (550 km into 25 kt)</span></div>
-      <div class="fig"><b>3,172 kg</b><span>max takeoff weight (6,994 lb)</span></div>
+      <div class="fig"><b>772 km</b><span>range, full payload, still air (551 km into 25 kt)</span></div>
+      <div class="fig"><b>3,582 kg</b><span>max takeoff weight (7,897 lb)</span></div>
       <div class="fig"><b>24 / 24</b><span>two-motor failures on different arms survived</span></div>
-      <div class="fig"><b>28 min</b><span>continuous hover at full weight</span></div>
+      <div class="fig"><b>Unlimited</b><span>hover on the generator alone</span></div>
     </div>
   </div>
   <figure>
@@ -108,7 +108,7 @@ footer{font-size:14px;color:var(--mute)}
 </div></header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#failures">Motor failures</a><a href="#power">Hybrid power</a><a href="#engine">Engine choice</a><a href="#capabilities">Capabilities</a><a href="#range">Reaching 500 km</a><a href="#wind">Using the wind</a><a href="#rotors">Rotor efficiency</a><a href="#choice">Why this design</a><a href="#requirements">Requirements</a><a href="#next">Limits and next steps</a>
+  <a href="#failures">Motor failures</a><a href="#power">Hybrid power</a><a href="#engine">Engine choice</a><a href="#capabilities">Capabilities</a><a href="#range">Reaching 500 km</a><a href="#wind">Using the wind</a><a href="#rotors">Rotor efficiency</a><a href="#ideas">Adopted ideas</a><a href="#choice">Why this design</a><a href="#requirements">Requirements</a><a href="#next">Limits and next steps</a>
 </nav>
 
 <section class="band" id="failures"><div class="wrap two">
@@ -139,8 +139,8 @@ footer{font-size:14px;color:var(--mute)}
           <rect x="230" y="20" width="22" height="260" rx="4" fill="var(--acc)"/>
           <rect x="256" y="20" width="22" height="260" rx="4" fill="var(--acc)" fill-opacity=".55"/>
           <text x="70" y="42">Engine</text><text x="70" y="60" font-size="12">600 hp class</text>
-          <text x="70" y="132">Generator</text><text x="70" y="150" font-size="12">425 kW</text>
-          <text x="70" y="242">2 battery strings</text><text x="70" y="260" font-size="12">87 kWh</text>
+          <text x="70" y="132">2 generators</text><text x="70" y="150" font-size="12">2 × 300 kW</text>
+          <text x="70" y="242">8 battery modules</text><text x="70" y="260" font-size="12">106 kWh</text>
           <text x="254" y="14" font-size="12">HV bus A | B</text>
           <text x="485" y="44">4 inverters</text><text x="485" y="62" font-size="12">→ 4 motors</text>
           <text x="485" y="244">4 inverters</text><text x="485" y="262" font-size="12">→ 4 motors</text>
@@ -165,7 +165,7 @@ footer{font-size:14px;color:var(--mute)}
       <h3>Where the power comes from in a 500 km flight</h3>
       <div class="bars" id="mission"></div>
       <p class="key"><i style="background:var(--acc)"></i>generator<i style="background:var(--bar2)"></i>battery &nbsp;· simulated, quiet-arrival policy</p>
-      <p>Tanks are sized for 500 km into a 25 kt headwind, so in still air it lands with 186 kg of fuel against a 38 kg reserve. At every point a generator failure still leaves the battery enough to reach a landing site (minimum margin 17.6 kWh). Losing one battery string leaves 774 kW against a 514 kW hover. With the 600 hp-class generator, fully electric quiet takeoffs and landings pass every check.</p>
+      <p>The generator now carries the whole flight; the battery is kept for quiet arrivals, failures and peaks. Tanks are sized for 500 km into a 25 kt headwind, so in still air it lands with 214 kg of fuel against a 44 kg reserve. If one generator fails, the other (300 kW) still holds cruise (293 kW). If the whole engine stops, the battery reaches a landing site from any point (minimum margin 26 kWh). Losing a battery module leaves 1,341 kW against a 574 kW hover.</p>
     </div>
   </div>
 </div></section>
@@ -173,7 +173,7 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band rule" id="engine"><div class="wrap two">
   <div>
     <h2>The turboshaft is the primary design; a marine-duty V8 is the budget alternative</h2>
-    <p>The owner's principle is more than enough power: a generator in the 600 hp class, normally run near 60&nbsp;% so it lasts and leaves margin for hover, gusts and failures. A car's "600 hp" is a peak rating. Holding it for a three-hour flight takes an engine with a continuous rating.</p>
+    <p>The owner's principle is more than enough power, run gently so it lasts. The primary uses a 600&nbsp;kW-class turbogenerator, the size of units already in production (Safran TG600), with two generators on one engine, at about 49&nbsp;% in cruise. A car's "600 hp" is a peak rating; holding power for hours takes an engine with a continuous rating.</p>
     <p>A helicopter turboshaft is built for exactly that and weighs about a third as much, so it wins on weight, hover time, climb, altitude and range. A marine-duty V8 on the same 7&nbsp;m rotor layout burns about 10&nbsp;% less fuel per km and costs far less, but the aircraft ends up 536 kg heavier. Diesels are too heavy to close.</p>
   </div>
   <div>
@@ -194,7 +194,7 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band rule" id="range"><div class="wrap two">
   <div>
     <h2>Range comes from fuel, efficiency and drag, not horsepower</h2>
-    <p>The design is sized so 500 km holds into a 25 kt headwind; in still air it flies 770 km. Raising the generator from 345 to 520 kW leaves maximum range at about 905 km, and a turbo is a power device, not a range device.</p>
+    <p>The design is sized so 500 km holds into a 25 kt headwind; in still air it flies 772 km. Raising the generator from 345 to 520 kW leaves maximum range at about 915 km, and a turbo is a power device, not a range device. The bigger generator is there for robustness, not range.</p>
     <p>The design is robust. Put any single item back at today's typical hardware value and 500 km still closes; it only fails if nearly all of them fall short together. Battery-only 500 km needs packs of about 1,200 Wh/kg, roughly 4.5 times today's best.</p>
   </div>
   <div>
@@ -226,8 +226,17 @@ footer{font-size:14px;color:var(--mute)}
   <div>
     <h3>Change in takeoff weight, 500 km mission</h3>
     <div class="bars" id="rot"></div>
-    <p class="key">All rotor improvements plus fairings would bring the primary design to about 2,630 kg for the same mission.</p>
+    <p class="key">Better blades plus fairings would bring the primary design to about 3,075 kg for the same mission. A badly tuned rotor stack (1.25) doesn't close: the whirl-tower test is the top engineering item.</p>
   </div>
+</div></section>
+
+<section class="band rule" id="ideas"><div class="wrap">
+  <h2>Eight ideas adopted from other aircraft add 410 kg and remove whole failure cases</h2>
+  <p>A review of comparable aircraft and research found eight ideas worth borrowing. Together they take the takeoff weight from 3,172 to 3,582&nbsp;kg. In return the aircraft keeps flying after a generator failure, contains a battery fire to one module, hovers on the generator alone and lands on water as routine.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Idea</th><th>Seen on</th><th>Weight</th><th>What it buys</th></tr></thead>
+    <tbody id="idtab"></tbody>
+  </table></div>
 </div></section>
 
 <section class="band rule" id="choice"><div class="wrap two">
@@ -265,7 +274,7 @@ footer{font-size:14px;color:var(--mute)}
 </div></section>
 
 <footer class="band rule"><div class="wrap">
-  <p>Generated from the open-source <code>pdrone</code> analysis package (Python, standard library only, 67 tests). Every number traces to <code>docs/generated/analysis_report.md</code> and the lever studies in docs 11 and 12. Sizing assumptions use the advanced but available 2026 hardware set.</p>
+  <p>Generated from the open-source <code>pdrone</code> analysis package (Python, standard library only, 72 tests). Every number traces to <code>docs/generated/analysis_report.md</code> and the lever studies in docs 11 and 12. Sizing assumptions use the advanced but available 2026 hardware set.</p>
 </div></footer>
 
 <script>
@@ -281,60 +290,62 @@ bars('fail',[
  ['Stacked co-rotating, both on one arm',0,'w'],
  ['Six-arm alternative, any 2 out',100,'b2']],100,v=>Math.round(v)+' %');
 
-const mis=[['Takeoff hover',425,89],['Climb',364,0],['Cruise (most of 3 h)',252,0],['Descent above 300 m',176,0],['Quiet landing',0,443]];
+const mis=[['Takeoff hover',574,0],['Climb',419,0],['Cruise (most of 3 h)',291,0],['Descent above 300 m',205,0],['Quiet landing',0,493]];
 document.getElementById('mission').innerHTML=mis.map(([n,g,b])=>`<div class="row"><span>${n}</span><div class="track"><div class="stackbar" style="width:${(g+b)/500*80}%"><div class="bar" style="width:${g/(g+b)*100}%;flex:none;border-radius:0"></div><div class="bar b2" style="width:${b/(g+b)*100}%;flex:none;border-radius:0"></div></div><small>${g+b} kW</small></div></div>`).join('');
 
 bars('gens',[
- ['Primary: 600 shp turboshaft, 7.0 m',3172],
- ['Budget: 600 hp V8, 7.0 m',3708,'b2'],
- ['Minimum-size turboshaft, 7.0 m',2926,'b2'],
- ['600 shp turboshaft, 6.5 m',3664,'b2']],3800,v=>v.toLocaleString('en-US')+' kg');
+ ['Primary: 600 kW turbogenerator, 7.0 m',3582],
+ ['Budget: 600 hp V8, 7.0 m',3853,'b2'],
+ ['Minimum-size turbogenerator, 7.0 m',3038,'b2'],
+ ['600 kW turbogenerator, 6.5 m',4285,'w']],4400,v=>v.toLocaleString('en-US')+' kg');
 
 const caps=[
- ['Max takeoff weight','3,172 kg','3,708 kg'],
- ['Range, full payload, still air','770 km','757 km'],
- ['Range into 25 kt headwind','550 km','540 km'],
- ['Range, pilot only','982 km','946 km'],
+ ['Max takeoff weight','3,582 kg','3,853 kg'],
+ ['Range, full payload, still air','772 km','754 km'],
+ ['Range into 25 kt headwind','551 km','539 km'],
+ ['Range, pilot only','956 km','926 km'],
  ['Endurance (loiter)','4.8 h','4.7 h'],
  ['Cruise speed','162 km/h','162 km/h'],
- ['Engine load in cruise','60 %','73 %'],
- ['Climb at full weight','10.4 m/s','8.8 m/s'],
- ['Continuous hover','28 min','14 min'],
- ['Hover ceiling, hot day (ISA+20 °C)','3,200 m','1,800 m'],
+ ['Engine load in cruise','49 %','76 %'],
+ ['Climb at full weight','13.1 m/s','8.9 m/s'],
+ ['Continuous hover','unlimited','16 min'],
+ ['One generator fails','mission continues','divert'],
  ['Takeoff and landing wind','35 kt + 15 kt gust','same'],
- ['Fuel capacity','608 L Jet-A','588 L gasoline'],
+ ['Fuel capacity','702 L Jet-A / SAF','606 L gasoline'],
  ['Footprint','14.3 m','14.3 m'],
- ['Generator failure','battery-only landing','battery-only landing'],
- ['One battery string lost','lands vertically','lands vertically'],
- ['Catastrophic event above ~60 m','2 parachutes, 7.5 m/s','same'],
- ['Water landing','floats, 4.0 m³','floats']];
+ ['Engine stops','battery-only landing','battery-only landing'],
+ ['One battery module fails','isolated, lands normally','same'],
+ ['Catastrophic event above ~15 m (target)','2 parachutes, 7.5 m/s','same'],
+ ['Water','amphibious floats, 4.5 m³','same']];
 document.getElementById('caps').innerHTML=caps.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join('');
 
-bars('robust',[['Structure 24 % instead of 20 %',716,'b2'],['Motors 5 kW/kg instead of 8',594,'b2'],['Drag area 2.0 m² instead of 1.2',588,'b2'],['Rotor efficiency 0.72 instead of 0.75',516,'b2'],['Battery 230 Wh/kg, 6C',510,'b2'],['Parachutes 2 % each',227,'b2'],['Generator 2.0 kW/kg',175,'b2'],['30 min reserve',72,'b2']],740,v=>'+'+v+' kg');
-bars('batt',[['270 Wh/kg (best today)',50,'w'],['500 Wh/kg',162,'b2'],['1,000 Wh/kg',406,'b2'],['1,200 Wh/kg',504],['2,000 Wh/kg',896,'b2']],900,v=>v+' km');
-bars('rot',[['Better blades, efficiency 0.78',-282],['Best blades, efficiency 0.80',-417],['Stack tuned, interference 1.08',-198],['Rotors 7.5 m',-242],['All rotor changes + fairings',-545],['Stack poorly tuned, 1.25',322,'w']],560,v=>(v>0?'+':'−')+Math.abs(v)+' kg');
+bars('robust',[['Structure 24 % instead of 20 %',973,'b2'],['Motors 5 kW/kg instead of 8',790,'b2'],['Rotor efficiency 0.72 instead of 0.75',695,'b2'],['Drag area 2.0 m² instead of 1.2',668,'b2'],['Battery 230 Wh/kg, 6C',639,'b2'],['Rotor stack untuned',405,'w'],['Generator 2.0 kW/kg',294,'b2'],['Parachutes 2 % each',285,'b2'],['30 min reserve',92,'b2']],1000,v=>'+'+v+' kg');
+bars('batt',[['270 Wh/kg (best today)',47,'w'],['500 Wh/kg',155,'b2'],['1,000 Wh/kg',392,'b2'],['1,200 Wh/kg',486,'b2'],['2,000 Wh/kg',864]],900,v=>v+' km');
+bars('rot',[['Better blades, efficiency 0.78',-344],['Best blades, efficiency 0.80',-503],['Stack at NASA test level, 1.00',-262],['Rotors 7.5 m',-302],['Blades 0.78 + fairings',-507],['Stack untuned, 1.16',405,'w']],560,v=>(v>0?'+':'−')+Math.abs(v)+' kg');
 
 const reqs=[
- ['Dual parachutes','mid','Two canopies, rotors braked first; not effective below ~60 m'],
+ ['Dual parachutes','mid','Two canopies, rotors braked first; 15 m minimum height target, supplier to prove'],
  ['1,400 lb payload','ok','Design payload'],
- ['Floats in water','mid','4.0 m³ buoyancy; stability and sea state to be engineered'],
- ['500 km range','ok','500 km into a 25 kt headwind; 770 km in still air'],
+ ['Floats in water','ok','Amphibious float gear, 4.5 m³; water landings are routine'],
+ ['500 km range','ok','500 km into a 25 kt headwind; 772 km in still air'],
  ['Two extinguishers per engine','ok','16 bottles; battery fires need containment instead'],
  ['Survive two engine failures','mid','Any 2 on different arms; not both on one arm'],
  ['Automatic collision avoidance','ok','Camera, radar, lidar and ADS-B fusion with resolution'],
- ['Solar roof','mid','About 0.4 % of cruise power; ground and avionics use'],
+ ['Solar roof','mid','About 0.3 % of cruise power; ground and avionics use'],
  ['Auto, manual, freestyle modes','mid','Freestyle keeps stabilisation; off by default'],
  ['Swappable engines and controls','ok','Interface spec and compatibility check'],
  ['Wheels','ok','Wheeled gear with two hub motors'],
  ['Helicopter-class wind','mid','Steady wind passes; gusts need simulation'],
- ['Hybrid with power to spare','ok','600 hp-class generator at ~60 % in cruise'],
+ ['Hybrid with power to spare','ok','600 kW turbogenerator, two generators, ~49 % in cruise'],
  ['Use the wind for performance','ok','Best-wind altitude and rising air in AUTO planning']];
 const lab={ok:'Met',mid:'Met with caveats',no:'Not met'};
 document.getElementById('reqs').innerHTML=reqs.map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]}">${lab[r[1]]}</td><td>${esc(r[2])}</td></tr>`).join('');
 
 bars('alt',[['150 m, 18 kt headwind',964,'b2'],['450 m, 25 kt headwind',1081,'w'],['900 m, 12 kt headwind',909,'b2'],['1,500 m, 8 kt tailwind',736]],1100,v=>v.toLocaleString('en-US')+' kWh');
 
-const pick=[['Takeoff weight','3,172 kg','3,505 kg'],['Fuel per trip','486 kg','309 kg'],['Cruise speed','162 km/h','199 km/h'],['Continuous hover','28 min','10 min'],['Climb','10.4 m/s','5.7 m/s'],['Glide with no power','no','11 : 1'],['Transitions per flight','none','2'],['Motors and mechanisms','8 motors','10 motors, rotor locks, flaps'],['If estimates slip','still closes','may not close'],['Footprint','14.3 × 14.3 m','14.3 × 16.7 m']];
+const ideas=[['Two generators on one engine','SureFly, Safran TG600','+62 kg','One generator can fail and the mission continues'],['Isolated power module per motor','LIFT HEXA','+92 kg','A battery fault or fire stays in one module'],['Low-altitude parachute','LIFT HEXA','~0','Target 15 m minimum height (was 60 m); supplier to prove'],['Off-the-shelf 600 kW turbogenerator','Safran TG600','+306 kg','Unlimited hover, 13 m/s climb, factory support'],['Swappable battery modules','Volocopter','~0','49 kg modules, two-person swap'],['NASA stacked-rotor geometry','NASA Langley, Army/UT Austin','−405 kg','About 7 % less rotor power; must be proven on a whirl tower'],['Floats as landing gear','LIFT HEXA','+239 kg','Routine water landings, nothing to inflate'],['Front wing stalls first','Opener BlackFly','0','Natural stall recovery (quadplane alternative)']];
+document.getElementById('idtab').innerHTML=ideas.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+const pick=[['Takeoff weight','3,582 kg','3,613 kg'],['Fuel per trip','561 kg','318 kg'],['Cruise speed','162 km/h','201 km/h'],['Continuous hover','unlimited','66 min'],['Climb','13.1 m/s','5.6 m/s'],['Glide with no power','no','11 : 1'],['Transitions per flight','none','2'],['Motors and mechanisms','8 motors','10 motors, rotor locks, flaps'],['If estimates slip','+92 to +973 kg per item','+455 kg from wings alone'],['Footprint','14.3 × 14.3 m','14.3 × 16.7 m']];
 document.getElementById('pick').innerHTML=pick.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
 
 document.getElementById('steps').innerHTML=[

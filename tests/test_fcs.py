@@ -197,3 +197,26 @@ class TestInterfaces(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestEightIdeas(unittest.TestCase):
+    def test_battery_module_swap_rules(self):
+        from pdrone.interfaces import BatteryModuleSpec, ModuleRequirement, check_battery_module
+        req = ModuleRequirement("1", min_energy_kwh=10.0, min_peak_power_kw=90.0)
+        good = BatteryModuleSpec("M", "1.0", 11.0, 48.0, 100.0, (550.0, 950.0))
+        self.assertEqual(check_battery_module(good, req), [])
+        heavy = BatteryModuleSpec("H", "1.0", 11.0, 70.0, 100.0, (550.0, 950.0))
+        self.assertTrue(any("two-person" in p for p in check_battery_module(heavy, req)))
+        unsafe = BatteryModuleSpec("U", "1.0", 11.0, 48.0, 100.0, (550.0, 950.0), has_vent_port=False)
+        self.assertTrue(check_battery_module(unsafe, req))
+
+    def test_parachute_low_altitude_target(self):
+        self.assertLessEqual(ParachuteConfig().min_agl_m, 15.0)
+
+    def test_dual_generators_and_modules_in_baseline(self):
+        from pdrone.config import baseline
+        d = baseline()
+        self.assertEqual(d.hybrid.n_generators, 2)
+        self.assertEqual(d.battery.n_strings, 8)
+        self.assertEqual(d.frac.gear_type, "amphibious_floats")
+        self.assertLessEqual(d.rotors.stack_interference, 1.10)

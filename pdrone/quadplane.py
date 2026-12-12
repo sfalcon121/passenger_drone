@@ -37,6 +37,11 @@ class Wing:
     cl_max: float = 2.0               # with simple flaps; sets stall speed
     kg_per_m2: float = 10.0           # wing structure incl. flaps/controls (high aspect ratio)
     fins_kg: float = 25.0             # vertical fins / end plates
+    # idea 8 (stall behaviour seen on tandem-wing VTOLs such as BlackFly): front wing mounted
+    # lower and at higher incidence so it always stalls first; the nose drops and the
+    # aircraft recovers by itself instead of the rear wing stalling and pitching up.
+    front_incidence_deg: float = 2.0  # relative to the rear wing
+    front_wing_low: bool = True
 
 
 @dataclass
@@ -74,6 +79,14 @@ def wing_area(q: QuadplaneDesign, weight_n: float) -> float:
 def stall_speed(q: QuadplaneDesign, weight_n: float, rho: float | None = None) -> float:
     rho = rho or q.base.mission.rho
     return math.sqrt(2 * weight_n / (rho * wing_area(q, weight_n) * q.wing.cl_max))
+
+
+def stall_order(q: QuadplaneDesign, lift_split_front: float = 0.5) -> str:
+    """Which wing reaches its stall angle first as the aircraft slows down.
+    Both wings see the same body angle; the front wing's extra incidence
+    (minus the small extra load it may carry) makes it stall first."""
+    margin = q.wing.front_incidence_deg - 4.0 * (lift_split_front - 0.5)
+    return "front" if margin > 0 else "rear"
 
 
 def cruise_drag(q: QuadplaneDesign, weight_n: float, V: float, rho: float | None = None,

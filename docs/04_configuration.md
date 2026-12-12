@@ -25,31 +25,33 @@ All numbers come from `docs/generated/analysis_report.md` (regenerate with
   Our model applies the same 1.16 interference penalty either way; this must be **verified
   by test**.
 - **7.0 m rotors, collective pitch.** Large rotors keep disk loading near helicopter values
-  (202 N/m²), and that's what makes 500 km possible. Rotors this large have too much inertia
+  (228 N/m²), and that's what makes 500 km possible. Rotors this large have too much inertia
   for RPM-only control, so blade pitch provides the control bandwidth (also needed for wind).
-- **Motors:** each rated 0.30 × aircraft weight in emergency thrust (9,333 N; ~213 kW shaft).
+- **Motors:** each rated 0.30 × aircraft weight in emergency thrust (10,538 N; ~238 kW shaft). Each stack: 0.15 R spacing, −60° offset, 3 blades (doc 16).
   That's 2.4× its normal hover share: the cost of surviving two failures.
 
 ## Powertrain: series hybrid (details: doc 09; range: doc 11)
 
 | Item | Value |
 |---|---|
-| Turbogenerator (Jet-A) | 600 shp class, 425 kW electrical; ~60 % load in cruise (doc 09). Budget alternative: 600 hp marine-duty V8 |
-| Fuel | ~486 kg (608 L) Jet-A: 500 km into a 25 kt headwind with reserve (doc 11) |
-| Battery | ~87 kWh in 2 independent strings, sized for peak failure power and genset-out landing |
+| Turbogenerator (Jet-A/SAF) | 600 kW class (e.g. Safran TG600), **two generators** one per bus half; ~49 % load in cruise (doc 09). Budget alternative: 600 hp marine-duty V8 |
+| Fuel | ~561 kg (702 L) Jet-A/SAF: 500 km into a 25 kt headwind with reserve (doc 11) |
+| Battery | ~106 kWh in **8 isolated, swappable modules** (49 kg each), one per motor, sized for engine-out landing |
 | Solar roof | 5.5 m², ~0.9 kW peak, feeds the avionics bus in flight and trickle-charges on the ground |
 
 Why not battery-only: with 1,400 lb payload, two parachutes, floats, fire system and
-two-failure motors, battery-only maxes out at **~50 km**. Battery-only is still the right
+two-failure motors, battery-only maxes out at **~47 km**. Battery-only is still the right
 choice for the sub-scale demonstrator.
 
 ## Safety equipment
 
 - **Parachutes (UR-01):** two ballistic canopies in roof bays between the rotor discs,
-  deployed together after the rotors brake. ~383 m² each (round, Cd 1.3); 7.5 m/s descent
-  on both, 10.6 m/s on one. Not effective below ~60 m AGL (to be confirmed with supplier).
-- **Flotation (UR-03):** closed-cell foam in skids and floor for intrinsic buoyancy plus
-  inflatable bags on the gear: 4.0 m³ total. Auto-inflates on immersion.
+  deployed together after the rotors brake. ~432 m² each (round, Cd 1.3); 7.5 m/s descent
+  on both, 10.6 m/s on one. Target minimum deployment height 15 m (50 ft) with rocket
+  extraction and rotor brakes (≤ 1.5 s); supplier must demonstrate it.
+- **Flotation (UR-03), amphibious float gear (doc 16):** two main floats with retractable
+  wheels and the taxi motors are the landing gear, giving 4.5 m³ of buoyancy (1.3 × MTOW). Water
+  landings are routine and there's nothing to inflate.
 - **Fire (UR-05):** 2 bottles per motor nacelle (16 total) plus genset bay and battery
   bay detection. The battery bay relies on containment and overboard venting.
 - **Occupants:** 2×2 crash-rated seats, energy-absorbing subfloor, doors on both sides
@@ -62,13 +64,14 @@ downward), ADS-B In/Out, transponder, radar altimeter. Mass allowance 40 kg.
 
 ## Ground handling (UR-11)
 
-Tricycle or quad wheeled gear with 2 electric hub motors for taxi, parking-brake
-interlock, fairings or retraction for cruise drag (assumed in the 1.2 m² drag area).
+Retractable wheels in the amphibious floats, 2 electric hub motors for taxi on land, and a
+parking-brake interlock. On water the aircraft taxis on its floats using low rotor thrust.
+Float drag in cruise (0.2 m²) is included in the sizing.
 
 ## Wind (UR-12)
 
 Target: 35 kt steady from any azimuth + 15 kt gust for hover, takeoff and landing. That's
-the class of a high-end helicopter. Quasi-steady analysis passes with large margin (2.4°
+the class of a high-end helicopter. Quasi-steady analysis passes with large margin (2.1°
 tilt, 0.7 % roll authority). The real test is gust rejection, which needs collective pitch
 and a dynamic simulation.
 

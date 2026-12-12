@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 @dataclass
 class ParachuteConfig:
     n_canopies: int = 2
-    min_agl_m: float = 60.0          # below this a full inflation is unlikely; supplier data needed
+    min_agl_m: float = 15.0          # idea 3 target (50 ft): rocket extraction + rotor brakes; supplier must prove it
     max_deploy_speed_mps: float = 60.0
     rotor_stop_timeout_s: float = 1.5
     second_canopy_delay_s: float = 0.0   # 0 = deploy together (cluster)
@@ -119,9 +119,11 @@ def flotation_volume_m3(mass_kg: float, margin: float = 1.3, water_density: floa
 
 def float_decision(water_contact: bool, altitude_agl_m: float, over_water: bool,
                    pilot_arm: bool) -> bool:
-    """Inflate on water immersion sensors, or by pilot when ditching is
-    imminent. Inflating at speed/height damages bags, so automatic
-    inflation needs immersion; manual needs arming and low height."""
+    """For the wheels + inflatable-float gear option only (the primary design
+    uses permanent amphibious floats, idea 7). Inflate on water immersion
+    sensors, or by pilot when ditching is imminent. Inflating at speed/height
+    damages bags, so automatic inflation needs immersion; manual needs arming
+    and low height."""
     if water_contact:
         return True
     return pilot_arm and over_water and altitude_agl_m < 15.0

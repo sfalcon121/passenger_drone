@@ -15,8 +15,8 @@ certification basis. Items marked † were added after a red-team review by the 
 | H05 | Loss of 1 FCC | MIN | Triplex, mid-value voting | — |
 | H06 | †Common-mode FCC software error | CAT | Swappable control-law interface allows **dissimilar** FCC implementations | DO-178C DAL A, dissimilarity strategy |
 | H07 | Air-data / INS sensor failure | HAZ | Redundant sensors, voting (to be implemented in FCC) | Sensor architecture |
-| H08 | Battery thermal runaway | CAT | Cell isolation, venting overboard, bay fire detection; gas bottles **don't** stop Li-ion runaway, so containment is the primary barrier | Propagation test (DO-311A style), containment design |
-| H09 | Genset failure | MAJ | Battery alone flies 10 min + 2 min hover (SR-05) | — |
+| H08 | Battery thermal runaway | CAT | **8 isolated modules** (doc 16): runaway confined to one 13 kWh module with its own fire barrier, contactor and overboard vent; aircraft hovers on the other 7 + generator. Gas bottles **don't** stop Li-ion runaway, so containment is the primary barrier | Propagation test (DO-311A style), containment design |
+| H09 | Generator / engine failure | MAJ | **Two generators** on the engine: one failing leaves enough for cruise; engine stop: battery flies 10 min + 2 min hover (SR-05) | — |
 | H10 | †Genset shaft/fuel-line failure → nacelle fire | HAZ | Genset bay fire detection + extinguisher, fuel shutoff valve, vibration monitoring | Firewall design |
 | H11 | Motor nacelle fire | HAZ | Two bottles per nacelle, 2-of-2 detection, motor isolated first (`fire_step`) | Agent selection, bottle sizing |
 | H12 | HV shock / arc | HAZ | Isolation monitoring, contactors, crash-sensor HV disconnect | HV design |
@@ -30,10 +30,10 @@ certification basis. Items marked † were added after a red-team review by the 
 | H20 | †Small-drone collision in sensor blind spot | HAZ | Overlapping camera/radar coverage | Coverage analysis |
 | H21 | Controlled flight into terrain/obstacles | CAT | Lidar/radar ground + obstacle tracks; ground-proximity protection | Terrain/obstacle database |
 | H22 | Energy exhaustion | CAT | Reserve + divert/land-now logic (`energy.py`) | Validated SOC/SOH estimator |
-| H23 | Ditching | HAZ | Floats (4.0 m³), exits usable on water | Flotation stability, sea state |
-| H24 | Parachute fails / deployed below dead-zone height | CAT | Two canopies; warning below min height | Supplier test data |
+| H23 | Ditching | HAZ | Amphibious float gear (4.5 m³): a water landing is a normal landing | Flotation stability, sea state |
+| H24 | Parachute fails / deployed below dead-zone height | CAT | Two canopies; **15 m minimum-height target** with rocket extraction and rotor brakes; warning below it | Supplier demonstration at this weight and rotor size |
 | H25 | **Inadvertent parachute deployment** with rotors running | CAT | Arming interlock + guarded handle; auto-deploy logic needs 2 independent conditions | Deployment logic integrity |
-| H26 | Inadvertent float inflation in flight | HAZ | Auto inflation only on immersion sensors | — |
+| H26 | Float damage / water ingress | MAJ | Permanent amphibious floats (nothing to inflate); compartmented floats | Float compartment design |
 | H27 | Pilot error in FREESTYLE | CAT | Mode gated off by default, confirmation, reverts on failure | Likely not certifiable with passengers |
 | H28 | Mode confusion | HAZ | Every transition logged and announced (`ModeManager.events`) | Human-factors evaluation |
 | H29 | †Pilot incapacitation | CAT | AUTO can land the aircraft; add pilot-monitoring (attention check) → auto-land | Monitoring design |
@@ -49,5 +49,6 @@ certification basis. Items marked † were added after a red-team review by the 
 1. **H03, same-arm double motor loss.** This is the configuration's built-in weakness. If the
    FAA won't accept segregation plus parachute as the answer, the alternative is the 6-arm
    `coax_hex12` layout, which survives all 66 two-motor failures (no longer a "quadcopter").
-2. **H08, battery thermal runaway.** Requirement UR-05's gas extinguishers don't solve it.
+2. **H08, battery thermal runaway.** Much reduced by the 8 isolated modules, but cell-level
+   propagation testing is still required. Gas extinguishers don't solve it.
 3. **H25 / H24, parachute integrity** (inadvertent deployment and low-altitude dead zone).

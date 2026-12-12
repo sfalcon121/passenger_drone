@@ -18,52 +18,52 @@ Baseline `stacked_x8` uses per-motor max thrust 0.30 W (installed thrust-to-weig
 ## 2. Baseline sizing (advanced assumption set)
 
 - Powertrain: **series_hybrid**, layout `stacked_x8`, rotor diameter 7.0 m
-- **MTOW 3,172 kg (6,994 lb)**, empty (excl. payload & fuel) 2,003 kg
+- **MTOW 3,582 kg (7,897 lb)**, empty (excl. payload & fuel) 2,329 kg
 - Payload 635 kg (1,400 lb), range 500 km + 20 min reserve
-- Footprint 14.3 m square (rotor tip to tip), arm length 5.20 m, disk loading 202 N/m²
-- Cruise 45 m/s (162 km/h), effective L/D 6.20, flight time 4.4 h
+- Footprint 14.3 m square (rotor tip to tip), arm length 5.20 m, disk loading 228 N/m²
+- Cruise 45 m/s (162 km/h), effective L/D 6.05, flight time 4.4 h
 
 | Mass item | kg | % MTOW |
 |---|---|---|
-| payload | 635 | 20.0 |
-| structure | 634 | 20.0 |
-| fuel_and_tank | 535 | 16.9 |
-| battery | 323 | 10.2 |
-| motors_inverters | 171 | 5.4 |
-| genset | 170 | 5.4 |
-| landing_gear_wheels | 131 | 4.1 |
-| seats_interior | 120 | 3.8 |
-| parachutes | 106 | 3.3 |
-| hv_wiring | 95 | 3.0 |
-| flotation | 72 | 2.3 |
-| fire_suppression | 62 | 2.0 |
-| avionics_fcs | 55 | 1.7 |
-| collision_sensors | 40 | 1.3 |
-| solar | 22 | 0.7 |
+| structure | 716 | 20.0 |
+| payload | 635 | 17.7 |
+| fuel_and_tank | 618 | 17.2 |
+| battery | 392 | 10.9 |
+| genset | 254 | 7.1 |
+| landing_gear_wheels | 253 | 7.1 |
+| motors_inverters | 190 | 5.3 |
+| seats_interior | 120 | 3.4 |
+| parachutes | 116 | 3.2 |
+| hv_wiring | 107 | 3.0 |
+| fire_suppression | 62 | 1.7 |
+| avionics_fcs | 55 | 1.5 |
+| collision_sensors | 40 | 1.1 |
+| solar | 22 | 0.6 |
+| flotation | 0 | 0.0 |
 
 | Power / energy | value |
 |---|---|
-| hover | 514 kW |
-| cruise | 253 kW |
-| best_endurance | 235 kW |
-| peak_failure | 682 kW |
-| motor_continuous_each | 171 kW |
-| motor_emergency_each | 213 kW |
+| hover | 574 kW |
+| cruise | 293 kW |
+| best_endurance | 273 kW |
+| peak_failure | 762 kW |
+| motor_continuous_each | 190 kW |
+| motor_emergency_each | 238 kW |
 | solar_peak | 1 kW |
-| genset_rated | 425 kW |
-| battery_continuous | 262 kW |
-| battery_peak | 698 kW |
-| mission | 1,120 kWh |
-| reserve | 96 kWh |
-| battery_nominal | 87 kWh |
-| fuel_electrical | 1,215 kWh |
+| genset_rated | 600 kW |
+| battery_continuous | 318 kW |
+| battery_peak | 847 kW |
+| mission | 1,293 kWh |
+| reserve | 110 kWh |
+| battery_nominal | 106 kWh |
+| fuel_electrical | 1,404 kWh |
 
 ### Derived equipment requirements
 
-- Per-motor emergency thrust >= **9,333 N**, continuous >= 7,466 N; emergency shaft power 213 kW
-- Parachutes: total canopy area 765 m² for 7.5 m/s on both canopies; one canopy alone gives 10.6 m/s
-- Flotation: 4.0 m³ buoyancy
-- Solar: 0.94 kW peak = 0.37 % of cruise power; 4.7 kWh/day; 19 sunny days to fill the battery
+- Per-motor emergency thrust >= **10,538 N**, continuous >= 8,430 N; emergency shaft power 238 kW
+- Parachutes: total canopy area 864 m² for 7.5 m/s on both canopies; one canopy alone gives 10.6 m/s
+- Flotation: 4.5 m³ buoyancy
+- Solar: 0.94 kW peak = 0.32 % of cruise power; 4.7 kWh/day; 23 sunny days to fill the battery
 
 ## 3. Trade studies
 
@@ -71,26 +71,26 @@ Baseline `stacked_x8` uses per-motor max thrust 0.30 W (installed thrust-to-weig
 
 | Rotor dia. (m) | Footprint (m) | Hybrid MTOW @500 km (kg) | Hybrid max range | Battery-only max range |
 |---|---|---|---|---|
-| 5.0 | 10.4 | does not close | 190 km | does not close at any range |
-| 5.5 | 11.4 | does not close | 301 km | 8 km |
-| 6.0 | 12.3 | does not close | 415 km | 17 km |
-| 6.5 | 13.3 | 3,664 | 531 km | 26 km |
-| 7.0 | 14.3 | 3,172 | 648 km | 36 km |
+| 5.0 | 10.4 | does not close | 193 km | does not close at any range |
+| 5.5 | 11.4 | does not close | 306 km | 7 km |
+| 6.0 | 12.3 | does not close | 418 km | 15 km |
+| 6.5 | 13.3 | 4,285 | 529 km | 25 km |
+| 7.0 | 14.3 | 3,582 | 638 km | 33 km |
 
 ### Conservative (today's typical hardware) assumption set
 
 - Hybrid @500 km: **does not close**
-- Hybrid max range: 122 km
+- Hybrid max range: 124 km
 - Battery-only max range: does not close at any range
 
 ## 4. Wind capability (helicopter-class requirement)
 
 - Requirement: hover/takeoff/landing in 35 kt from any azimuth + 15 kt gust; mission into 25 kt headwind
-- Tilt to hold position in 50 kt side wind: 2.4° (allowed 15°)
-- Power in that wind: 277 kW of 1,529 kW continuous installed
+- Tilt to hold position in 50 kt side wind: 2.1° (allowed 15°)
+- Power in that wind: 318 kW of 1,708 kW continuous installed
 - Roll authority used by side-wind moment: 0.7%
 - Max steady wind to hold position (quasi-steady): 87 kt
-- Range into 25 kt headwind on baseline fuel: 500 km; sizing for full 500 km into it: 3,172 kg
+- Range into 25 kt headwind on baseline fuel: 500 km; sizing for full 500 km into it: 3,582 kg
 - Quasi-steady result: **PASS**
 
 - Note: edge-wise rotor flapping moments in crosswind not modelled: needs HQ simulation
@@ -101,96 +101,98 @@ Baseline `stacked_x8` uses per-motor max thrust 0.30 W (installed thrust-to-weig
 
 | Policy | Result | Electric-only flight | Fuel used / left / reserve (kg) | Min generator-failure margin | Peak battery power |
 |---|---|---|---|---|---|
-| safety | OK | 0.0 min | 305 / 181 / 38 | 17.6 kWh (cruise) | 89 of 698 kW |
-| quiet_arrival | OK | 2.8 min | 300 / 186 / 38 | 17.6 kWh (cruise) | 443 of 698 kW |
-| quiet | OK | 5.7 min | 299 / 187 / 38 | 6.0 kWh (cruise) | 514 of 698 kW |
+| safety | OK | 0.0 min | 353 / 208 / 44 | 26.1 kWh (cruise) | 15 of 847 kW |
+| quiet_arrival | OK | 2.8 min | 347 / 214 / 44 | 26.1 kWh (cruise) | 493 of 847 kW |
+| quiet | OK | 5.7 min | 345 / 216 / 44 | 14.5 kWh (cruise) | 574 of 847 kW |
 
 Mission timeline, `quiet_arrival` policy (1-minute samples, abridged):
 
 | t (min) | Phase | Dist (km) | Alt (m) | Demand kW | Generator kW | Battery kW | Battery % | Fuel kg |
 |---|---|---|---|---|---|---|---|---|
-| 0 | taxi_out | 0 | 0 | 15 | 15 | 0 | 100 | 486 |
-| 1 | taxi_out | 0 | 0 | 15 | 15 | 0 | 100 | 486 |
-| 2 | takeoff_hover | 0 | 15 | 514 | 425 | 89 | 100 | 485 |
-| 3 | climb | 0 | 28 | 364 | 364 | 0 | 98 | 482 |
-| 4 | climb | 2 | 178 | 364 | 364 | 0 | 98 | 480 |
-| 5 | climb | 3 | 328 | 363 | 363 | 0 | 98 | 477 |
-| 6 | cruise | 5 | 450 | 252 | 252 | 0 | 98 | 475 |
-| 7 | cruise | 7 | 450 | 252 | 252 | 0 | 98 | 474 |
-| 97 | cruise | 250 | 450 | 237 | 237 | 0 | 98 | 327 |
-| 188 | descent | 496 | 438 | 176 | 176 | 0 | 98 | 187 |
-| 189 | descent | 497 | 288 | 176 | 176 | 0 | 98 | 186 |
-| 190 | descent | 499 | 138 | 176 | 0 | 176 | 93 | 186 |
-| 191 | landing_hover | 500 | 15 | 443 | 0 | 443 | 87 | 186 |
-| 192 | taxi_in | 500 | 0 | 15 | 0 | 15 | 76 | 186 |
-| 193 | taxi_in | 500 | 0 | 15 | 0 | 15 | 76 | 186 |
+| 0 | taxi_out | 0 | 0 | 15 | 15 | 0 | 100 | 561 |
+| 1 | taxi_out | 0 | 0 | 15 | 15 | 0 | 100 | 561 |
+| 2 | takeoff_hover | 0 | 15 | 574 | 574 | 0 | 100 | 560 |
+| 3 | climb | 0 | 28 | 419 | 419 | 0 | 100 | 556 |
+| 4 | climb | 2 | 178 | 419 | 419 | 0 | 100 | 553 |
+| 5 | climb | 3 | 328 | 418 | 418 | 0 | 100 | 551 |
+| 6 | cruise | 5 | 450 | 291 | 291 | 0 | 100 | 548 |
+| 7 | cruise | 7 | 450 | 291 | 291 | 0 | 100 | 546 |
+| 97 | cruise | 250 | 450 | 274 | 274 | 0 | 100 | 377 |
+| 188 | descent | 496 | 438 | 205 | 205 | 0 | 100 | 216 |
+| 189 | descent | 497 | 288 | 205 | 205 | 0 | 100 | 214 |
+| 190 | descent | 499 | 138 | 205 | 0 | 205 | 95 | 214 |
+| 191 | landing_hover | 500 | 15 | 493 | 0 | 493 | 90 | 214 |
+| 192 | taxi_in | 500 | 0 | 15 | 0 | 15 | 80 | 214 |
+| 193 | taxi_in | 500 | 0 | 15 | 0 | 15 | 80 | 214 |
 
 ## 6. Generator options (600 hp class vs. minimum size; turboshaft vs. V8; 500 km into 25 kt)
 
 | Generator | Rotor dia. | MTOW (kg) | Generator kg / kW | Cruise load | Continuous hover | Fuel kg (L) | Battery kg | Max range |
 |---|---|---|---|---|---|---|---|---|
-| turboshaft_600 | 6.0 m | does not close | | | | | | 415 km |
-| turboshaft_600 | 6.5 m | 3,664 | 170 / 425 | 79 % | 12.8 min | 645 (807) | 429 | 531 km |
-| turboshaft_600 | 7.0 m | 3,172 | 170 / 425 | 60 % | 28.5 min | 486 (608) | 323 | 648 km |
-| v8_600 | 6.0 m | does not close | | | | | | 298 km |
-| v8_600 | 6.5 m | does not close | | | | | | 458 km |
-| v8_600 | 7.0 m | 3,708 | 472 / 425 | 73 % | 13.9 min | 435 (588) | 401 | 620 km |
-| turboshaft_min | 6.0 m | does not close | | | | | | 415 km |
-| turboshaft_min | 6.5 m | 3,507 | 145 / 362 | 87 % | 11.2 min | 607 (758) | 403 | 531 km |
-| turboshaft_min | 7.0 m | 2,926 | 105 / 263 | 87 % | 11.9 min | 438 (548) | 290 | 647 km |
-| v8_min | 6.0 m | does not close | | | | | | 344 km |
-| v8_min | 6.5 m | 4,003 | 437 / 437 | 87 % | 10.9 min | 532 (718) | 488 | 504 km |
-| v8_min | 7.0 m | 3,043 | 276 / 276 | 87 % | 11.6 min | 334 (451) | 306 | 666 km |
+| turboshaft_600 | 6.0 m | does not close | | | | | | 418 km |
+| turboshaft_600 | 6.5 m | 4,285 | 254 / 600 | 68 % | 21.1 min | 784 (981) | 548 | 529 km |
+| turboshaft_600 | 7.0 m | 3,582 | 254 / 600 | 49 % | unlimited | 561 (702) | 392 | 638 km |
+| v8_600 | 6.0 m | does not close | | | | | | 287 km |
+| v8_600 | 6.5 m | does not close | | | | | | 447 km |
+| v8_600 | 7.0 m | 3,853 | 501 / 425 | 76 % | 16.2 min | 448 (606) | 433 | 609 km |
+| turboshaft_min | 6.0 m | does not close | | | | | | 420 km |
+| turboshaft_min | 6.5 m | 3,606 | 157 / 369 | 87 % | 13.6 min | 616 (770) | 429 | 536 km |
+| turboshaft_min | 7.0 m | 3,038 | 117 / 275 | 87 % | 14.9 min | 457 (571) | 317 | 654 km |
+| v8_min | 6.0 m | does not close | | | | | | 336 km |
+| v8_min | 6.5 m | does not close | | | | | | 496 km |
+| v8_min | 7.0 m | 3,213 | 312 / 294 | 87 % | 14.3 min | 354 (479) | 340 | 658 km |
 
 ## 7. Capabilities
 
 ### Primary design: 600 shp turboshaft generator, 7.0 m rotors
 
-MTOW 3,172 kg (6,994 lb)
+MTOW 3,582 kg (7,897 lb)
 
 | Capability | Value | Note |
 |---|---|---|
-| Range, full payload (1,400 lb), still air | 770 km (416 nm) | best-range speed, fuel reserve kept |
-| Range, full payload, 25 kt headwind | 550 km |  |
-| Ferry range (pilot only, ~90 kg) | 982 km | tank-limited |
-| Endurance (loiter at best-endurance speed) | 4.8 h | at 125 km/h |
+| Range, full payload (1,400 lb), still air | 772 km (417 nm) | best-range speed, fuel reserve kept |
+| Range, full payload, 25 kt headwind | 551 km |  |
+| Ferry range (pilot only, ~90 kg) | 956 km | tank-limited |
+| Endurance (loiter at best-endurance speed) | 4.8 h | at 126 km/h |
 | Cruise speed (best range, capped) | 162 km/h (87 kt) | cap 162 km/h for edge-wise rotor limits |
-| Max sustained speed on generator alone | 162 km/h | power-limited value 248 km/h before the cap |
-| Climb rate at MTOW (sustained power) | 10.4 m/s | at 125 km/h; 4.4 m/s on genset alone |
-| Continuous hover at MTOW | 28.5 min | genset 425 kW < hover 514 kW: battery covers the gap; 2-min genset-out landing kept |
-| Hover ceiling OGE at MTOW, ISA | 3,926 m (12,880 ft) | genset + battery continuous; time-limited like all hover |
-| Hover ceiling OGE at MTOW, ISA+20 °C (hot day) | 3,234 m (10,612 ft) | genset + battery continuous; time-limited like all hover |
+| Max sustained speed on generator alone | 162 km/h | power-limited value 275 km/h before the cap |
+| Climb rate at MTOW (sustained power) | 13.1 m/s | at 126 km/h; 6.6 m/s on genset alone |
+| Continuous hover at MTOW | unlimited | genset 600 kW ≥ hover 574 kW: hovers on the generator alone |
+| Hover ceiling OGE at MTOW, ISA | 5,570 m (18,276 ft) | power-limited; blade stall at altitude not modelled |
+| Hover ceiling OGE at MTOW, ISA+20 °C (hot day) | 4,879 m (16,008 ft) | power-limited; blade stall at altitude not modelled |
 | Max hold-position wind | ≈ 87 kt (quasi-steady) | see wind section; gusts need HQ sim |
 | Two-motor failure (different arms) | controlled hover and landing | 24/24 cases; motors at emergency rating |
-| Generator failure | battery-only landing | min margin 17.6 kWh over the 500 km mission (simulated) |
-| Battery string failure | continue and land vertically | genset 425 kW + remaining 1 of 2 strings = 774 kW vs hover 514 kW |
+| Generator failure | battery-only landing | min margin 26.1 kWh over the 500 km mission (simulated) |
+| Battery module failure | continue and land vertically | genset 600 kW + remaining 7 of 8 modules = 1341 kW vs hover 574 kW |
+| One of two generators fails | continue the mission | remaining generator 300 kW vs cruise 293 kW; battery covers hover peaks |
 | Payload | 4 seats, 1,400 lb (635 kg) |  |
 | Footprint / rotor diameter | 14.3 m square / 7.0 m |  |
 
-Payload-range (full fuel): 0 kg → 1025 km, 150 kg → 955 km, 300 kg → 892 km, 450 kg → 835 km, 635 kg → 770 km
+Payload-range (full fuel): 0 kg → 992 km, 150 kg → 933 km, 300 kg → 879 km, 450 kg → 829 km, 635 kg → 772 km
 
-### Budget alternative: 600 hp V8 generator, same 7.0 m airframe
+### Budget alternative: 600 hp V8 generator, same 7.0 m rotor layout
 
-MTOW 3,708 kg (8,174 lb)
+MTOW 3,853 kg (8,495 lb)
 
 | Capability | Value | Note |
 |---|---|---|
-| Range, full payload (1,400 lb), still air | 757 km (409 nm) | best-range speed, fuel reserve kept |
-| Range, full payload, 25 kt headwind | 540 km |  |
-| Ferry range (pilot only, ~90 kg) | 946 km | tank-limited |
-| Endurance (loiter at best-endurance speed) | 4.7 h | at 134 km/h |
+| Range, full payload (1,400 lb), still air | 754 km (407 nm) | best-range speed, fuel reserve kept |
+| Range, full payload, 25 kt headwind | 539 km |  |
+| Ferry range (pilot only, ~90 kg) | 926 km | tank-limited |
+| Endurance (loiter at best-endurance speed) | 4.7 h | at 130 km/h |
 | Cruise speed (best range, capped) | 162 km/h (87 kt) | cap 162 km/h for edge-wise rotor limits |
-| Max sustained speed on generator alone | 162 km/h | power-limited value 229 km/h before the cap |
-| Climb rate at MTOW (sustained power) | 8.8 m/s | at 134 km/h; 2.5 m/s on genset alone |
-| Continuous hover at MTOW | 13.9 min | genset 425 kW < hover 649 kW: battery covers the gap; 2-min genset-out landing kept |
-| Hover ceiling OGE at MTOW, ISA | 2,516 m (8,254 ft) | genset + battery continuous; time-limited like all hover |
-| Hover ceiling OGE at MTOW, ISA+20 °C (hot day) | 1,824 m (5,985 ft) | genset + battery continuous; time-limited like all hover |
+| Max sustained speed on generator alone | 162 km/h | power-limited value 218 km/h before the cap |
+| Climb rate at MTOW (sustained power) | 8.9 m/s | at 130 km/h; 2.3 m/s on genset alone |
+| Continuous hover at MTOW | 16.2 min | genset 425 kW < hover 641 kW: battery covers the gap; 2-min genset-out landing kept |
+| Hover ceiling OGE at MTOW, ISA | 3,059 m (10,035 ft) | power-limited; blade stall at altitude not modelled |
+| Hover ceiling OGE at MTOW, ISA+20 °C (hot day) | 2,367 m (7,767 ft) | power-limited; blade stall at altitude not modelled |
 | Max hold-position wind | ≈ 87 kt (quasi-steady) | see wind section; gusts need HQ sim |
 | Two-motor failure (different arms) | controlled hover and landing | 24/24 cases; motors at emergency rating |
-| Generator failure | battery-only landing | min margin 19.8 kWh over the 500 km mission (simulated) |
-| Battery string failure | continue and land vertically | genset 425 kW + remaining 1 of 2 strings = 858 kW vs hover 649 kW |
+| Generator failure | battery-only landing | min margin 24.7 kWh over the 500 km mission (simulated) |
+| Battery module failure | continue and land vertically | genset 425 kW + remaining 7 of 8 modules = 1243 kW vs hover 641 kW |
+| One of two generators fails | divert | remaining generator 212 kW vs cruise 322 kW; battery covers hover peaks |
 | Payload | 4 seats, 1,400 lb (635 kg) |  |
 | Footprint / rotor diameter | 14.3 m square / 7.0 m |  |
 
-Payload-range (full fuel): 0 kg → 983 km, 150 kg → 922 km, 300 kg → 866 km, 450 kg → 815 km, 635 kg → 757 km
+Payload-range (full fuel): 0 kg → 959 km, 150 kg → 904 km, 300 kg → 854 km, 450 kg → 807 km, 635 kg → 754 km
 

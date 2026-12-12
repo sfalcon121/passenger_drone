@@ -12,7 +12,7 @@ test facilities and the FAA. Everything below needs them.
 2. **Decided (doc 15):** primary = wingless multicopter with a 600 shp turboshaft generator
    and 7.0 m rotors, the most robust option. Efficiency alternative = tandem-wing quadplane
    (doc 14). Budget alternative = 600 hp marine-duty V8 generator (doc 09). Battery-only is not
-   an option for 500 km (~50 km).
+   an option for 500 km (~47 km).
 3. **FREESTYLE scope:** passengers allowed (likely uncertifiable) or test/training only.
 4. **Parachute philosophy:** cluster (both needed: 10.6 m/s on one) or fully redundant (each
    canopy sized for MTOW: roughly double the parachute mass).
@@ -21,7 +21,7 @@ test facilities and the FAA. Everything below needs them.
 
 | WP | Work | Discipline |
 |---|---|---|
-| 1 | Stacked co-rotating rotor: spacing, index angle, performance, blade clearance (CFD + whirl-tower test) | Rotor aerodynamics |
+| 1 | **Top priority.** Stacked co-rotating rotor: prove interference ≤ 1.08 at 0.15 R spacing / −60° offset (NASA test geometry), blade clearance, noise (CFD + whirl-tower test). The design doesn't close if the stack is badly tuned | Rotor aerodynamics |
 | 2 | Primary structure: crash-rated cabin, arms (damage tolerance, burst shielding), load paths for parachute opening shock, flotation loads | Structures (FEA, test) |
 | 3 | Crashworthiness: seats (dynamic test), energy-absorbing subfloor, crash-resistant fuel system | Crash safety |
 | 4 | Battery: cells, thermal-runaway propagation test, containment, venting, BMS (SOC/SOH estimator) | Electrochemistry / HV |
@@ -30,8 +30,8 @@ test facilities and the FAA. Everything below needs them.
 | 7 | Flight dynamics: 6-DOF model, control laws, gust response (UR-12), handling qualities | Flight controls |
 | 8 | DO-178C DAL A flight software, DO-254 hardware, dissimilar FCC | Software / avionics |
 | 9 | Detect-and-avoid certification (sensor coverage, false alarms, ACAS sXu-style logic) | Avionics / ATM |
-| 10 | Parachute system with supplier: canopy sizing, extraction, dead-zone height, inadvertent-deployment integrity | Recovery systems |
-| 11 | Flotation stability and sea-state limit, emergency egress on water | Marine / crash |
+| 10 | Parachute system with supplier: canopy sizing, rocket extraction, **15 m minimum deployment height target** with rotor brakes, inadvertent-deployment integrity | Recovery systems |
+| 11 | Amphibious float gear: hydrodynamics, stability, sea-state limit, egress on water | Marine / crash |
 | 12 | Full system safety assessment (FHA → PSSA → SSA, FTA, CCA) | Safety |
 | 13 | Noise certification basis | Acoustics |
 | 14 | Certification basis negotiation (§21.17(b) issue papers), means of compliance | Certification |
