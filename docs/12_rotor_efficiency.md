@@ -9,19 +9,19 @@ area 1.2 m² plus float gear. Numbers from `docs/generated/lever_studies.md` §4
 
 | Change | MTOW | Fuel | Hover power | Cruise power |
 |---|---|---|---|---|
-| Primary design | 3,582 kg | 561 kg | 574 kW | 293 kW |
-| **Better blades** (twist, taper, airfoils, tips): FM 0.75 → 0.78 | **−344 kg** | −114 kg | 475 | 234 |
-| Best-in-class blades: FM → 0.80 | −503 kg | −167 kg | 429 | 206 |
-| Stack at NASA test level: interference 1.08 → 1.00 | −262 kg | −79 kg | 474 | 252 |
-| **Stack untuned**: 1.08 → 1.16 | **+405 kg** | +124 kg | 724 | 356 |
-| Stack *poorly* tuned: 1.08 → 1.25 | **does not close** | | | |
-| Rotors 7.0 → 7.5 m | −302 kg | −95 kg | 469 | 244 |
-| Blades 0.78 + **fairings** (hub spinners, blade-root and arm fairings: drag 1.2 → 0.9 m²) | **−507 kg** | **−171 kg** | 439 | 203 |
+| Primary design | 3,371 kg | 484 kg | 508 kW | 263 kW |
+| **Better blades** (twist, taper, airfoils, tips): FM 0.75 → 0.78 | **−269 kg** | −88 kg | 431 | 215 |
+| Best-in-class blades: FM → 0.80 | −401 kg | −131 kg | 394 | 192 |
+| Stack at NASA test level: interference 1.08 → 1.00 | −203 kg | −60 kg | 428 | 231 |
+| **Stack untuned**: 1.08 → 1.16 | **+277 kg** | +82 kg | 614 | 306 |
+| Stack *poorly* tuned: 1.08 → 1.25 | **+808 kg** | +241 kg | 811 | 391 |
+| Rotors 7.0 → 7.5 m | −234 kg | −72 kg | 425 | 225 |
+| Blades 0.78 + **fairings** (hub spinners, blade-root and arm fairings: drag 1.2 → 0.9 m²) | **−411 kg** | **−137 kg** | 402 | 188 |
 
 1. **Blade design is the biggest single lever.** Three points of hover efficiency are worth
    ~340 kg. Large helicopter rotors reach 0.75–0.80, so 0.78 is a realistic target.
 2. **The stacked pair is make-or-break.** The design now assumes it's tuned (1.08), as NASA's
-   tests suggest is achievable. Untuned it adds ~405 kg; badly tuned, the design doesn't close.
+   tests suggest is achievable. Untuned it adds ~277 kg; badly tuned, ~808 kg (it closed only after the axial-flux change, doc 18).
    The whirl-tower test is the top engineering item (doc 08, WP 1).
 
 ## Other rotor changes
@@ -45,5 +45,5 @@ area 1.2 m² plus float gear. Numbers from `docs/generated/lever_studies.md` §4
 - 3–4 blades, variable RPM + collective, swept tips, shafts canted ~4° forward.
 - Hub spinners and arm fairings inside the 0.9–1.2 m² drag budget.
 
-Better blades plus fairings would take the primary design from 3,582 kg to ~3,075 kg with the
+Better blades plus fairings would take the primary design from 3,371 kg to ~2,960 kg with the
 same 500 km-into-25 kt capability, or keep the weight and add range.

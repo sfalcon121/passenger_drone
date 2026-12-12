@@ -19,7 +19,7 @@ from .sizing import SizingResult
 RATES = {
     "structure_per_kg": (800.0, 2000.0),        # one-off composite incl. tooling and layup labor
     "wing_per_kg": (900.0, 2200.0),             # high-aspect-ratio composite wing
-    "lift_motor_per_kw": (100.0, 250.0),        # motor + SiC inverter, continuous kW
+    "lift_motor_per_kw": (120.0, 300.0),        # axial-flux motor + SiC inverter, continuous kW (~20 % over radial)
     "pusher_unit": (30_000.0, 60_000.0),        # motor, inverter, propeller
     "rotor_set": (40_000.0, 100_000.0),         # one 7 m rotor: hub, 3 blades, pitch actuator
     "rotor_lock": (5_000.0, 12_000.0),          # quadplane stop-and-lock per pod

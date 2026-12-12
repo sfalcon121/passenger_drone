@@ -27,20 +27,20 @@ All numbers come from `docs/generated/analysis_report.md` (regenerate with
 - **7.0 m rotors, collective pitch.** Large rotors keep disk loading near helicopter values
   (228 N/m²), and that's what makes 500 km possible. Rotors this large have too much inertia
   for RPM-only control, so blade pitch provides the control bandwidth (also needed for wind).
-- **Motors:** each rated 0.30 × aircraft weight in emergency thrust (10,538 N; ~238 kW shaft). Each stack: 0.15 R spacing, −60° offset, 3 blades (doc 16).
+- **Motors:** each rated 0.30 × aircraft weight in emergency thrust (9,919 N; ~217 kW shaft). Direct-drive axial-flux motors (no gearbox), ~95 % with inverter (doc 18). Each stack: 0.15 R spacing, −60° offset, 3 blades (doc 16).
   That's 2.4× its normal hover share: the cost of surviving two failures.
 
 ## Powertrain: series hybrid (details: doc 09; range: doc 11)
 
 | Item | Value |
 |---|---|
-| Turbogenerator (Jet-A/SAF) | 600 kW class (e.g. Safran TG600), **two generators** one per bus half; ~49 % load in cruise (doc 09). Budget alternative: 600 hp marine-duty V8 |
-| Fuel | ~561 kg (702 L) Jet-A/SAF: 500 km into a 25 kt headwind with reserve (doc 11) |
-| Battery | ~106 kWh in **8 isolated, swappable modules** (49 kg each), one per motor, sized for engine-out landing |
+| Turbogenerator (Jet-A/SAF) | 600 kW class (e.g. Safran TG600), **two axial-flux generators** one per bus half; ~44 % load in cruise (doc 09). Budget alternative: 600 hp marine-duty V8 with a 700 hp axial-flux generator |
+| Fuel | ~484 kg (605 L) Jet-A/SAF: 500 km into a 25 kt headwind with reserve (doc 11) |
+| Battery | ~95 kWh in **8 isolated, swappable modules** (44 kg each), one per motor, sized for engine-out landing |
 | Solar roof | 5.5 m², ~0.9 kW peak, feeds the avionics bus in flight and trickle-charges on the ground |
 
 Why not battery-only: with 1,400 lb payload, two parachutes, floats, fire system and
-two-failure motors, battery-only maxes out at **~47 km**. Battery-only is still the right
+two-failure motors, battery-only maxes out at **~51 km**. Battery-only is still the right
 choice for the sub-scale demonstrator.
 
 ## Safety equipment
@@ -50,7 +50,7 @@ choice for the sub-scale demonstrator.
   on both, 10.6 m/s on one. Target minimum deployment height 15 m (50 ft) with rocket
   extraction and rotor brakes (≤ 1.5 s); supplier must demonstrate it.
 - **Flotation (UR-03), amphibious float gear (doc 16):** two main floats with retractable
-  wheels and the taxi motors are the landing gear, giving 4.5 m³ of buoyancy (1.3 × MTOW). Water
+  wheels and the taxi motors are the landing gear, giving 4.3 m³ of buoyancy (1.3 × MTOW). Water
   landings are routine and there's nothing to inflate.
 - **Fire (UR-05):** 2 bottles per motor nacelle (16 total) plus genset bay and battery
   bay detection. The battery bay relies on containment and overboard venting.

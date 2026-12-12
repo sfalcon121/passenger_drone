@@ -46,5 +46,22 @@ class TestWind(unittest.TestCase):
         self.assertGreaterEqual(w.range_in_headwind_km, 0.99 * d.mission.range_km)
 
 
+class TestAxialFlux(unittest.TestCase):
+    """Doc 18: axial-flux motors and generators."""
+
+    def test_axial_flux_is_lighter_than_radial(self):
+        d = baseline()
+        radial = replace(d, eff=replace(d.eff, motor_inverter=0.92),
+                         hybrid=replace(d.hybrid, fuel_kg_per_kwh_e=0.40))
+        a, r = size(d), size(radial)
+        self.assertTrue(a.closed and r.closed)
+        self.assertLess(a.mtow_kg, r.mtow_kg - 150)
+        self.assertLess(a.info["fuel_usable_kg"], r.info["fuel_usable_kg"])
+
+    def test_badly_tuned_rotor_stack_still_closes(self):
+        d = baseline()
+        self.assertTrue(size(replace(d, rotors=replace(d.rotors, stack_interference=1.25))).closed)
+
+
 if __name__ == "__main__":
     unittest.main()

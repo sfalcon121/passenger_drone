@@ -57,7 +57,7 @@ def main() -> str:
             f"| Cruise speed | {rm.info['cruise_speed_mps'] * 3.6:.0f} km/h | {c['speed']:.0f} km/h |",
             f"| Engine load in cruise | {100 * rm.powers_kw['cruise'] / rm.powers_kw['genset_rated']:.0f} % | {c['load']:.0f} % |",
             f"| Cruise lift-to-drag | {rm.info['effective_ld']:.1f} (effective) | {c['ld']:.1f} |",
-            f"| Continuous hover | {cm['Continuous hover at MTOW']} | {c['hover']:.0f} min |",
+            f"| Continuous hover | {cm['Continuous hover at MTOW']} | {'unlimited' if c['hover'] == float('inf') else f"{c['hover']:.0f} min"} |",
             f"| Climb at MTOW | {cm['Climb rate at MTOW (sustained power)'].split(' at')[0]} | {c['climb']:.1f} m/s |",
             f"| Range, design tanks, still air / 25 kt | {range_km(d, rm, 635, f_m):.0f} / {range_km(d, rm, 635, f_m, HW):.0f} km | {c['still']:.0f} / {c['hw']:.0f} km |",
             f"| Glide after total power loss | none | {c['glide']:.1f} : 1 |",

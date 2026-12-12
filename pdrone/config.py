@@ -47,7 +47,7 @@ class Rotors:
 
 @dataclass
 class Efficiencies:
-    motor_inverter: float = 0.92
+    motor_inverter: float = 0.95         # direct-drive axial-flux motor ~96.5 % x SiC inverter ~98.5 % (radial: 0.92)
     distribution: float = 0.97
     flat_plate_area_m2: float = 1.2        # streamlined cabin, faired arms, hubs (gear drag added by gear type)
     side_flat_plate_area_m2: float = 3.5   # broadside: cabin side + arms + gear (crosswind hover)
@@ -73,7 +73,7 @@ class Hybrid:
     fuel: str = "Jet-A / SAF"
     fuel_density_kg_l: float = 0.80
     genset_kw_per_kg: float = 2.5          # turbogenerator incl. generator + rectifier
-    fuel_kg_per_kwh_e: float = 0.40        # Jet-A per kWh electrical; small turboshafts ~0.35-0.40 kg/kWh shaft
+    fuel_kg_per_kwh_e: float = 0.385       # Jet-A per kWh electrical (axial-flux generator); turboshafts ~0.35-0.40 kg/kWh shaft
     tank_factor: float = 1.10              # tank structure + unusable fuel
     genset_margin: float = 1.15            # genset rated above cruise demand
     genset_basis: str = "cruise"           # "cruise" (lighter) or "hover" (sustained hover on fuel)
@@ -103,7 +103,7 @@ class Equipment:
     collision_sensors_kg: float = 40.0     # camera ring, radars, lidars, processors (requirement 7)
     seats_interior_kg: float = 120.0       # 4 crash-rated seats + restraints + interior
     taxi_motors_kg: float = 20.0           # 2 wheel hub motors (requirement 11)
-    motor_kw_per_kg: float = 8.0           # aerospace motor + SiC inverter, continuous (5 = conservative)
+    motor_kw_per_kg: float = 8.0           # direct-drive axial-flux motor + SiC inverter, continuous (5 = conservative)
     motor_emergency_rating: float = 1.25   # short-time rating usable after failures
     # Requirement 5: dual extinguisher bottles per motor nacelle
     fire_bottles_per_motor: int = 2
@@ -160,20 +160,22 @@ class Design:
 # class) and normally run near 60 % load, for stability margin and longevity.
 _COMMON = dict(genset_fixed_kw=0.0, engine_derate_mass_kg=0.0)
 GENSETS = {
-    # PRIMARY DESIGN. 600 shp-class helicopter turboshaft + high-speed generator.
+    # PRIMARY DESIGN. 600 shp-class helicopter turboshaft + axial-flux generators.
+    # Axial-flux generator ~96.5 % vs ~93 % radial: 0.40 x 0.93 / 0.965 = 0.385 kg/kWh electric.
     "turboshaft_600": dict(_COMMON, genset_type="turboshaft_600", fuel="Jet-A / SAF", fuel_density_kg_l=0.80,
-                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.40, genset_fixed_kw=600.0),
-    # BUDGET ALTERNATIVE (same 7.0 m rotor layout). 600 hp-continuous-class V8 (marine-duty), generator
-    # rated for its full output. ~300 kg engine + ~100 kg turbo/cooling/exhaust/mounts
-    # + ~55 kg generator + ~15 kg rectifier  =>  ~0.9 kW/kg at 425 kW.
-    # Turbo gasoline at steady part load ~0.27 kg/kWh shaft -> ~0.29 per kWh electric.
+                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.385, genset_fixed_kw=600.0),
+    # BUDGET ALTERNATIVE (same 7.0 m rotor layout). 600 hp-continuous-class V8 (marine-duty)
+    # driving a ~700 hp (520 kW) axial-flux generator, so the generator never runs near its limit.
+    # ~300 kg engine + ~100 kg turbo/cooling/exhaust/mounts + ~40 kg axial-flux generator
+    # + ~15 kg rectifier  =>  ~0.93 kW/kg at 425 kW.
+    # Turbo gasoline at steady part load ~0.27 kg/kWh shaft / 0.965 generator -> 0.28 per kWh electric.
     "v8_600": dict(_COMMON, genset_type="v8_600", fuel="gasoline (mogas/UL94)", fuel_density_kg_l=0.74,
-                   genset_kw_per_kg=0.90, fuel_kg_per_kwh_e=0.29, genset_fixed_kw=425.0),
+                   genset_kw_per_kg=0.93, fuel_kg_per_kwh_e=0.28, genset_fixed_kw=425.0),
     # Minimum-size generators, sized to cruise only (for comparison).
     "turboshaft_min": dict(_COMMON, genset_type="turboshaft_min", fuel="Jet-A", fuel_density_kg_l=0.80,
-                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.40),
+                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.385),
     "v8_min": dict(_COMMON, genset_type="v8_min", fuel="gasoline (mogas/UL94)", fuel_density_kg_l=0.74,
-                   genset_kw_per_kg=1.0, fuel_kg_per_kwh_e=0.29),
+                   genset_kw_per_kg=1.03, fuel_kg_per_kwh_e=0.28),
 }
 
 
@@ -197,5 +199,6 @@ def conservative(**overrides) -> Design:
     d.hybrid.genset_kw_per_kg = 2.0
     d.frac.structure = 0.24
     d.equip.motor_kw_per_kg = 5.0
+    d.eff.motor_inverter = 0.92            # conventional radial motors
     d.equip.parachute_mtow_fraction = 0.020
     return replace(d, **overrides)

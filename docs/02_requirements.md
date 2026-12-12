@@ -10,8 +10,8 @@ note) · 🔧 needs engineering.
 |---|---|---|---|
 | UR-01 | Dual parachute system | ⚠️ | Two ballistic canopies (cluster), rotors braked first (`safety_systems.parachute_sequence`). Both: 7.5 m/s descent; one alone: 10.6 m/s. Target minimum deployment height 15 m (50 ft) with rocket extraction and rotor brakes; supplier must demonstrate (doc 16). |
 | UR-02 | 1,400 lb (635 kg) payload | ✅ | Sizing payload. Covers 4 occupants plus baggage. |
-| UR-03 | Frame floats if it lands in water | ✅ | Amphibious float gear (doc 16): 4.5 m³ buoyancy (1.3× margin), routine water landings, nothing to inflate. Upright stability and sea-state limit 🔧. |
-| UR-04 | 500 km range | ✅ | **Met with the series hybrid:** primary design flies 500 km with full payload into a 25 kt headwind (551 km), 772 km in still air, keeping the 20 min reserve. MTOW 3,582 kg. Robust to any single hardware shortfall (doc 11). Battery-only: ~47 km. |
+| UR-03 | Frame floats if it lands in water | ✅ | Amphibious float gear (doc 16): 4.3 m³ buoyancy (1.3× margin), routine water landings, nothing to inflate. Upright stability and sea-state limit 🔧. |
+| UR-04 | 500 km range | ✅ | **Met with the series hybrid:** primary design flies 500 km with full payload into a 25 kt headwind (545 km), 763 km in still air, keeping the 20 min reserve. MTOW 3,371 kg. Robust to any single hardware shortfall (doc 11). Battery-only: ~51 km. |
 | UR-05 | Dual fire extinguishers per engine | ✅ | 2 bottles × 8 nacelles, 2-of-2 detector voting, motor isolated before discharge (`fire_step`). Gas agents can't stop Li-ion thermal runaway: battery bay uses containment + venting instead (doc 05). |
 | UR-06 | Survive two engine failures and land | ⚠️ | **Any 2 motors on different arms (24 of 28 pairs): survivable** with the stacked co-rotating layout and motors rated 0.30 × weight. **Both motors on one arm (4 of 28): not controllable by any 4-arm layout.** That case must be made extremely improbable by design (segregation), with the parachute as backup. |
 | UR-07 | Automatic collision avoidance from cameras + sensors | ✅ | Sensor fusion + closest-point-of-approach + resolution velocity (`collision.py`). Production needs certified DAA logic 🔧. |
@@ -26,10 +26,10 @@ note) · 🔧 needs engineering.
 | ID | Requirement | Source |
 |---|---|---|
 | SR-01 | Rotor layout `stacked_x8`: 4 arms, 2 co-rotating rotors per arm, spin alternates arm to arm | UR-06 analysis |
-| SR-02 | Each propulsion unit: emergency thrust ≥ 10,538 N, continuous ≥ 8,430 N, response ≤ 0.15 s | UR-06, UR-12 |
+| SR-02 | Each propulsion unit: emergency thrust ≥ 9,919 N, continuous ≥ 7,935 N, response ≤ 0.15 s | UR-06, UR-12 |
 | SR-03 | The two motors on one arm have independent power feeders, inverters, controllers and cooling, with physical separation and a rotor-burst-resistant structure between them | UR-06 same-arm case |
 | SR-04 | Rotor diameter 7.0 m, collective-pitch control, variable RPM; stack spacing 0.15 R, lower-rotor offset −60°, 3 equally spaced blades, interference ≤ 1.08 proven on a whirl tower | sizing, UR-12 |
-| SR-05 | Series hybrid: 600 kW-class turbogenerator with two generators (one per bus half), ~49 % load in cruise; either generator alone holds cruise; battery alone can fly 10 min + 2 min hover after genset failure | UR-04, single-failure tolerance |
+| SR-05 | Series hybrid: 600 kW-class turbogenerator with two axial-flux generators (one per bus half), ~44 % load in cruise; either generator alone holds cruise; battery alone can fly 10 min + 2 min hover after genset failure | UR-04, single-failure tolerance |
 | SR-06 | Battery delivers the degraded-hover peak for ≥ 60 s | UR-06 |
 | SR-07 | Energy reserve 20 min at best-endurance speed + 2 min hover (confirm with FAA) | §91.151(b) analogue |
 | SR-08 | Parachute: rotors braked ≤ 1.5 s before deployment; deployment on pilot handle in all modes; auto-deploy on loss of control / uncontrollable propulsion (configurable) | UR-01 |
@@ -41,5 +41,5 @@ note) · 🔧 needs engineering.
 | SR-14 | Footprint ≤ 14.3 m square: sets vertiport TLOF/FATO size | sizing |
 | SR-15 | Eight isolated battery modules, one per motor (contactor, fuse, fire barrier, overboard vent); generator + remaining 7 must hold a hover; modules ≤ 50 kg and swappable in ≤ 15 min | doc 16 |
 | SR-16 | Power management: generator-failure landing guaranteed at every point (checked continuously); quiet electric-only takeoff/landing permitted only while it holds | doc 09 |
-| SR-17 | Fuel capacity ~702 L Jet-A/SAF (primary) / ~606 L gasoline (budget): 500 km into a 25 kt headwind with reserve | UR-04, doc 11 |
+| SR-17 | Fuel capacity ~605 L Jet-A/SAF (primary) / ~526 L gasoline (budget): 500 km into a 25 kt headwind with reserve | UR-04, doc 11 |
 | SR-18 | Drag budget ≤ 1.2 m² equivalent flat plate; structure ≤ 20 % MTOW; motors ≥ 8 kW/kg | doc 11 |

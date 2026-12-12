@@ -31,7 +31,8 @@ class TestHybrid(unittest.TestCase):
         d = replace(d, rotors=replace(d.rotors, diameter_m=6.0, stack_interference=1.16),
                     mission=replace(d.mission, design_headwind_mps=0.0),
                     battery=replace(d.battery, n_strings=2), frac=replace(d.frac, gear_type="wheels"),
-                    hybrid=replace(d.hybrid, n_generators=1))
+                    hybrid=replace(d.hybrid, n_generators=1, fuel_kg_per_kwh_e=0.40),
+                    eff=replace(d.eff, motor_inverter=0.92))     # radial motors and generator
         q = simulate(d, size(d), POLICIES["quiet"])
         self.assertFalse(q.ok)
 

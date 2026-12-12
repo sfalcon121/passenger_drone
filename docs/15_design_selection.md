@@ -7,7 +7,7 @@ come second; cost third.
 | Role | Design | Why |
 |---|---|---|
 | **Primary** | Wingless multicopter, 600 kW **turbogenerator** (2 generators), 7.0 m stacked rotors, 8 battery modules, amphibious floats (doc 16) | Most robust on every criterion below |
-| Efficiency alternative | Tandem-wing quadplane, turboshaft (doc 14) | 43 % less fuel, 201 km/h, can glide; more complex and more sensitive to estimate errors |
+| Efficiency alternative | Tandem-wing quadplane, turboshaft (doc 14) | 41 % less fuel, 199 km/h, can glide; more complex and more sensitive to estimate errors |
 | Budget alternative | Wingless multicopter, 600 hp marine-duty **V8** generator (doc 09) | Cheapest to buy and service; heavier, less hover and climb |
 
 ## Robustness scorecard
@@ -16,20 +16,20 @@ come second; cost third.
 |---|---|---|---|
 | **Sturdiness** | | | |
 | Structure | Compact square frame, short stiff arms | Same | 16 m wings at aspect ratio 15, two booms: more structure exposed to gusts, hangar rash and fatigue |
-| Sensitivity to estimate errors | Any single shortfall still closes (+92 to +973 kg); **the rotor stack must be tuned** (untuned +405 kg) | Heavier to start with (3,853 kg) | 30 % heavier wings alone: +455 kg; five pessimistic cases together: +1,338 kg |
+| Sensitivity to estimate errors | Any single shortfall still closes (+66 to +679 kg); **the rotor stack must be tuned** (untuned +277 kg, badly tuned +808 kg) | Heavier to start with (3,643 kg) | 30 % heavier wings alone: +404 kg; five pessimistic cases together: +1,098 kg |
 | Wind | Steady 35 kt + gusts quasi-steady pass; no wing to load in gusts | Same | Wing adds gust loads in cruise; stopped rotors loaded edgewise in transition |
 | **Maintenance** | | | |
 | Propulsion units | 8 lift motors | 8 lift motors | 8 lift + 2 pusher motors |
-| Batteries | 8 swappable 49 kg modules | Same | Same |
+| Batteries | 8 swappable 44 kg modules | Same | Same |
 | Extra mechanisms | — | — | Rotor stop-and-lock (4), flaps/control surfaces, pusher props |
-| Generator | Turboshaft: built for continuous rated power; on-condition maintenance with long overhaul intervals (typically thousands of hours) | Car-derived V8 at aviation duty: frequent inspections and rebuilds, cooling system, ignition | Turboshaft, lighter duty (35 %) |
+| Generator | Turboshaft: built for continuous rated power; on-condition maintenance with long overhaul intervals (typically thousands of hours) | Car-derived V8 at aviation duty: frequent inspections and rebuilds, cooling system, ignition | Turboshaft, lighter duty (32 %) |
 | Lift-motor wear | Run the whole flight | Same | Run ~3 % of the flight |
 | **Safety** | | | |
 | Phases of flight | Hover, climb, cruise, descent: one control mode | Same | Adds two **transitions**, historically the riskiest phase for winged VTOL |
 | Two-motor failure | Survivable in all phases (24/24 cross-arm) | Same | Lift: same in hover; pusher: either one holds cruise |
 | Generator failure | One of two fails: **mission continues** | One fails: divert | One fails: continues |
 | Total power loss | Parachutes (target from 15 m) | Same | **Glide 11:1 plus parachutes**: the quadplane's one clear safety advantage |
-| Hover reserve / climb | **unlimited / 13.1 m/s** | 16 min / 8.9 m/s | 66 min / 5.6 m/s |
+| Hover reserve / climb | **unlimited / 14.3 m/s** | 22 min / 9.7 m/s | unlimited / 5.7 m/s |
 | Fuel and fire | Jet-A/SAF: low volatility; battery fire confined to one module | Gasoline: more volatile | Jet-A/SAF |
 | Certification maturity | Special-class rotorcraft, custom criteria | Car engine has no FAA type certificate | Powered-lift: clearer rule path, but more systems to show compliance for |
 

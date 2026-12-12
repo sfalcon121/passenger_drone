@@ -12,7 +12,7 @@ test facilities and the FAA. Everything below needs them.
 2. **Decided (doc 15):** primary = wingless multicopter with a 600 shp turboshaft generator
    and 7.0 m rotors, the most robust option. Efficiency alternative = tandem-wing quadplane
    (doc 14). Budget alternative = 600 hp marine-duty V8 generator (doc 09). Battery-only is not
-   an option for 500 km (~47 km).
+   an option for 500 km (~51 km).
 3. **FREESTYLE scope:** passengers allowed (likely uncertifiable) or test/training only.
 4. **Parachute philosophy:** cluster (both needed: 10.6 m/s on one) or fully redundant (each
    canopy sized for MTOW: roughly double the parachute mass).

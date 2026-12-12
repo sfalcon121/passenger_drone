@@ -27,9 +27,9 @@ This rewrite keeps the original design targets intact:
 |---|---|
 | Layout | 4-seat hybrid passenger multicopter, 4 arms |
 | Rotors | Two stacked, co-rotating, variable-pitch rotors per arm; 8 motors total |
-| Powertrain | Series hybrid: 600 kW turbogenerator, two generators, 8 isolated battery modules |
-| MTOW | ≈ 3,582 kg / 7,897 lb |
-| Payload and range | 1,400 lb payload for 500 km into a 25 kt headwind; 772 km still air |
+| Powertrain | Series hybrid: 600 kW turbogenerator, two axial-flux generators, 8 isolated battery modules, direct-drive axial-flux rotor motors |
+| MTOW | ≈ 3,371 kg / 7,433 lb |
+| Payload and range | 1,400 lb payload for 500 km into a 25 kt headwind; 763 km still air |
 | Cruise speed | 162 km/h |
 | Hover | Design target: unlimited hover on generator alone; 3,200 m hot-day hover ceiling |
 | Failure survivability | Single motor failure; any two motor failures on different arms; generator failure; battery-string failure |
@@ -57,7 +57,7 @@ To keep the pro bono intent clear:
   Passenger flight is outside the project's intent and is not supported by this reference design.
 
 **Why the target is so far below a commercial estimate.** Doc 17 prices a prototype at
-$2.6M–$7.2M, but that figure uses commercial rates: parts bought new from suppliers who build in
+$2.6M–$7.1M, but that figure uses commercial rates: parts bought new from suppliers who build in
 margin, overhead and certification cost, plus paid assembly labor. The challenge is to work
 around that cost structure. That means building from enthusiast-made parts, surplus and
 salvaged components, shared tooling, and volunteer time, not reproducing a for-profit production
@@ -125,6 +125,7 @@ docs/
   15_design_selection.md     why the primary is primary: robustness scorecard and ranking rule
   16_borrowed_ideas.md       eight ideas adopted from other aircraft and research, with sources
   17_performance_and_cost.md performance and prototype build cost by model
+  18_axial_flux.md           axial-flux rotor motors and generators: what changed
   generated/analysis_report.md   all numbers (regenerate, don't edit)
 pdrone/                      Python, standard library only
   config.py        every assumption, in one place
