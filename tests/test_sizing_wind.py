@@ -1,0 +1,50 @@
+import unittest
+from dataclasses import replace
+
+from pdrone.config import baseline, conservative
+from pdrone.sizing import max_range_km, size
+from pdrone.wind import assess_wind
+
+
+class TestSizing(unittest.TestCase):
+    def test_baseline_hybrid_closes_at_500km(self):
+        r = size(baseline())
+        self.assertTrue(r.closed, r.note)
+        self.assertGreater(r.mtow_kg, 2000)
+        self.assertLess(r.mtow_kg, 5000)
+        self.assertAlmostEqual(sum(r.masses.values()), r.mtow_kg, delta=r.mtow_kg * 1e-3)
+
+    def test_battery_only_cannot_reach_500km(self):
+        self.assertFalse(size(baseline(powertrain="battery")).closed)
+        self.assertLess(max_range_km(baseline(powertrain="battery")), 100)
+
+    def test_conservative_assumptions_do_not_close(self):
+        self.assertFalse(size(conservative()).closed)
+
+    def test_bigger_rotors_lower_mtow(self):
+        d = baseline()
+        a = size(d)
+        b = size(replace(d, rotors=replace(d.rotors, diameter_m=7.0)))
+        self.assertLess(b.mtow_kg, a.mtow_kg)
+
+    def test_flotation_and_parachutes_present(self):
+        r = size(baseline())
+        self.assertGreater(r.info["float_volume_m3"], r.mtow_kg / 1025)
+        self.assertGreater(r.masses["parachutes"], 0)
+
+
+class TestWind(unittest.TestCase):
+    def test_helicopter_class_hover_wind(self):
+        d = baseline()
+        w = assess_wind(d, size(d))
+        self.assertTrue(w.passed)
+        self.assertGreaterEqual(w.max_hold_wind_kt, 50)
+
+    def test_headwind_reduces_range(self):
+        d = baseline()
+        w = assess_wind(d, size(d))
+        self.assertLess(w.range_in_headwind_km, d.mission.range_km)
+
+
+if __name__ == "__main__":
+    unittest.main()

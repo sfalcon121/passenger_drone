@@ -1,0 +1,186 @@
+"""Baseline design parameters. SI units unless noted.
+
+Every number here is a conceptual-design ASSUMPTION, tagged with where it
+comes from. Change them here; analysis and docs regenerate from this file.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field, replace
+
+G = 9.80665
+LB = 0.45359237
+
+
+@dataclass
+class Mission:
+    payload_kg: float = 1400 * LB          # user requirement: 1400 lb (occupants + baggage)
+    occupants: int = 4
+    range_km: float = 500.0                # user requirement
+    cruise_speed_mps: float | None = None  # None = fly at best-range speed (computed)
+    max_speed_mps: float = 45.0            # 162 km/h cap: edge-wise rotor limits (advance ratio ~0.25)
+    design_headwind_mps: float = 0.0       # range is quoted in still air (industry convention); see wind.py
+    hover_time_s: float = 180.0            # takeoff + landing hover/manoeuvre, total
+    reserve_cruise_min: float = 20.0       # §91.151(b) rotorcraft VFR = 20 min; confirm vs. certification/ops basis
+    reserve_hover_s: float = 120.0         # landing at the alternate
+    rho: float = 1.112                     # ISA at 1000 m: design density (hot/high margin)
+
+
+@dataclass
+class Rotors:
+    layout: str = "stacked_x8"             # see pdrone.allocation.LAYOUTS
+    n_arms: int = 4
+    rotors_per_arm: int = 2
+    diameter_m: float = 6.5                # large rotors: low disk loading -> needs collective-pitch control
+    figure_of_merit: float = 0.75         # good large-rotor value
+    stack_interference: float = 1.16       # induced-power factor for a 2-rotor stack vs 1 rotor
+    torque_to_thrust_m: float = 0.11       # Q/T = R*Cq/Ct, for yaw authority
+    tip_speed_mps: float = 180.0           # kept low for community noise
+    induced_factor: float = 1.15           # non-ideal induced losses (k)
+    cabin_half_width_m: float = 1.0        # 2x2 seating
+    tip_clearance_m: float = 0.35
+
+
+@dataclass
+class Efficiencies:
+    motor_inverter: float = 0.92
+    distribution: float = 0.97
+    flat_plate_area_m2: float = 1.2        # streamlined cabin, faired arms, retracting wheels
+    side_flat_plate_area_m2: float = 3.5   # broadside: cabin side + arms + gear (crosswind hover)
+    cp_height_above_cg_m: float = 0.6      # centre of side pressure above CG (wind rolling moment)
+
+
+@dataclass
+class Battery:
+    specific_energy_whkg: float = 270.0    # pack level, best 2026 aviation-grade Li-ion (230 = conservative)
+    usable_soc: float = 0.85             # local-AI review: 0.90 aggressive
+    end_of_life_capacity: float = 0.80     # size for an aged pack
+    continuous_c_rate: float = 3.0         # sustained discharge
+    n_strings: int = 2                     # independent strings; losing one must still allow hover with genset
+    max_c_rate: float = 8.0                # short-time (<60 s) peak discharge, high-power aviation cells
+
+
+@dataclass
+class Hybrid:
+    genset_type: str = "turboshaft_600"
+    fuel: str = "Jet-A"
+    fuel_density_kg_l: float = 0.80
+    genset_kw_per_kg: float = 2.5          # turbogenerator incl. generator + rectifier
+    fuel_kg_per_kwh_e: float = 0.40        # Jet-A per kWh electrical; small turboshafts ~0.35-0.40 kg/kWh shaft
+    tank_factor: float = 1.10              # tank structure + unusable fuel
+    genset_margin: float = 1.15            # genset rated above cruise demand
+    genset_basis: str = "cruise"           # "cruise" (lighter) or "hover" (sustained hover on fuel)
+    genset_fixed_kw: float = 425.0         # >0: generator rated at least this (electrical kW), e.g. a 600 hp engine
+    engine_derate_mass_kg: float = 0.0     # extra engine mass for running below rating (bigger engine, same generator)
+    idle_fuel_frac: float = 0.15           # fuel flow at idle, fraction of rated-power flow
+    charge_power_frac: float = 0.25        # max recharge power, fraction of genset rating
+    battery_only_cruise_min: float = 10.0  # genset failure: reach a landing site on battery
+    battery_only_hover_s: float = 120.0
+
+
+@dataclass
+class Fractions:
+    structure: float = 0.20                # crash-rated composite cabin, arms, energy-absorbing floor (0.24 = conservative)
+    landing_gear_wheels: float = 0.035     # wheeled gear (requirement 11)
+    hv_wiring: float = 0.03
+
+
+@dataclass
+class Equipment:
+    avionics_fcs_kg: float = 55.0          # triplex FCC, AHRS/INS, displays, radios, ADS-B, transponder, lights
+    collision_sensors_kg: float = 40.0     # camera ring, radars, lidars, processors (requirement 7)
+    seats_interior_kg: float = 120.0       # 4 crash-rated seats + restraints + interior
+    taxi_motors_kg: float = 20.0           # 2 wheel hub motors (requirement 11)
+    motor_kw_per_kg: float = 8.0           # aerospace motor + SiC inverter, continuous (5 = conservative)
+    motor_emergency_rating: float = 1.25   # short-time rating usable after failures
+    # Requirement 5: dual extinguisher bottles per motor nacelle
+    fire_bottles_per_motor: int = 2
+    fire_bottle_kg: float = 2.2
+    fire_detect_plumbing_per_motor_kg: float = 1.5
+    fire_battery_bay_kg: float = 15.0
+    # Requirement 1: two ballistic parachutes
+    n_parachutes: int = 2
+    parachute_fixed_kg: float = 15.0       # local-AI review: heavier
+    parachute_mtow_fraction: float = 0.012  # 0.020 = conservative
+    parachute_descent_mps: float = 7.5
+    parachute_cd: float = 1.30             # round canopy, on nominal area
+    # Requirement 3: flotation
+    flotation_margin: float = 1.30
+    flotation_kg_per_m3: float = 18.0
+    # Requirement 8: solar roof
+    solar_area_m2: float = 5.5
+    solar_efficiency: float = 0.20        # installed, incl. gaps/curvature
+    solar_kg_per_m2: float = 3.0
+    solar_mppt_kg: float = 6.0
+    peak_sun_hours: float = 5.0
+
+
+@dataclass
+class Wind:
+    """Wind requirement (user request: comparable to a high-end helicopter)."""
+    hover_steady_kt: float = 35.0          # take-off/landing/hover, any azimuth
+    gust_kt: float = 15.0                  # on top of steady wind
+    cruise_headwind_kt: float = 25.0       # mission still flown (reserve may be used)
+    max_tilt_frac_of_bank_limit: float = 0.6   # leave 40% of bank authority for manoeuvre
+
+
+@dataclass
+class Design:
+    powertrain: str = "series_hybrid"      # "battery" or "series_hybrid"
+    mission: Mission = field(default_factory=Mission)
+    rotors: Rotors = field(default_factory=Rotors)
+    eff: Efficiencies = field(default_factory=Efficiencies)
+    battery: Battery = field(default_factory=Battery)
+    hybrid: Hybrid = field(default_factory=Hybrid)
+    frac: Fractions = field(default_factory=Fractions)
+    equip: Equipment = field(default_factory=Equipment)
+    wind: Wind = field(default_factory=Wind)
+    # Per-motor max thrust as a fraction of aircraft weight, from the
+    # allocation analysis (pdrone.allocation.min_tmax). 0.30 for stacked_x8.
+    motor_tmax_w: float = 0.30
+    degraded_thrust: float = 1.10          # thrust required after failures, x weight
+
+
+# Generator options for the series hybrid. Values are engineering estimates.
+# Design principle (owner decision): generator rated ~425 kW electrical (600 hp
+# class) and normally run near 60 % load, for stability margin and longevity.
+_COMMON = dict(genset_fixed_kw=0.0, engine_derate_mass_kg=0.0)
+GENSETS = {
+    # BASELINE. 600 shp-class helicopter turboshaft + high-speed generator.
+    "turboshaft_600": dict(_COMMON, genset_type="turboshaft_600", fuel="Jet-A", fuel_density_kg_l=0.80,
+                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.40, genset_fixed_kw=425.0),
+    # 600 hp-continuous-class V8 (marine-duty or heavy-built turbo big-block), generator
+    # rated for its full output. ~300 kg engine + ~100 kg turbo/cooling/exhaust/mounts
+    # + ~55 kg generator + ~15 kg rectifier  =>  ~0.9 kW/kg at 425 kW.
+    # Turbo gasoline at steady part load ~0.27 kg/kWh shaft -> ~0.29 per kWh electric.
+    "v8_600": dict(_COMMON, genset_type="v8_600", fuel="gasoline (mogas/UL94)", fuel_density_kg_l=0.74,
+                   genset_kw_per_kg=0.90, fuel_kg_per_kwh_e=0.29, genset_fixed_kw=425.0),
+    # Minimum-size generators, sized to cruise only (for comparison).
+    "turboshaft_min": dict(_COMMON, genset_type="turboshaft_min", fuel="Jet-A", fuel_density_kg_l=0.80,
+                           genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.40),
+    "v8_min": dict(_COMMON, genset_type="v8_min", fuel="gasoline (mogas/UL94)", fuel_density_kg_l=0.74,
+                   genset_kw_per_kg=1.0, fuel_kg_per_kwh_e=0.29),
+}
+
+
+def with_genset(d: "Design", name: str) -> "Design":
+    return replace(d, hybrid=replace(d.hybrid, **GENSETS[name]))
+
+
+def baseline(**overrides) -> Design:
+    """The 'advanced' assumption set: best 2026 state of the art."""
+    return replace(Design(), **overrides)
+
+
+def conservative(**overrides) -> Design:
+    """Today's typical hardware. Used to show sensitivity."""
+    d = Design()
+    d.mission.reserve_cruise_min = 30.0
+    d.rotors.figure_of_merit = 0.72
+    d.eff.flat_plate_area_m2 = 2.0
+    d.battery.specific_energy_whkg = 230.0
+    d.battery.max_c_rate = 6.0
+    d.hybrid.genset_kw_per_kg = 2.0
+    d.frac.structure = 0.24
+    d.equip.motor_kw_per_kg = 5.0
+    d.equip.parachute_mtow_fraction = 0.020
+    return replace(d, **overrides)

@@ -1,0 +1,88 @@
+# 04 · Configuration
+
+All numbers come from `docs/generated/analysis_report.md` (regenerate with
+`python3 tools/run_analysis.py`).
+
+```
+              Top view (not to scale)          13.3 m square footprint
+        A2 (CW, 2 stacked)        A1 (CCW, 2 stacked)
+              ( 6.5 m )  \      /  ( 6.5 m )
+                          \____/
+                          |cabin|  ← solar roof, 2 parachute bays
+                          |2 x 2|     on the cabin top
+                          |_____|
+                          /    \
+              ( 6.5 m )  /      \  ( 6.5 m )
+        A3 (CCW, 2 stacked)       A4 (CW, 2 stacked)
+```
+
+## Lift and propulsion
+
+- **4 arms, 2 stacked co-rotating rotors per arm (8 motors).** Spin alternates arm to arm.
+  This was chosen by exhaustive search. The more common counter-rotating coaxial layout
+  fails 8 of the 24 cross-arm double failures. Research on co-rotating "stacked" rotors
+  indicates hover efficiency comparable to counter-rotating at the right index angle.
+  Our model applies the same 1.16 interference penalty either way; this must be **verified
+  by test**.
+- **6.5 m rotors, collective pitch.** Large rotors keep disk loading near helicopter values
+  (218 N/m²), and that's what makes 500 km possible. Rotors this large have too much inertia
+  for RPM-only control, so blade pitch provides the control bandwidth (also needed for wind).
+- **Motors:** each rated 0.30 × aircraft weight in emergency thrust (8,667 N; ~205 kW shaft).
+  That's 2.4× its normal hover share: the cost of surviving two failures.
+
+## Powertrain: series hybrid (details: doc 09; range: doc 11)
+
+| Item | Value |
+|---|---|
+| Turbogenerator (Jet-A) | 600 shp class, 425 kW electrical; ~59 % load in cruise (doc 09) |
+| Fuel | ~356 kg (445 L) for 500 km still air; tank sized ~650 L for 500 km into 25 kt (doc 11) |
+| Battery | ~86 kWh in 2 independent strings, sized for peak failure power and genset-out landing |
+| Solar roof | 5.5 m², ~0.9 kW peak, feeds the avionics bus in flight and trickle-charges on the ground |
+
+Why not battery-only: with 1,400 lb payload, two parachutes, floats, fire system and
+two-failure motors, battery-only maxes out at **~37 km**. Battery-only is still the right
+choice for the sub-scale demonstrator.
+
+## Safety equipment
+
+- **Parachutes (UR-01):** two ballistic canopies in roof bays between the rotor discs,
+  deployed together after the rotors brake. ~356 m² each (round, Cd 1.3); 7.5 m/s descent
+  on both, 10.6 m/s on one. Not effective below ~60 m AGL (to be confirmed with supplier).
+- **Flotation (UR-03):** closed-cell foam in skids and floor for intrinsic buoyancy plus
+  inflatable bags on the gear: 3.7 m³ total. Auto-inflates on immersion.
+- **Fire (UR-05):** 2 bottles per motor nacelle (16 total) plus genset bay and battery
+  bay detection. The battery bay relies on containment and overboard venting.
+- **Occupants:** 2×2 crash-rated seats, energy-absorbing subfloor, doors on both sides
+  usable on water.
+
+## Sensing (UR-07)
+
+8 cameras (4 stereo pairs, 360°), 4 imaging radars (one per quadrant), 2 lidars (forward and
+downward), ADS-B In/Out, transponder, radar altimeter. Mass allowance 40 kg.
+
+## Ground handling (UR-11)
+
+Tricycle or quad wheeled gear with 2 electric hub motors for taxi, parking-brake
+interlock, fairings or retraction for cruise drag (assumed in the 1.2 m² drag area).
+
+## Wind (UR-12)
+
+Target: 35 kt steady from any azimuth + 15 kt gust for hover, takeoff and landing. That's
+the class of a high-end helicopter. Quasi-steady analysis passes with large margin (2.6°
+tilt, 0.8 % roll authority). The real test is gust rejection, which needs collective pitch
+and a dynamic simulation.
+
+## Open-source toolchain (recommended)
+
+| Need | Tool |
+|---|---|
+| Conceptual sizing, allocation, logic | this repo (`pdrone`, Python stdlib only) |
+| Geometry / aero (vortex lattice) | OpenVSP |
+| CAD | FreeCAD (or CadQuery for parametric) |
+| Structures FEA | CalculiX / Code_Aster |
+| CFD (rotor interaction, stacked rotors) | OpenFOAM, or DUST (mid-fidelity rotorcraft) |
+| Flight-dynamics sim & SITL | PX4 or ArduPilot SITL + Gazebo (custom 8-motor airframe) |
+| Sub-scale autopilot | PX4 (BSD license) on Pixhawk-class hardware |
+
+Note: no open-source autopilot is certified to DO-178C. They're for the demonstrator and
+research. The production flight software must be developed under a certified process.
