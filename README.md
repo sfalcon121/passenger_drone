@@ -1,33 +1,102 @@
-# Open passenger multicopter: 4-seat reference design
+# Passenger Drone — Pro Bono Community Build Reference
 
-An open-source, **pre-engineering** reference design for a 4-seat wingless passenger
-multicopter (FAA "special class" rotorcraft, §21.17(b)). It gets as far as conceptual
-design can go before licensed engineering, testing and the FAA take over.
+**Status:** Open conceptual reference design · Pre-engineering · Not flight-qualified · Non-commercial project intent
 
-> ⚠️ Nothing here is flight-qualified. Don't carry people in anything built from it.
+> ⚠️ Nothing here is flight-qualified. Do not fly passengers in anything built from this reference.
 
-## Result in one paragraph
+## Purpose
 
-**Primary design** (chosen as the most robust: sturdy, low maintenance, safest; doc 15): a 4-arm aircraft with
-**two stacked, co-rotating, 7.0 m variable-pitch rotors per arm** (8 motors) and a
-**series-hybrid** powertrain: a **600 kW turbogenerator with two generators**, 8 isolated
-battery modules and amphibious float gear (doc 16). It closes at **MTOW ≈ 3,582 kg (7,897 lb)**
-and carries **1,400 lb 500 km into a 25 kt headwind** (772 km
-in still air) at 162 km/h, with a 14.3 m footprint and every requested safety system. The
-generator loafs at ~49 % in cruise. That reserve gives unlimited hover on the generator alone, 13 m/s
-climb, a 3,200 m hot-day hover ceiling and
-fully electric quiet takeoffs and landings. It survives any single motor failure, any two on
-different arms, a generator failure and a battery-string failure. **It can't survive losing
-both motors on the same arm.** No 4-arm layout can; that needs design segregation plus the
-parachutes, or a 6-arm layout. The **budget alternative** swaps in a 600 hp marine-duty V8
-generator on the same rotor layout (3,853 kg, 754 km). Battery-only reaches ~47 km.
-AUTO mode uses the wind: it picks the cruise altitude with the best winds aloft.
+This repository exists to keep a 4-seat hybrid passenger multicopter concept freely available
+for study, simulation, and enthusiast experimentation. It is **not a product, not for sale, and
+not intended for passenger operations.**
 
-The **efficiency alternative** is a winged VTOL version (doc 14: tandem wings, boom-mounted
-lift rotors, twin pushers). It uses 43 % less fuel and cruises at ~200 km/h, at the cost of
-weight, hover time, complexity and higher design risk.
+The project's pro bono purpose is simple: preserve the design as an open reference, and invite
+a community of real enthusiasts to see whether a small group can build something like it for a
+**sub-$65,000 raw-material cost target**. That figure is a build-challenge target for materials
+and major components—not a quote, not a certification budget, and not a promise. Labor, tools,
+shop space, testing, insurance, regulatory work, and contingency costs are separate.
 
-## Layout
+The design is meant to be enjoyed, studied, improved, and built by people getting
+together—not sold as a kit, aircraft, service, or commercial product.
+
+## Preserved design specification
+
+This rewrite keeps the original design targets intact:
+
+| Item | Design target |
+|---|---|
+| Layout | 4-seat hybrid passenger multicopter, 4 arms |
+| Rotors | Two stacked, co-rotating, variable-pitch rotors per arm; 8 motors total |
+| Powertrain | Series hybrid: 600 kW turbogenerator, two generators, 8 isolated battery modules |
+| MTOW | ≈ 3,582 kg / 7,897 lb |
+| Payload and range | 1,400 lb payload for 500 km into a 25 kt headwind; 772 km still air |
+| Cruise speed | 162 km/h |
+| Hover | Design target: unlimited hover on generator alone; 3,200 m hot-day hover ceiling |
+| Failure survivability | Single motor failure; any two motor failures on different arms; generator failure; battery-string failure |
+| Known limitation | Cannot survive loss of both motors on the same arm |
+
+These are design targets and analysis assumptions, not demonstrated or certified performance.
+
+## The sub-$65,000 raw-material challenge
+
+The goal is to see who can make something like this for under $65,000 in raw materials and
+major components, using volunteer labor, shared tools, donated shop time, and community
+collaboration.
+
+To keep the pro bono intent clear:
+
+- **No sale of the design as a product.** No one is authorized to sell this aircraft, a kit, or
+  a build service as an official project offering.
+- **No paid endorsement.** The project name and repository should not imply that a builder,
+  supplier, or aircraft is endorsed by the project.
+- **Public cost tracking.** Builders are encouraged to publish a bill of materials, receipts
+  where appropriate, substitutions, and cost assumptions.
+- **Volunteer and shared-labor model.** The challenge assumes people working together, not a
+  commercial manufacturing operation.
+- **Safety first.** Any build should begin with uncrewed, tethered, or ground testing only.
+  Passenger flight is outside the project's intent and is not supported by this reference design.
+
+The $65,000 target is an aspiration for raw-material cost only. It does not include
+certification, engineering review, hangar, insurance, test equipment, travel, or labor.
+
+## What the repository contains
+
+- **Documentation:** regulatory basis mapped to FAA "special class" rotorcraft regulations
+  (§21.17(b)); user requirements UR-01..12; derived safety requirements SR-01..14; a 35-item
+  functional hazard assessment; alternative configurations including a V8-generator budget
+  variant and a winged VTOL efficiency variant.
+- **Analysis code:** a `pdrone/` Python package using only the standard library, covering
+  sizing, weight/power/energy closure, rotor layout, motor-failure survivability, mission
+  simulation, payload-range analysis, hover ceiling, wind-aware cruise planning, and energy
+  reserves.
+- **Tools and tests:** scripts to regenerate analysis reports, including `run_analysis.py`,
+  plus 75 unit tests.
+
+## Safety and regulatory boundaries
+
+Nothing in this repository is flight-qualified. **Do not fly passengers in anything built from
+this reference.** The regulatory mapping is informational only. Builders are responsible for
+complying with all applicable laws, airworthiness requirements, airspace rules, and local
+regulations.
+
+The design's failure-survivability targets are analysis assumptions. In particular, the concept
+cannot survive losing both motors on the same arm.
+
+## License and project intent
+
+The repository is released under the Apache License 2.0 (see [LICENSE](LICENSE)). That license
+governs use of the code and materials it covers. This charter states the project's pro bono and
+non-commercial intent; it is not an additional license restriction. Commercial use is outside
+the project's stated intent and must not imply project endorsement.
+
+## Participation
+
+The repository is maintained by its author only and does not accept pull requests. Feedback is
+handled through GitHub issues. The best contribution is careful review, simulation, cost
+research, safety critique, and transparent build documentation that keeps the pro bono,
+low-cost, enthusiast-led spirit intact.
+
+## Repository layout
 
 ```
 README.md
@@ -88,17 +157,3 @@ report updates. Python 3.10+, no dependencies.
 
 A locally hosted model reviewed the sizing assumptions and red-teamed the hazard list.
 Accepted and rejected points are recorded in docs 03 and 05.
-
-## Contact and contributions
-
-- **Questions, feedback, corrections:** open an issue on this repository. That's the way to
-  reach the author.
-- **Changes:** this repository is maintained by its author only and doesn't accept pull
-  requests. If you spot an error, please describe it in an issue instead.
-- You're free to fork and build on it under the license below.
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE). Provided "as is", without warranty of any kind.
-This is a conceptual design; nothing here is flight-qualified, and no one should fly in
-anything built from it.
