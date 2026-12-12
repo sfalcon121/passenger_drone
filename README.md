@@ -48,6 +48,7 @@ docs/
   14_tandem_quadplane.md     efficiency alternative: tandem-wing quadplane
   15_design_selection.md     why the primary is primary: robustness scorecard and ranking rule
   16_borrowed_ideas.md       eight ideas adopted from other aircraft and research, with sources
+  17_performance_and_cost.md performance and prototype build cost by model
   generated/analysis_report.md   all numbers (regenerate, don't edit)
 pdrone/                      Python, standard library only
   config.py        every assumption, in one place
@@ -59,6 +60,7 @@ pdrone/                      Python, standard library only
   performance.py   payload-range, hover ceiling/endurance, climb, failures
   windops.py       wind-aware cruise altitude and rising-air planning
   quadplane.py     tandem-wing hybrid quadplane sizing and range
+  cost.py          prototype build-cost estimate from the sized aircraft
   modes.py         flight-mode manager
   envelope.py      envelope protection (bank, vortex ring, ground, geofence)
   collision.py     sensor fusion + collision avoidance
@@ -68,7 +70,8 @@ pdrone/                      Python, standard library only
 tools/run_analysis.py        regenerates docs/generated/analysis_report.md
 tools/lever_studies.py       regenerates docs/generated/lever_studies.md
 tools/quadplane_study.py     regenerates docs/generated/quadplane_study.md
-tests/                       72 unit tests
+tools/cost_study.py          regenerates docs/generated/performance_and_cost.md
+tests/                       75 unit tests
 ```
 
 ## Use

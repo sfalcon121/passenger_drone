@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four-seat hybrid multicopter</title>
-<meta name="claude:search" content="Engineering summary of an open-source four-seat hybrid passenger multicopter reference design. Shows a top view, the series-hybrid power flow, motor-failure survivability, generator options, capabilities, what it takes to reach 500 km, wind use and why the robust design was chosen over a winged version. Reads like a journal article with ruled tables and bar charts.">
+<meta name="claude:search" content="Engineering summary of an open-source four-seat hybrid passenger multicopter reference design. Shows a top view, performance and prototype cost charts for three models, the series-hybrid power flow, motor-failure survivability, generator options, capabilities, what it takes to reach 500 km, wind use and why the robust design was chosen over a winged version. Reads like a journal article with ruled tables and bar charts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -50,6 +50,16 @@ td.n{white-space:nowrap}
 .note{border-left:3px solid var(--warn);padding:10px 14px;background:var(--fill);max-width:68ch}
 footer{font-size:14px;color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 36px;margin-top:18px}
+.met h3{font-size:17px;margin:0 0 6px}
+.mrow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.mrow .bar{height:18px}
+.m0{background:var(--s1)}.m1{background:var(--s2)}.m2{background:var(--s3)}
+.span{position:relative;height:22px;background:var(--fill);border-radius:2px}
+.span i{position:absolute;top:0;bottom:0;border-radius:4px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:4px 0 0 calc(9.5em + 8px)}
+@media(max-width:600px){.axis{margin-left:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -108,7 +118,7 @@ footer{font-size:14px;color:var(--mute)}
 </div></header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#failures">Motor failures</a><a href="#power">Hybrid power</a><a href="#engine">Engine choice</a><a href="#capabilities">Capabilities</a><a href="#range">Reaching 500 km</a><a href="#wind">Using the wind</a><a href="#rotors">Rotor efficiency</a><a href="#ideas">Adopted ideas</a><a href="#choice">Why this design</a><a href="#requirements">Requirements</a><a href="#next">Limits and next steps</a>
+  <a href="#failures">Motor failures</a><a href="#power">Hybrid power</a><a href="#engine">Engine choice</a><a href="#capabilities">Capabilities</a><a href="#perfcost">Performance and cost</a><a href="#range">Reaching 500 km</a><a href="#wind">Using the wind</a><a href="#rotors">Rotor efficiency</a><a href="#ideas">Adopted ideas</a><a href="#choice">Why this design</a><a href="#requirements">Requirements</a><a href="#next">Limits and next steps</a>
 </nav>
 
 <section class="band" id="failures"><div class="wrap two">
@@ -188,6 +198,20 @@ footer{font-size:14px;color:var(--mute)}
   <div class="scroll"><table class="stack">
     <thead><tr><th>Capability</th><th>Primary: turboshaft</th><th>Budget: V8</th></tr></thead>
     <tbody id="caps"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band rule" id="perfcost"><div class="wrap">
+  <h2>The primary leads on climb, hover and range; the budget version costs $0.4–0.8M less; the quadplane saves fuel</h2>
+  <p>Estimated performance with the full 1,400 lb payload, and the cost to build one flying prototype. Performance is good to about ±15–25&nbsp;%. Costs are order-of-magnitude ranges for non-certified hardware and fabrication, not quotes.</p>
+  <div class="mods" id="perf"></div>
+  <h3 style="margin-top:34px">Prototype hardware cost, low to high estimate</h3>
+  <div id="cost"></div>
+  <div class="axis"><span>$0</span><span>$3M</span><span>$6M</span><span>$9M</span></div>
+  <p class="key" style="margin-top:14px">Not included: engineering and testing to fly the prototype ($8–25M) and a full FAA certification program (roughly $300M–1B). The quadplane estimate uses wheels, not amphibious floats.</p>
+  <div class="scroll"><table class="stack" style="margin-top:14px">
+    <thead><tr><th>Item</th><th>Primary</th><th>Budget</th><th>Quadplane</th></tr></thead>
+    <tbody id="costtab"></tbody>
   </table></div>
 </div></section>
 
@@ -274,7 +298,7 @@ footer{font-size:14px;color:var(--mute)}
 </div></section>
 
 <footer class="band rule"><div class="wrap">
-  <p>Generated from the open-source <code>pdrone</code> analysis package (Python, standard library only, 72 tests). Every number traces to <code>docs/generated/analysis_report.md</code> and the lever studies in docs 11 and 12. Sizing assumptions use the advanced but available 2026 hardware set.</p>
+  <p>Generated from the open-source <code>pdrone</code> analysis package (Python, standard library only, 75 tests). Every number traces to <code>docs/generated/analysis_report.md</code> and the lever studies in docs 11 and 12. Sizing assumptions use the advanced but available 2026 hardware set.</p>
 </div></footer>
 
 <script>
@@ -342,6 +366,16 @@ const lab={ok:'Met',mid:'Met with caveats',no:'Not met'};
 document.getElementById('reqs').innerHTML=reqs.map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]}">${lab[r[1]]}</td><td>${esc(r[2])}</td></tr>`).join('');
 
 bars('alt',[['150 m, 18 kt headwind',964,'b2'],['450 m, 25 kt headwind',1081,'w'],['900 m, 12 kt headwind',909,'b2'],['1,500 m, 8 kt tailwind',736]],1100,v=>v.toLocaleString('en-US')+' kWh');
+
+const PERF=[["Range, still air", "km", 0, [771.8658876672162, 754.189877341926, 686.0184731026402]], ["Range into 25 kt headwind", "km", 0, [551.1289138306845, 538.5366190010202, 518.6924125847195]], ["Cruise speed", "km/h", 0, [161.99858470267316, 161.99858470267316, 201.15535833070868]], ["Climb at full weight", "m/s", 1, [13.1, 8.9, 5.569498223728788]], ["Fuel per 500 km trip", "kg", 0, [561.4118309414031, 448.4689053828788, 317.5878593178343]], ["Takeoff weight", "kg", 0, [3581.880539698687, 3853.4550806643124, 3613.023181009129]], ["Continuous hover", "min", 0, [null, 16.2, 65.94107145356612]], ["Engine load in cruise", "%", 0, [48.77650692297264, 75.74546819633846, 34.613482389793596]]];
+const COST=[["Primary", 2.64, 7.25], ["Budget", 2.28, 6.45], ["Quadplane", 3.0, 8.24]];
+const CTAB=[["Structure", "$573k \u2013 $1,433k", "$617k \u2013 $1,541k", "$491k \u2013 $1,228k"], ["Assembly and integration", "$439k \u2013 $2,071k", "$380k \u2013 $1,844k", "$499k \u2013 $2,355k"], ["Generator", "$480k \u2013 $960k", "$106k \u2013 $212k", "$480k \u2013 $960k"], ["Rotors (8)", "$320k \u2013 $800k", "$320k \u2013 $800k", "$320k \u2013 $800k"], ["Wings", "\u2014", "\u2014", "$341k \u2013 $834k"], ["Lift motors and inverters", "$152k \u2013 $381k", "$170k \u2013 $425k", "$168k \u2013 $421k"], ["Avionics and flight computers", "$150k \u2013 $350k", "$150k \u2013 $350k", "$150k \u2013 $350k"], ["Parachutes", "$120k \u2013 $300k", "$120k \u2013 $300k", "$120k \u2013 $300k"], ["Battery", "$74k \u2013 $159k", "$82k \u2013 $175k", "$61k \u2013 $131k"], ["Landing gear", "$70k \u2013 $163k", "$75k \u2013 $175k", "$19k \u2013 $51k"]];
+const NAMES=['Primary','Budget','Quadplane'];
+document.getElementById('perf').innerHTML=PERF.map(([t,u,d,vals])=>{const fin=vals.filter(v=>v!==null);const mx=Math.max(...fin)||1;
+ return `<div class="met"><h3>${esc(t)}</h3>`+vals.map((v,i)=>{const unl=v===null;const w=unl?100:v/mx*100;const lab=unl?'unlimited':(u==='%'?v.toFixed(d)+' %':v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})+' '+u);
+ return `<div class="mrow" title="${esc(NAMES[i]+': '+lab)}"><span>${NAMES[i]}</span><div class="track"><div class="bar m${i}" style="width:${Math.max(2,w*0.72)}%"></div><small>${esc(lab)}</small></div></div>`}).join('')+'</div>'}).join('');
+document.getElementById('cost').innerHTML=COST.map(([n,lo,hi],i)=>`<div class="mrow" title="${esc(n+': $'+lo+'M to $'+hi+'M')}"><span>${esc(n)}</span><div class="track"><div class="span" style="flex:1"><i class="m${i}" style="left:${lo/9*100}%;width:${(hi-lo)/9*100}%"></i></div><small>$${lo.toFixed(1)}–${hi.toFixed(1)}M</small></div></div>`).join('');
+document.getElementById('costtab').innerHTML=CTAB.map(r=>`<tr>${r.map((c,j)=>`<td${j?' class="n"':''}>${esc(c)}</td>`).join('')}</tr>`).join('');
 
 const ideas=[['Two generators on one engine','SureFly, Safran TG600','+62 kg','One generator can fail and the mission continues'],['Isolated power module per motor','LIFT HEXA','+92 kg','A battery fault or fire stays in one module'],['Low-altitude parachute','LIFT HEXA','~0','Target 15 m minimum height (was 60 m); supplier to prove'],['Off-the-shelf 600 kW turbogenerator','Safran TG600','+306 kg','Unlimited hover, 13 m/s climb, factory support'],['Swappable battery modules','Volocopter','~0','49 kg modules, two-person swap'],['NASA stacked-rotor geometry','NASA Langley, Army/UT Austin','−405 kg','About 7 % less rotor power; must be proven on a whirl tower'],['Floats as landing gear','LIFT HEXA','+239 kg','Routine water landings, nothing to inflate'],['Front wing stalls first','Opener BlackFly','0','Natural stall recovery (quadplane alternative)']];
 document.getElementById('idtab').innerHTML=ideas.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
