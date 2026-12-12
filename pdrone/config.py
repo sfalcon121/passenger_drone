@@ -31,7 +31,8 @@ class Rotors:
     n_arms: int = 4
     rotors_per_arm: int = 2
     diameter_m: float = 7.0                # primary design (most robust, doc 15); needs collective pitch
-    figure_of_merit: float = 0.75         # good large-rotor value
+    figure_of_merit: float = 0.78         # improved blades (doc 12): nonlinear twist, outboard taper, rotor
+                                           # airfoils, swept/drooped tips. 0.75 = ordinary good large rotor
     stack_interference: float = 1.08       # 2-rotor stack vs 1 rotor; "tuned" value (1.16 = untuned). NASA Langley
                                            # stacked-rotor hover tests: ~7 % power saving vs a single-plane rotor
                                            # at spacing 0.15 R, -60 deg offset (idea 6); to be proven on a whirl tower
@@ -39,7 +40,15 @@ class Rotors:
     stack_index_deg: float = -60.0         # azimuthal offset of the lower rotor's blades
     blades_per_rotor: int = 3              # equal blade spacing: quietest stack in Army/UT Austin tests
     torque_to_thrust_m: float = 0.11       # Q/T = R*Cq/Ct, for yaw authority
-    tip_speed_mps: float = 180.0           # kept low for community noise
+    tip_speed_mps: float = 180.0           # hover tip speed, kept low for community noise
+    # Variable rotor speed in cruise ("optimum speed rotor", doc 12): the direct-drive motors slow
+    # the rotors in forward flight to cut blade drag, limited by retreating-blade stall.
+    cruise_rpm_min_frac: float = 0.80      # slowest allowed cruise rpm vs hover (1.0 = fixed speed)
+    hover_ct_sigma: float = 0.08           # blade loading at hover (sets solidity)
+    blade_cd0: float = 0.008               # blade section drag polar: cd = cd0 + cd2 * cl^2
+    blade_cd2: float = 0.012
+    stall_margin: float = 0.85             # use at most 85 % of the stall-limited blade loading (gusts, manoeuvre)
+    max_advance_ratio: float = 0.35
     induced_factor: float = 1.15           # non-ideal induced losses (k)
     cabin_half_width_m: float = 1.0        # 2x2 seating
     tip_clearance_m: float = 0.35
@@ -193,6 +202,7 @@ def conservative(**overrides) -> Design:
     d = Design()
     d.mission.reserve_cruise_min = 30.0
     d.rotors.figure_of_merit = 0.72
+    d.rotors.cruise_rpm_min_frac = 1.0     # fixed-speed rotors
     d.eff.flat_plate_area_m2 = 2.0
     d.battery.specific_energy_whkg = 230.0
     d.battery.max_c_rate = 6.0

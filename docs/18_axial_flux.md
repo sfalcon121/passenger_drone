@@ -27,6 +27,9 @@ generators, on both the primary (turbine) and budget (V8) models. Values are in
 
 ## Result (500 km with full payload into a 25 kt headwind)
 
+At the time of this change. Improved blades and variable rotor speed (doc 12) later took the
+primary to 3,067 kg and the budget model to 3,379 kg.
+
 | | Primary before | **Primary now** | Budget before | **Budget now** |
 |---|---|---|---|---|
 | Takeoff weight | 3,582 kg | **3,371 kg** (−211) | 3,853 kg | **3,643 kg** (−210) |

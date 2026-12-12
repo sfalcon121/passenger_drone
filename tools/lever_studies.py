@@ -44,7 +44,8 @@ def main() -> str:
              "Motors 5 kW/kg instead of 8": dict(equip__motor_kw_per_kg=5.0),
              "Drag area 2.0 m² instead of 1.2": dict(eff__flat_plate_area_m2=2.0),
              "Battery 230 Wh/kg, 6C": dict(battery__specific_energy_whkg=230.0, battery__max_c_rate=6.0),
-             "Rotor figure of merit 0.72 instead of 0.75": dict(rotors__figure_of_merit=0.72),
+             "Ordinary blades: figure of merit 0.75 instead of 0.78": dict(rotors__figure_of_merit=0.75),
+             "Fixed rotor speed (no slow-down in cruise)": dict(rotors__cruise_rpm_min_frac=1.0),
              "Parachutes 2 % MTOW each": dict(equip__parachute_mtow_fraction=0.02),
              "Generator 2.0 kW/kg instead of 2.5": dict(hybrid__genset_kw_per_kg=2.0),
              "30 min reserve instead of 20": dict(mission__reserve_cruise_min=30.0)}
@@ -63,13 +64,15 @@ def main() -> str:
     out += ["", "## 4. Rotor and propeller levers", "",
             "| Change | MTOW change | Fuel change | Hover kW | Cruise kW |", "|---|---|---|---|---|",
             f"| Primary design | {m0:,.0f} kg | {r0.info['fuel_usable_kg']:.0f} kg | {r0.powers_kw['hover']:.0f} | {r0.powers_kw['cruise']:.0f} |"]
-    rot = {"Better blades: figure of merit 0.75 → 0.78": dict(rotors__figure_of_merit=0.78),
-           "Best blades: figure of merit → 0.80": dict(rotors__figure_of_merit=0.80),
+    rot = {"Ordinary blades: figure of merit 0.78 → 0.75": dict(rotors__figure_of_merit=0.75),
+           "Best-in-class blades: figure of merit 0.78 → 0.80": dict(rotors__figure_of_merit=0.80),
+           "Fixed rotor speed in cruise (no rpm reduction)": dict(rotors__cruise_rpm_min_frac=1.0),
+           "Blade stall margin 0.75 instead of 0.85": dict(rotors__stall_margin=0.75),
            "Stack untuned: interference 1.08 → 1.16": dict(rotors__stack_interference=1.16),
            "Stack poorly tuned: interference 1.08 → 1.25": dict(rotors__stack_interference=1.25),
            "Stack at NASA test level: interference 1.08 → 1.00": dict(rotors__stack_interference=1.00),
            "Rotors 7.0 → 7.5 m": dict(rotors__diameter_m=7.5),
-           "Blades 0.78 + fairings (drag 1.2 → 0.9 m²)": dict(rotors__figure_of_merit=0.78, eff__flat_plate_area_m2=0.9)}
+           "Hub and arm fairings (drag 1.2 → 0.9 m²)": dict(eff__flat_plate_area_m2=0.9)}
     for k, v in rot.items():
         r = size(mod(b, **v))
         if r.closed:

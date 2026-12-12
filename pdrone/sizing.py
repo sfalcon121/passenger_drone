@@ -4,6 +4,8 @@ Physics (per arm, stacked rotor pair treated as one disk):
   hover        P = k_stack * T * v_h / FM,            v_h = sqrt(T / (2 rho A))
   forward      P = k_stack*k*T*v_i + P_profile*(1+4.65 mu^2) + 0.5 rho V^3 f
                v_i from Glauert: v_i = v_h^2 / sqrt((V cos a)^2 + (V sin a + v_i)^2)
+               P_profile scales with (Vt/Vt_hover)^3 * cd(cl)/cd(cl_hover) when the rotors
+               slow down in cruise (variable rpm), within a retreating-blade stall limit.
 Mass: fixed equipment + MTOW fractions + motors + powertrain, iterated to
 convergence. A design "does not close" when MTOW diverges.
 """
@@ -49,7 +51,14 @@ def hover_power_shaft(d: Design, weight_n: float, lifting_arms: float | None = N
     return n * r.stack_interference * T * vh / r.figure_of_merit
 
 
-def forward_power_shaft(d: Design, weight_n: float, V: float) -> float:
+def _ct_sigma_limit(mu: float) -> float:
+    """Stall-limited blade loading in level forward flight (McHugh-type boundary, simplified)."""
+    return 0.12 - 0.05 * mu
+
+
+def _forward_parts(d: Design, weight_n: float, V: float):
+    """Induced + parasite power, hover profile power and thrust/weight at airspeed V.
+    Only the profile term depends on rotor speed."""
     r, rho = d.rotors, d.mission.rho
     A = geometry(d).disk_area_per_arm_m2
     n = r.n_arms
@@ -68,10 +77,49 @@ def forward_power_shaft(d: Design, weight_n: float, V: float) -> float:
     vh_hover = math.sqrt((weight_n / n) / (2 * rho * A))
     p_ind_hover = r.stack_interference * r.induced_factor * weight_n * vh_hover
     p_profile = max(p_hover - p_ind_hover, 0.0)
-    mu = V / r.tip_speed_mps
-    return (n * r.stack_interference * r.induced_factor * T * vi
-            + p_profile * (1 + 4.65 * mu ** 2)
-            + drag * V)
+    fixed = n * r.stack_interference * r.induced_factor * T * vi + drag * V
+    return fixed, p_profile, T / (weight_n / n)
+
+
+def _profile_power(d: Design, p_profile: float, t_ratio: float, V: float, vt: float) -> float:
+    r = d.rotors
+    k = vt / r.tip_speed_mps
+    cl_h = 6 * r.hover_ct_sigma
+    cl = cl_h * t_ratio / k ** 2
+    cd_ratio = (r.blade_cd0 + r.blade_cd2 * cl ** 2) / (r.blade_cd0 + r.blade_cd2 * cl_h ** 2)
+    return p_profile * k ** 3 * cd_ratio * (1 + 4.65 * (V / vt) ** 2)
+
+
+def _best_tip(d: Design, p_profile: float, t_ratio: float, V: float) -> float:
+    r = d.rotors
+    vt_h = r.tip_speed_mps
+    if r.cruise_rpm_min_frac >= 1.0 or V < 1.0:
+        return vt_h
+    lo = max(r.cruise_rpm_min_frac * vt_h, V / r.max_advance_ratio)
+    for _ in range(30):     # stall limit depends on mu, which depends on vt
+        need = vt_h * math.sqrt(r.hover_ct_sigma * t_ratio / (r.stall_margin * _ct_sigma_limit(V / lo)))
+        if need <= lo + 1e-6:
+            break
+        lo = need
+    if lo >= vt_h:
+        return vt_h
+    f = lambda vt: _profile_power(d, p_profile, t_ratio, V, vt)     # convex in vt
+    if f(lo + 0.05) >= f(lo):
+        return lo                     # usually stall-limited: slowest allowed speed is best
+    return _golden_min(f, lo, vt_h, tol=0.05)
+
+
+def cruise_tip_speed(d: Design, weight_n: float, V: float) -> float:
+    """Rotor tip speed the flight controller picks at airspeed V: lowest power within
+    the rpm range, the advance-ratio cap and the retreating-blade stall margin."""
+    _, p_profile, t_ratio = _forward_parts(d, weight_n, V)
+    return _best_tip(d, p_profile, t_ratio, V)
+
+
+def forward_power_shaft(d: Design, weight_n: float, V: float) -> float:
+    fixed, p_profile, t_ratio = _forward_parts(d, weight_n, V)
+    vt = _best_tip(d, p_profile, t_ratio, V)
+    return fixed + _profile_power(d, p_profile, t_ratio, V, vt)
 
 
 def _golden_min(f, a: float, b: float, tol: float = 1e-3) -> float:
@@ -221,7 +269,7 @@ def size(d: Design, mtow_guess: float = 3000.0, max_mtow: float = 25000.0) -> Si
     res.energy_kwh = {"mission": e_mission / 1000, "reserve": e_reserve / 1000,
                       "battery_nominal": batt_nominal_kwh, "fuel_electrical": e_fuel}
     res.info = {
-        "cruise_speed_mps": V, "best_range_speed_mps": v_range, "best_endurance_speed_mps": v_endur,
+        "cruise_speed_mps": V, "cruise_tip_speed_mps": cruise_tip_speed(d, W, V), "best_range_speed_mps": v_range, "best_endurance_speed_mps": v_endur,
         "effective_ld": W * V / (p_cruise * eta),
         "disk_loading_n_m2": W / (d.rotors.n_arms * geo.disk_area_per_arm_m2),
         "arm_length_m": geo.arm_length_m, "footprint_m": geo.footprint_m,

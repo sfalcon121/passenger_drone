@@ -17,7 +17,7 @@ geometry or data. Effects are from the sizing model with all other ideas in plac
 | 8 | **Front wing stalls first** (quadplane alternative only) | Opener/Pivotal BlackFly (lower forward wing stalls first, nose drops) | Quadplane front wing mounted low at +2° incidence (`Wing.front_incidence_deg`, `stall_order()`) | 0 | Natural stall recovery for the tandem-wing alternative |
 
 **Net:** MTOW 3,172 → **3,582 kg** (+410 kg, +13 %). Figures in this doc are from when the ideas were adopted; the later axial-flux change (doc 18)
-brought MTOW to 3,371 kg. The robustness rule (doc 15) accepts the
+and improved variable-rpm blades (doc 12) brought MTOW to 3,067 kg. The robustness rule (doc 15) accepts the
 weight: ideas 1, 2, 3 and 7 are direct safety and maintenance gains. Idea 4 turns hover from
 battery-limited (28 min) into unlimited, and a battery problem can no longer end a hover.
 

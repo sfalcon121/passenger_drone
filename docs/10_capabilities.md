@@ -12,20 +12,20 @@ payload into a 25 kt headwind**. Values come from `docs/generated/analysis_repor
 | | Primary (turboshaft) | Budget (V8) |
 |---|---|---|
 | Seats / payload | 4 / 1,400 lb (635 kg) | same |
-| Max takeoff weight | **3,371 kg (7,433 lb)** | 3,643 kg (8,032 lb) |
-| Range, full payload, still air | **763 km (412 nm)** | 748 km (404 nm) |
-| Range, full payload, 25 kt headwind | **545 km** | 534 km |
-| Range, pilot only | 950 km | 923 km |
-| Endurance (loiter) | 4.9 h at 123 km/h | 4.8 h at 127 km/h |
+| Max takeoff weight | **3,067 kg (6,762 lb)** | 3,379 kg (7,449 lb) |
+| Range, full payload, still air | **749 km (405 nm)** | 739 km (399 nm) |
+| Range, full payload, 25 kt headwind | **535 km** | 527 km |
+| Range, pilot only | 943 km | 911 km |
+| Endurance (loiter) | 5.1 h at 118 km/h | 4.9 h at 123 km/h |
 | Cruise speed | 162 km/h (87 kt) | 162 km/h |
-| Engine load in cruise | **~44 %** | ~68 % |
-| Climb rate at MTOW | **14.3 m/s (2,815 ft/min)** | 9.7 m/s |
-| Continuous hover | **unlimited (generator alone)** | ~22 min |
-| Hover ceiling (power), standard / hot day | ~6,300 / ~5,600 m* | ~3,700 / ~3,000 m* |
+| Engine load in cruise | **~35 %** | ~55 % |
+| Climb rate at MTOW | **15.8 m/s (3,110 ft/min)** | 10.5 m/s |
+| Continuous hover | **unlimited (generator alone)** | ~39 min |
+| Hover ceiling (power), standard / hot day | ~7,100 / ~6,400 m* | ~4,300 / ~3,700 m* |
 | Wind for takeoff/landing | 35 kt any direction + 15 kt gust | same |
 | Water | **amphibious: lands on water routinely** | same |
 | Electric-only (quiet) takeoff and landing | yes | yes |
-| Fuel capacity | Jet-A / SAF, ~605 L | gasoline, ~526 L |
+| Fuel capacity | Jet-A / SAF, ~480 L | gasoline, ~424 L |
 | Footprint | 14.3 m square | 14.3 m square |
 
 \* Power-limited only. Blade stall at altitude isn't modeled, so real ceilings will be lower.
@@ -34,7 +34,7 @@ payload into a 25 kt headwind**. Values come from `docs/generated/analysis_repor
 
 | Payload | 0 kg | 150 kg | 300 kg | 450 kg | 635 kg (max) |
 |---|---|---|---|---|---|
-| Range | 988 km | 927 km | 871 km | 821 km | 763 km |
+| Range | 984 km | 917 km | 859 km | 807 km | 749 km |
 
 ## What it survives
 
@@ -43,13 +43,13 @@ payload into a 25 kt headwind**. Values come from `docs/generated/analysis_repor
 | Any 1 motor fails | Continues, lands normally (8/8 cases controllable) |
 | Any 2 motors on different arms fail | Controlled hover and landing (24/24 cases) |
 | Both motors on one arm fail | **Not controllable**: parachutes. Prevented by design segregation (SR-03) and per-motor power modules |
-| One of the two generators fails | **Continues the mission**: 300 kW left vs 263 kW cruise; battery covers hover |
+| One of the two generators fails | **Continues the mission**: 300 kW left vs 208 kW cruise; battery covers hover |
 | Engine stops (both generators) | Battery-only flight to the nearest site and landing (≥ 26 kWh margin all mission) |
-| One battery module fails or overheats | Isolated; generator + 7 modules (1,262 kW) vs 508 kW hover; lands normally |
+| One battery module fails or overheats | Isolated; generator + 7 modules (1,133 kW) vs 424 kW hover; lands normally |
 | Fire in a motor nacelle | Motor isolated, 2 extinguisher shots, flies on 7 motors |
 | Fuel low / headwind | Energy management diverts or lands with reserve intact |
 | Traffic / obstacle | Automatic avoidance (AUTO, MANUAL); warning (FREESTYLE) |
-| Water landing | Normal operation on amphibious floats (4.3 m³ buoyancy) |
+| Water landing | Normal operation on amphibious floats (3.9 m³ buoyancy) |
 | Catastrophic event above ~15 m (target) | Two ballistic parachutes, 7.5 m/s descent (10.6 m/s on one) |
 
 ## Wind as a resource (doc 13)
@@ -60,7 +60,7 @@ updraft cuts cruise power by about a quarter while the aircraft is in it.
 
 ## What it can't do (honest limits)
 
-- **Battery-only operation:** ~51 km. Battery-only 500 km needs ~1,200 Wh/kg packs.
+- **Battery-only operation:** ~67 km. Battery-only 500 km needs ~1,050 Wh/kg packs.
 - **Known icing:** not designed for it.
 - **Small landing spots:** needs a ~15 × 15 m clear area plus margins (vertiport standard).
 - **Fast flight:** capped at 162 km/h. Wingless rotors become inefficient and rough above that.

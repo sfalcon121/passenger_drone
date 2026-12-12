@@ -27,9 +27,9 @@ This rewrite keeps the original design targets intact:
 |---|---|
 | Layout | 4-seat hybrid passenger multicopter, 4 arms |
 | Rotors | Two stacked, co-rotating, variable-pitch rotors per arm; 8 motors total |
-| Powertrain | Series hybrid: 600 kW turbogenerator, two axial-flux generators, 8 isolated battery modules, direct-drive axial-flux rotor motors |
-| MTOW | ≈ 3,371 kg / 7,433 lb |
-| Payload and range | 1,400 lb payload for 500 km into a 25 kt headwind; 763 km still air |
+| Powertrain | Series hybrid: 600 kW turbogenerator, two axial-flux generators, 8 isolated battery modules, direct-drive axial-flux rotor motors, improved blades with variable rotor speed |
+| MTOW | ≈ 3,067 kg / 6,762 lb |
+| Payload and range | 1,400 lb payload for 500 km into a 25 kt headwind; 749 km still air |
 | Cruise speed | 162 km/h |
 | Hover | Design target: unlimited hover on generator alone; 3,200 m hot-day hover ceiling |
 | Failure survivability | Single motor failure; any two motor failures on different arms; generator failure; battery-string failure |
@@ -57,7 +57,7 @@ To keep the pro bono intent clear:
   Passenger flight is outside the project's intent and is not supported by this reference design.
 
 **Why the target is so far below a commercial estimate.** Doc 17 prices a prototype at
-$2.6M–$7.1M, but that figure uses commercial rates: parts bought new from suppliers who build in
+$2.5M–$6.8M, but that figure uses commercial rates: parts bought new from suppliers who build in
 margin, overhead and certification cost, plus paid assembly labor. The challenge is to work
 around that cost structure. That means building from enthusiast-made parts, surplus and
 salvaged components, shared tooling, and volunteer time, not reproducing a for-profit production

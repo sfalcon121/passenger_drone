@@ -65,8 +65,8 @@ class TestPerformance(unittest.TestCase):
     def test_600kw_generator_hovers_unlimited(self):
         self.assertTrue(math.isinf(hover_endurance_min(self.d, self.r, self.r.mtow_kg, 20.0)))
 
-    def test_425kw_generator_hover_is_battery_limited(self):
-        d = replace(self.d, hybrid=replace(self.d.hybrid, genset_fixed_kw=425.0))
+    def test_small_generator_hover_is_battery_limited(self):
+        d = replace(self.d, hybrid=replace(self.d.hybrid, genset_fixed_kw=345.0))
         r = size(d)
         self.assertTrue(0 < hover_endurance_min(d, r, r.mtow_kg, 20.0) < math.inf)
 
@@ -82,9 +82,9 @@ class TestPerformance(unittest.TestCase):
 
 
 class TestV8Variant(unittest.TestCase):
-    def test_600hp_v8_needs_7m_rotors_and_burns_less_fuel(self):
+    def test_600hp_v8_needs_large_rotors_and_burns_less_fuel(self):
         d = with_genset(baseline(), "v8_600")
-        self.assertFalse(size(replace(d, rotors=replace(d.rotors, diameter_m=6.0))).closed)
+        self.assertFalse(size(replace(d, rotors=replace(d.rotors, diameter_m=5.0))).closed)
         r = size(replace(d, rotors=replace(d.rotors, diameter_m=7.0)))
         self.assertTrue(r.closed)
         t = size(with_genset(replace(d, rotors=replace(d.rotors, diameter_m=7.0)), "turboshaft_600"))

@@ -57,14 +57,14 @@ freedom-to-operate search: Joby, Archer, Wisk, Beta and others hold many eVTOL p
 
 | | Wingless multicopter | Tandem-wing quadplane |
 |---|---|---|
-| Takeoff weight | **3,371 kg** | 3,497 kg |
-| Fuel for the mission | 484 kg | **286 kg (−41 %)** |
-| Cruise speed | 162 km/h | **199 km/h** |
-| Engine load in cruise | 44 % | **32 %** |
+| Takeoff weight | **3,067 kg** | 3,430 kg |
+| Fuel for the mission | 384 kg | **279 kg (−27 %)** |
+| Cruise speed | 162 km/h | **197 km/h** |
+| Engine load in cruise | 35 % | **31 %** |
 | Cruise lift-to-drag | 6.1 | **12.6** |
 | Continuous hover | **unlimited** | unlimited |
-| Climb at full weight | **14.3 m/s** | 5.7 m/s |
-| Range, design tanks, still air / 25 kt | **763** / **545 km** | 687 / 517 km |
+| Climb at full weight | **15.8 m/s** | 5.8 m/s |
+| Range, design tanks, still air / 25 kt | **749** / **535 km** | 688 / 517 km |
 | Glide with total power loss | none | **11 : 1** |
 | Footprint | **14.3 × 14.3 m** | 14.3 × 16.7 m |
 | Lift motors running | whole flight | **~3 % of the flight** |
@@ -73,7 +73,7 @@ freedom-to-operate search: Joby, Archer, Wisk, Beta and others hold many eVTOL p
 
 ## Reading the result
 
-- **Efficiency:** the quadplane clearly wins: 41 % less fuel, the engine loafing at 32 %.
+- **Efficiency:** the quadplane clearly wins: 27 % less fuel, the engine loafing at 31 %.
 - **Range:** both meet the 500 km-into-25 kt design point. The multicopter shows more
   still-air range only because it carries bigger tanks. Fuel for fuel, the quadplane goes ~1.6×
   further.

@@ -6,13 +6,13 @@ section "Performance and cost".
 
 | | Primary (turbine multicopter) | Budget (V8 multicopter) | Efficiency alt. (quadplane) |
 |---|---|---|---|
-| Takeoff weight | 3,371 kg | 3,643 kg | 3,497 kg |
-| Range, still air / into 25 kt | **763 / 545 km** | 748 / 534 km | 687 / 517 km |
-| Cruise speed | 162 km/h | 162 km/h | **199 km/h** |
-| Climb at full weight | **14.3 m/s** | 9.7 m/s | 5.7 m/s |
-| Continuous hover | **unlimited** | 22 min | unlimited |
-| Fuel per 500 km trip | 484 kg | 389 kg | **286 kg** |
-| **Prototype hardware cost** | **$2.6M – $7.1M** | **$2.2M – $6.4M** | **$3.0M – $8.2M** |
+| Takeoff weight | 3,067 kg | 3,379 kg | 3,430 kg |
+| Range, still air / into 25 kt | **749 / 535 km** | 739 / 527 km | 688 / 517 km |
+| Cruise speed | 162 km/h | 162 km/h | **197 km/h** |
+| Climb at full weight | **15.8 m/s** | 10.5 m/s | 5.8 m/s |
+| Continuous hover | **unlimited** | 39 min | unlimited |
+| Fuel per 500 km trip | 384 kg | 314 kg | **279 kg** |
+| **Prototype hardware cost** | **$2.5M – $6.8M** | **$2.1M – $6.1M** | **$2.9M – $8.1M** |
 
 What the cost numbers are, and aren't:
 

@@ -7,20 +7,20 @@ Implementation: `pdrone/hybrid.py` (power management + mission simulation),
 
 Owner decision: plenty of power in reserve. With the off-the-shelf turbogenerator idea (doc 16)
 the generator is a **600 kW-class unit with two axial-flux generators (2 × 300 kW)**, and it runs at
-**~44 % load in cruise**. The reserve power isn't wasted. It's what holds
+**~35 % load in cruise**. The reserve power isn't wasted. It's what holds
 the aircraft in long hovers, climbs, gusts and failures, and an engine that loafs lasts longer.
 
 | | Minimum generator (cruise-sized) | **600 kW turbogenerator, 2 generators (primary)** |
 |---|---|---|
 | Generator rating | 275 kW | **600 kW (2 × 300)** |
-| Engine load in cruise | 87 % | **44 %** |
+| Engine load in cruise | 87 % | **35 %** |
 | Continuous hover | ~15 min | **unlimited: hovers on the generator alone** |
-| Climb rate at MTOW | ~10 m/s | **14.3 m/s** |
-| One generator fails | — (single generator) | **mission continues** (300 kW vs 263 kW cruise) |
+| Climb rate at MTOW | ~10 m/s | **15.8 m/s** |
+| One generator fails | — (single generator) | **mission continues** (300 kW vs 208 kW cruise) |
 | Fully electric quiet takeoff + landing | ❌ | **✅** |
-| MTOW (7.0 m rotors, all doc 16 ideas) | 2,856 kg | 3,371 kg |
+| MTOW (7.0 m rotors, all doc 16 ideas) | 2,589 kg | 3,067 kg |
 
-The extra ~515 kg of takeoff weight buys all of that. That's a good trade for a passenger aircraft.
+The extra ~480 kg of takeoff weight buys all of that. That's a good trade for a passenger aircraft.
 
 ## Architecture: series hybrid
 
@@ -49,7 +49,7 @@ The extra ~515 kg of takeoff weight buys all of that. That's a good trade for a 
   engine output to hold the battery at its target charge.
 - **Eight isolated battery modules, one per motor** (doc 16, idea 2), each with its own
   contactor, fuse, fire barrier and overboard vent, tied to bus A or B. The two motors on each
-  arm draw from different halves (SR-03). Modules are 44 kg / 12 kWh and swappable by two people.
+  arm draw from different halves (SR-03). Modules are 35 kg / 9.5 kWh and swappable by two people.
 - **Two generators on the one engine**, one feeding each bus half (doc 16, idea 1).
 
 ## How power flows in a 500 km flight (primary, `quiet_arrival` policy, simulated, still air)
@@ -57,11 +57,11 @@ The extra ~515 kg of takeoff weight buys all of that. That's a good trade for a 
 | Phase | Motors need | Generator | Battery |
 |---|---|---|---|
 | Taxi (float-gear wheel motors) | 15 kW | 15 kW | — |
-| Takeoff hover | 507 kW | 507 kW (85 %) | 0 |
-| Climb | 370 kW | 370 kW | 0 |
-| Cruise | 261 → 247 kW (lighter as fuel burns) | load-following, ~41–44 % | held full |
-| Descent above 300 m | 180 kW | 180 kW | 0 |
-| Descent below 300 m + landing | 180 → 441 kW | **off (quiet, no exhaust at the pad)** | +180 → +441 kW |
+| Takeoff hover | 423 kW | 423 kW (71 %) | 0 |
+| Climb | 297 kW | 297 kW | 0 |
+| Cruise | 208 → 199 kW (lighter as fuel burns) | load-following, ~33–35 % | held full |
+| Descent above 300 m | 132 kW | 132 kW | 0 |
+| Descent below 300 m + landing | 132 → 374 kW | **off (quiet, no exhaust at the pad)** | +132 → +374 kW |
 
 The generator now carries the whole flight on its own. The battery is reserved for quiet
 arrivals, failures and peaks. In still air the aircraft lands with 214 kg of fuel against a
@@ -83,9 +83,9 @@ to refill the battery after an electric departure.
 
 | Failure | What happens | Status |
 |---|---|---|
-| One of the two generators fails | Other generator (300 kW) holds cruise (263 kW); battery covers hover | ✅ mission continues |
+| One of the two generators fails | Other generator (300 kW) holds cruise (208 kW); battery covers hover | ✅ mission continues |
 | Engine stops (both generators) | Battery alone flies to the nearest site (≤ 15 km with 30 km site spacing) and lands | ✅ simulated over the full mission |
-| One battery module lost or overheating | Isolated; generator + 7 modules = 1,262 kW vs 508 kW hover | ✅ sized in (`Battery.n_strings = 8`) |
+| One battery module lost or overheating | Isolated; generator + 7 modules = 1,133 kW vs 424 kW hover | ✅ sized in (`Battery.n_strings = 8`) |
 | One HV bus half lost | Takes one motor from each affected arm; allocation covers it | ✅ if buses are split per SR-03 |
 | Fuel exhaustion | Same as generator failure, plus energy alerts long before | ✅ `energy.py` |
 
@@ -101,14 +101,14 @@ Both fit the same bus interface, so they're **interchangeable** in the UR-10 sen
 | | **Primary: 600 kW turboshaft generator** | Budget: 600 hp V8 |
 |---|---|---|
 | Rotors | 7.0 m | 7.0 m (same layout) |
-| MTOW | **3,371 kg (7,433 lb)** | 3,643 kg (8,032 lb) |
+| MTOW | **3,067 kg (6,762 lb)** | 3,379 kg (7,449 lb) |
 | Generator system mass / rating | 254 kg / 600 kW | 501 kg / 425 kW |
-| Cruise load on engine | 44 % | 68 % |
-| Fuel capacity | 484 kg Jet-A/SAF (605 L) | 389 kg gasoline (526 L) |
-| Range, full payload, still air / 25 kt headwind | **763 / 545 km** | 748 / 534 km |
-| Continuous hover | **unlimited** | 22 min |
-| Climb at MTOW | **14.3 m/s** | 9.7 m/s |
-| One generator fails | **mission continues** | diverts (212 kW vs 290 kW cruise) |
+| Cruise load on engine | 35 % | 55 % |
+| Fuel capacity | 384 kg Jet-A/SAF (480 L) | 314 kg gasoline (424 L) |
+| Range, full payload, still air / 25 kt headwind | **749 / 535 km** | 739 / 527 km |
+| Continuous hover | **unlimited** | 39 min |
+| Climb at MTOW | **15.8 m/s** | 10.5 m/s |
+| One generator fails | **mission continues** | diverts (212 kW vs 234 kW cruise) |
 | Footprint | 14.3 m | 14.3 m |
 
 The V8 can't reach the 600 kW class at a sensible weight, so it stays at 425 kW. That's
@@ -128,7 +128,7 @@ seconds. Holding it for a 3-hour flight is a different engine.
 | Marine/industrial diesel | 8–9 L inline-6 marine diesels with continuous ratings | Yes | 700–900 kg | Far too heavy: the aircraft doesn't close |
 
 **Answer:** the engine type built to *maintain* this power is the **helicopter turboshaft**,
-and turbogenerators built on one exist (e.g. Safran TG600, 600 kW). At ~44 % cruise load
+and turbogenerators built on one exist (e.g. Safran TG600, 600 kW). At ~35 % cruise load
 it's loafing, as intended. The best vehicle engine is a **marine-duty V8 in
 the 600 hp class**. It's heavier, so it works at ~73 % load and burns ~10 % less fuel per km.
 

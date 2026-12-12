@@ -55,12 +55,38 @@ class TestAxialFlux(unittest.TestCase):
                          hybrid=replace(d.hybrid, fuel_kg_per_kwh_e=0.40))
         a, r = size(d), size(radial)
         self.assertTrue(a.closed and r.closed)
-        self.assertLess(a.mtow_kg, r.mtow_kg - 150)
+        self.assertLess(a.mtow_kg, r.mtow_kg - 100)
         self.assertLess(a.info["fuel_usable_kg"], r.info["fuel_usable_kg"])
 
     def test_badly_tuned_rotor_stack_still_closes(self):
         d = baseline()
         self.assertTrue(size(replace(d, rotors=replace(d.rotors, stack_interference=1.25))).closed)
+
+
+class TestRotorSpeed(unittest.TestCase):
+    """Doc 12: improved blades and slower rotors in cruise."""
+
+    def test_rotors_slow_down_in_cruise_within_stall_limit(self):
+        from pdrone.sizing import cruise_tip_speed, _ct_sigma_limit
+        d = baseline()
+        r = size(d)
+        W = r.mtow_kg * 9.80665
+        vt = cruise_tip_speed(d, W, 45.0)
+        self.assertLess(vt, d.rotors.tip_speed_mps)
+        self.assertGreaterEqual(vt, d.rotors.cruise_rpm_min_frac * d.rotors.tip_speed_mps)
+        ct_sigma = d.rotors.hover_ct_sigma * (d.rotors.tip_speed_mps / vt) ** 2
+        self.assertLessEqual(ct_sigma, d.rotors.stall_margin * _ct_sigma_limit(45.0 / vt) + 1e-3)
+        self.assertEqual(cruise_tip_speed(d, W, 0.0), d.rotors.tip_speed_mps)   # full rpm in hover
+
+    def test_variable_rpm_saves_cruise_power(self):
+        d = baseline()
+        fixed = replace(d, rotors=replace(d.rotors, cruise_rpm_min_frac=1.0))
+        self.assertLess(size(d).powers_kw["cruise"], size(fixed).powers_kw["cruise"])
+
+    def test_better_blades_are_lighter(self):
+        d = baseline()
+        ordinary = replace(d, rotors=replace(d.rotors, figure_of_merit=0.75))
+        self.assertLess(size(d).mtow_kg, size(ordinary).mtow_kg - 200)
 
 
 if __name__ == "__main__":

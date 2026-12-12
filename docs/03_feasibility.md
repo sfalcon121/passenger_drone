@@ -17,17 +17,17 @@ Full numbers: `docs/generated/analysis_report.md`. Model: `pdrone/sizing.py`, `p
    combinations, with each motor rated only 0.15 × weight (installed T/W 1.8 vs 2.4).
    It needs more parts and a larger footprint, and it's no longer a quadcopter.
 4. **500 km closes only as a series hybrid** with advanced-but-available hardware:
-   **Primary design: MTOW ≈ 3,371 kg (7,433 lb), 7.0 m rotors, 14.3 m footprint, 162 km/h
-   cruise, 600 kW turbogenerator (2 axial-flux generators) at ~44 % load, axial-flux rotor motors, amphibious.** Range with full
-   payload: 500 km into a 25 kt headwind, 763 km in still air.
-5. **Battery-only reaches ~51 km** with all the requested safety equipment. With today's
+   **Primary design: MTOW ≈ 3,067 kg (6,762 lb), 7.0 m rotors, 14.3 m footprint, 162 km/h
+   cruise, 600 kW turbogenerator (2 axial-flux generators) at ~35 % load, axial-flux rotor motors, improved variable-rpm blades, amphibious.** Range with full
+   payload: 500 km into a 25 kt headwind, 749 km in still air.
+5. **Battery-only reaches ~67 km** with all the requested safety equipment. With today's
    typical hardware it doesn't close at any range.
-6. **Rotor size is the biggest lever.** For 500 km into 25 kt: 6.0 m doesn't close, 6.5 m
-   needs 3,807 kg, **7.0 m (chosen) 3,371 kg**, 7.5 m ~3,137 kg (footprint 15.3 m).
+6. **Rotor size is the biggest lever.** For 500 km into 25 kt: 6.0 m needs 3,772 kg, 6.5 m
+   3,305 kg, **7.0 m (chosen) 3,067 kg**, 7.5 m ~2,915 kg (footprint 15.3 m).
 7. **Solar roof ≈ 0.4 % of cruise power.** Good for ground trickle charging and an independent
    avionics source; it doesn't extend range in flight.
 8. **Wind:** helicopter-class 35 kt + 15 kt gust is easily met in steady-state terms. Into a
-   25 kt headwind the primary design still flies 545 km (sized for it, doc 11).
+   25 kt headwind the primary design still flies 535 km (sized for it, doc 11).
 
 ## What the two-failure requirement costs
 
@@ -46,7 +46,9 @@ floats, fire bottles and solar roof together add ~260 kg (~8 % MTOW).
 | Parachutes | 15 kg + 1.2 % MTOW each | 15 kg + 2.0 % |
 | Drag area | 1.2 m² | 2.0 m² |
 | Reserve | 20 min | 30 min |
-| Figure of merit | 0.75 | 0.72 |
+| Figure of merit | 0.78 | 0.72 |
+| Rotor speed in cruise | 80–100 % (stall-limited) | fixed |
+| Motor + inverter efficiency | 95 % (axial flux) | 92 % |
 
 The local `drone` model reviewed the first assumption set. Its points on battery usable SOC,
 parachute mass, solar efficiency and cruise L/D were adopted. Cruise L/D is now computed from

@@ -71,7 +71,7 @@ def main() -> str:
                 f"- **MTOW {r.mtow_kg:,.0f} kg ({r.mtow_kg / LB:,.0f} lb)**, empty (excl. payload & fuel) {i['empty_mass_kg']:,.0f} kg",
                 f"- Payload {d.mission.payload_kg:,.0f} kg (1,400 lb), range {d.mission.range_km:.0f} km + {d.mission.reserve_cruise_min:.0f} min reserve",
                 f"- Footprint {i['footprint_m']:.1f} m square (rotor tip to tip), arm length {i['arm_length_m']:.2f} m, disk loading {i['disk_loading_n_m2']:.0f} N/m²",
-                f"- Cruise {i['cruise_speed_mps']:.0f} m/s ({i['cruise_speed_mps'] * 3.6:.0f} km/h), effective L/D {i['effective_ld']:.2f}, flight time {i['flight_time_h']:.1f} h",
+                f"- Cruise {i['cruise_speed_mps']:.0f} m/s ({i['cruise_speed_mps'] * 3.6:.0f} km/h), rotor tip speed {i['cruise_tip_speed_mps']:.0f} m/s in cruise (hover {d.rotors.tip_speed_mps:.0f}), effective L/D {i['effective_ld']:.2f}, flight time {i['flight_time_h']:.1f} h",
                 "", "| Mass item | kg | % MTOW |", "|---|---|---|"]
         for k_, v in sorted(r.masses.items(), key=lambda kv: -kv[1]):
             out.append(f"| {k_} | {v:,.0f} | {100 * v / r.mtow_kg:.1f} |")
