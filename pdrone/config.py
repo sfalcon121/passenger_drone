@@ -18,7 +18,7 @@ class Mission:
     range_km: float = 500.0                # user requirement
     cruise_speed_mps: float | None = None  # None = fly at best-range speed (computed)
     max_speed_mps: float = 45.0            # 162 km/h cap: edge-wise rotor limits (advance ratio ~0.25)
-    design_headwind_mps: float = 0.0       # range is quoted in still air (industry convention); see wind.py
+    design_headwind_mps: float = 25 * 0.514444  # owner decision: 500 km guaranteed into a 25 kt headwind (~770 km still air)
     hover_time_s: float = 180.0            # takeoff + landing hover/manoeuvre, total
     reserve_cruise_min: float = 20.0       # §91.151(b) rotorcraft VFR = 20 min; confirm vs. certification/ops basis
     reserve_hover_s: float = 120.0         # landing at the alternate
@@ -30,7 +30,7 @@ class Rotors:
     layout: str = "stacked_x8"             # see pdrone.allocation.LAYOUTS
     n_arms: int = 4
     rotors_per_arm: int = 2
-    diameter_m: float = 6.5                # large rotors: low disk loading -> needs collective-pitch control
+    diameter_m: float = 7.0                # owner decision: best efficiency/performance/range; needs collective pitch
     figure_of_merit: float = 0.75         # good large-rotor value
     stack_interference: float = 1.16       # induced-power factor for a 2-rotor stack vs 1 rotor
     torque_to_thrust_m: float = 0.11       # Q/T = R*Cq/Ct, for yaw authority
@@ -145,10 +145,10 @@ class Design:
 # class) and normally run near 60 % load, for stability margin and longevity.
 _COMMON = dict(genset_fixed_kw=0.0, engine_derate_mass_kg=0.0)
 GENSETS = {
-    # BASELINE. 600 shp-class helicopter turboshaft + high-speed generator.
+    # PRIMARY DESIGN. 600 shp-class helicopter turboshaft + high-speed generator.
     "turboshaft_600": dict(_COMMON, genset_type="turboshaft_600", fuel="Jet-A", fuel_density_kg_l=0.80,
                            genset_kw_per_kg=2.5, fuel_kg_per_kwh_e=0.40, genset_fixed_kw=425.0),
-    # 600 hp-continuous-class V8 (marine-duty or heavy-built turbo big-block), generator
+    # BUDGET ALTERNATIVE (same 7.0 m rotor layout). 600 hp-continuous-class V8 (marine-duty), generator
     # rated for its full output. ~300 kg engine + ~100 kg turbo/cooling/exhaust/mounts
     # + ~55 kg generator + ~15 kg rectifier  =>  ~0.9 kW/kg at 425 kW.
     # Turbo gasoline at steady part load ~0.27 kg/kWh shaft -> ~0.29 per kWh electric.

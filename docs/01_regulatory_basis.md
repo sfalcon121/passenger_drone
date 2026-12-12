@@ -52,7 +52,7 @@ required; extra equipment for IFR or night. All are in the avionics mass allowan
 - Carrying passengers for money requires a **Part 135** certificate.
 - **No current US path exists for carrying passengers without a pilot on board.** AUTO mode
   is therefore a pilot-supervised autopilot. A pilot is always on board and can interrupt.
-- The FAA has released draft vertiport design standards. This aircraft's 13.3 m footprint
+- The FAA has released draft vertiport design standards. This aircraft's 14.3 m footprint
   sets the touchdown/lift-off area size.
 
 ## Realistic route for an open-source project

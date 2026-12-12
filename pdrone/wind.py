@@ -78,4 +78,6 @@ def assess_wind(d: Design, res: SizingResult, limits: Limits = Limits()) -> Wind
     notes.append("large (6-7 m) rotors need collective-pitch control for gust-rejection bandwidth")
     if mtow_hw is None:
         notes.append("full 500 km into a 25 kt headwind does not close: reserve covers part of it")
+    if range_hw >= 0.99 * m.range_km:
+        notes.append(f"design point: {m.range_km:.0f} km into a {w.cruise_headwind_kt:.0f} kt headwind is met")
     return WindReport(v, tilt, tilt_allowed, p_wind, p_avail, used, hold, range_hw, mtow_hw, passed, notes)

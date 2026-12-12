@@ -30,7 +30,7 @@ certification basis. Items marked † were added after a red-team review by the 
 | H20 | †Small-drone collision in sensor blind spot | HAZ | Overlapping camera/radar coverage | Coverage analysis |
 | H21 | Controlled flight into terrain/obstacles | CAT | Lidar/radar ground + obstacle tracks; ground-proximity protection | Terrain/obstacle database |
 | H22 | Energy exhaustion | CAT | Reserve + divert/land-now logic (`energy.py`) | Validated SOC/SOH estimator |
-| H23 | Ditching | HAZ | Floats (3.7 m³), exits usable on water | Flotation stability, sea state |
+| H23 | Ditching | HAZ | Floats (4.0 m³), exits usable on water | Flotation stability, sea state |
 | H24 | Parachute fails / deployed below dead-zone height | CAT | Two canopies; warning below min height | Supplier test data |
 | H25 | **Inadvertent parachute deployment** with rotors running | CAT | Arming interlock + guarded handle; auto-deploy logic needs 2 independent conditions | Deployment logic integrity |
 | H26 | Inadvertent float inflation in flight | HAZ | Auto inflation only on immersion sensors | — |

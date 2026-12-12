@@ -28,7 +28,7 @@ class TestHybrid(unittest.TestCase):
 
     def test_minimum_generator_cannot_do_quiet_departure(self):
         d = with_genset(baseline(), "turboshaft_min")
-        d = replace(d, rotors=replace(d.rotors, diameter_m=6.0))
+        d = replace(d, rotors=replace(d.rotors, diameter_m=6.0), mission=replace(d.mission, design_headwind_mps=0.0))
         q = simulate(d, size(d), POLICIES["quiet"])
         self.assertFalse(q.ok)
 
@@ -50,8 +50,9 @@ class TestPerformance(unittest.TestCase):
         self.assertLess(isa_density(2000, 20), isa_density(2000))
 
     def test_range_meets_requirement(self):
-        rng = range_km(self.d, self.r, self.d.mission.payload_kg, self.r.info["fuel_usable_kg"])
-        self.assertGreaterEqual(rng, 500)
+        f = self.r.info["fuel_usable_kg"]
+        self.assertGreaterEqual(range_km(self.d, self.r, self.d.mission.payload_kg, f), 700)
+        self.assertGreaterEqual(range_km(self.d, self.r, self.d.mission.payload_kg, f, 25 * 0.514444), 495)
 
     def test_less_payload_more_range(self):
         f = self.r.info["fuel_usable_kg"]
@@ -79,6 +80,7 @@ class TestV8Variant(unittest.TestCase):
         self.assertTrue(r.closed)
         t = size(with_genset(replace(d, rotors=replace(d.rotors, diameter_m=7.0)), "turboshaft_600"))
         self.assertLess(r.info["fuel_usable_kg"], t.info["fuel_usable_kg"])
+        self.assertGreater(r.mtow_kg, t.mtow_kg)   # turbine is the lighter, higher-performance primary
 
     def test_600hp_baseline_runs_cruise_near_60_percent(self):
         r = size(baseline())

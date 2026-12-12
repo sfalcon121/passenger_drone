@@ -8,16 +8,19 @@ design can go before licensed engineering, testing and the FAA take over.
 
 ## Result in one paragraph
 
-A 4-arm aircraft with **two stacked, co-rotating, 6.5 m variable-pitch rotors per arm**
-(8 motors) and a **series-hybrid** powertrain closes at **MTOW ≈ 2,946 kg (6,495 lb)**. It
-carries **1,400 lb payload 538 km** at 162 km/h, with a 13.3 m footprint and every requested
-safety system. The generator is in the **600 hp class and loafs at ~59 % in cruise**. That
-reserve gives ~35 min continuous hover, 11 m/s climb, a 3,500 m hot-day hover ceiling and
+**Primary design** (chosen for best efficiency, performance and range): a 4-arm aircraft with
+**two stacked, co-rotating, 7.0 m variable-pitch rotors per arm** (8 motors) and a
+**series-hybrid** powertrain with a **600 shp-class turboshaft generator**. It closes at
+**MTOW ≈ 3,172 kg (6,994 lb)** and carries **1,400 lb 500 km into a 25 kt headwind** (770 km
+in still air) at 162 km/h, with a 14.3 m footprint and every requested safety system. The
+generator loafs at ~60 % in cruise. That reserve gives ~28 min continuous hover, 10 m/s
+climb, a 3,200 m hot-day hover ceiling and
 fully electric quiet takeoffs and landings. It survives any single motor failure, any two on
 different arms, a generator failure and a battery-string failure. **It can't survive losing
 both motors on the same arm.** No 4-arm layout can; that needs design segregation plus the
-parachutes, or a 6-arm layout. A 600 hp V8 generator works as an alternative with 7.0 m
-rotors. Battery-only reaches ~37 km.
+parachutes, or a 6-arm layout. The **budget alternative** swaps in a 600 hp marine-duty V8
+generator on the same rotor layout (3,708 kg, 757 km). Battery-only reaches ~50 km.
+AUTO mode uses the wind: it picks the cruise altitude with the best winds aloft.
 
 ## Layout
 
@@ -36,6 +39,7 @@ docs/
   10_capabilities.md         what the aircraft can do and survive
   11_path_to_500km.md        what buys range, battery-only requirements, robustness
   12_rotor_efficiency.md     rotor/propeller changes for range and efficiency
+  13_wind_energy.md          using the wind: what works (altitude, rising air) and what doesn't
   generated/analysis_report.md   all numbers (regenerate, don't edit)
 pdrone/                      Python, standard library only
   config.py        every assumption, in one place
@@ -45,6 +49,7 @@ pdrone/                      Python, standard library only
   wind.py          helicopter-class wind checks
   hybrid.py        power management + 500 km mission simulation
   performance.py   payload-range, hover ceiling/endurance, climb, failures
+  windops.py       wind-aware cruise altitude and rising-air planning
   modes.py         flight-mode manager
   envelope.py      envelope protection (bank, vortex ring, ground, geofence)
   collision.py     sensor fusion + collision avoidance
@@ -52,7 +57,8 @@ pdrone/                      Python, standard library only
   safety_systems.py  parachutes, fire bottles, flotation, solar
   interfaces.py    swappable propulsion units, FCC interface, triplex voter
 tools/run_analysis.py        regenerates docs/generated/analysis_report.md
-tests/                       55 unit tests
+tools/lever_studies.py       regenerates docs/generated/lever_studies.md
+tests/                       59 unit tests
 ```
 
 ## Use

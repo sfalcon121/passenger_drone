@@ -17,16 +17,17 @@ Full numbers: `docs/generated/analysis_report.md`. Model: `pdrone/sizing.py`, `p
    combinations, with each motor rated only 0.15 × weight (installed T/W 1.8 vs 2.4).
    It needs more parts and a larger footprint, and it's no longer a quadcopter.
 4. **500 km closes only as a series hybrid** with advanced-but-available hardware:
-   **MTOW ≈ 2,946 kg (6,495 lb), 6.5 m rotors, 13.3 m footprint, 162 km/h cruise, 600 hp-class
-   generator at ~59 % load.** Range with full payload: 538 km.
-5. **Battery-only reaches ~37 km** with all the requested safety equipment. With today's
+   **Primary design: MTOW ≈ 3,172 kg (6,994 lb), 7.0 m rotors, 14.3 m footprint, 162 km/h
+   cruise, 600 shp-class turboshaft generator at ~60 % load.** Range with full payload: 500 km
+   into a 25 kt headwind, 770 km in still air.
+5. **Battery-only reaches ~50 km** with all the requested safety equipment. With today's
    typical hardware it doesn't close at any range.
-6. **Rotor size is the biggest lever.** 5.5 m rotors: 500 km no longer closes. 7.0 m rotors:
-   MTOW falls to ~2,750 kg with unlimited hover, but the footprint grows to 14.3 m.
+6. **Rotor size is the biggest lever.** For 500 km into 25 kt: 6.0 m doesn't close, 6.5 m
+   needs 3,664 kg, **7.0 m (chosen) 3,172 kg**, 7.5 m ~2,930 kg (footprint 15.3 m).
 7. **Solar roof ≈ 0.4 % of cruise power.** Good for ground trickle charging and an independent
    avionics source; it doesn't extend range in flight.
 8. **Wind:** helicopter-class 35 kt + 15 kt gust is easily met in steady-state terms. Into a
-   25 kt headwind the 500 km mission becomes ~384 km; bigger tanks restore 500 km (doc 11).
+   25 kt headwind the primary design still flies 550 km (sized for it, doc 11).
 
 ## What the two-failure requirement costs
 

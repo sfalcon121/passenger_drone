@@ -24,7 +24,7 @@ class TestSizing(unittest.TestCase):
     def test_bigger_rotors_lower_mtow(self):
         d = baseline()
         a = size(d)
-        b = size(replace(d, rotors=replace(d.rotors, diameter_m=7.0)))
+        b = size(replace(d, rotors=replace(d.rotors, diameter_m=7.5)))
         self.assertLess(b.mtow_kg, a.mtow_kg)
 
     def test_flotation_and_parachutes_present(self):
@@ -40,10 +40,10 @@ class TestWind(unittest.TestCase):
         self.assertTrue(w.passed)
         self.assertGreaterEqual(w.max_hold_wind_kt, 50)
 
-    def test_headwind_reduces_range(self):
+    def test_500km_into_25kt_headwind_is_met(self):
         d = baseline()
         w = assess_wind(d, size(d))
-        self.assertLess(w.range_in_headwind_km, d.mission.range_km)
+        self.assertGreaterEqual(w.range_in_headwind_km, 0.99 * d.mission.range_km)
 
 
 if __name__ == "__main__":

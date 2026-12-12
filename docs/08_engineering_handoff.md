@@ -9,9 +9,9 @@ test facilities and the FAA. Everything below needs them.
    move to 6 arms** (`coax_hex12`: 12 motors, survives all 66 two-motor failures,
    motors half the size, no longer a quadcopter). Next analysis step: size it with
    `sizing.py` (needs a 6-arm geometry function) and compare MTOW and footprint.
-2. **Generator engine:** 600 shp turboshaft (baseline, certification path) or 600 hp
-   marine-duty V8 with 7.0 m rotors (cheaper prototype). See doc 09. Battery-only is not an
-   option for 500 km (~37 km).
+2. **Decided:** primary design = 600 shp turboshaft generator, 7.0 m rotors; budget
+   alternative = 600 hp marine-duty V8 on the same rotor layout (doc 09). Battery-only is not
+   an option for 500 km (~50 km).
 3. **FREESTYLE scope:** passengers allowed (likely uncertifiable) or test/training only.
 4. **Parachute philosophy:** cluster (both needed: 10.6 m/s on one) or fully redundant (each
    canopy sized for MTOW: roughly double the parachute mass).
@@ -44,7 +44,7 @@ test facilities and the FAA. Everything below needs them.
    tests the allocation result directly.
 3. **PX4/ArduPilot SITL** with the same 8-motor geometry; port `envelope.py` and
    `collision.py` logic as companion-computer modules (ROS 2 / MAVSDK).
-4. **OpenVSP model** of the 13.3 m layout to refine drag area and rotor clearances.
+4. **OpenVSP model** of the 14.3 m layout to refine drag area and rotor clearances.
 5. Contact parachute and float suppliers early. Their data replaces the biggest guesses here.
 
 ## What NOT to do

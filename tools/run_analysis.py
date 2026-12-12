@@ -93,7 +93,7 @@ def main() -> str:
                 f"{i['solar_kwh_per_day']:.1f} kWh/day; {i['solar_days_to_full_battery']:.0f} sunny days to fill the battery", ""]
 
     # ---------------------------------------------------------------- trades
-    out += ["## 3. Trade studies", "", "### Rotor diameter and powertrain (advanced assumptions)", "",
+    out += ["## 3. Trade studies", "", "### Rotor diameter and powertrain (advanced assumptions, 500 km into 25 kt)", "",
             "| Rotor dia. (m) | Footprint (m) | Hybrid MTOW @500 km (kg) | Hybrid max range | Battery-only max range |",
             "|---|---|---|---|---|"]
     for D in (5.0, 5.5, 6.0, 6.5, 7.0):
@@ -147,7 +147,7 @@ def main() -> str:
         out.append("")
 
     # ---------------------------------------------------------------- generator options
-    out += ["## 6. Generator options (600 hp class vs. minimum size; turboshaft vs. V8)", "",
+    out += ["## 6. Generator options (600 hp class vs. minimum size; turboshaft vs. V8; 500 km into 25 kt)", "",
             "| Generator | Rotor dia. | MTOW (kg) | Generator kg / kW | Cruise load | Continuous hover | Fuel kg (L) | Battery kg | Max range |",
             "|---|---|---|---|---|---|---|---|---|"]
     variants = {}
@@ -168,8 +168,8 @@ def main() -> str:
 
     # ---------------------------------------------------------------- capabilities
     out += ["## 7. Capabilities", ""]
-    for label, key in (("Variant A (baseline): 600 shp turboshaft generator, 6.5 m rotors", ("turboshaft_600", 6.5)),
-                       ("Variant B: 600 hp V8 generator, 7.0 m rotors", ("v8_600", 7.0))):
+    for label, key in (("Primary design: 600 shp turboshaft generator, 7.0 m rotors", ("turboshaft_600", 7.0)),
+                       ("Budget alternative: 600 hp V8 generator, same 7.0 m rotor layout", ("v8_600", 7.0))):
         if key not in variants:
             continue
         dv, rv = variants[key]
