@@ -124,6 +124,33 @@ def main() -> str:
         out.append(f"| {label} | " + (f"{r.mtow_kg:,.0f} kg ({r.mtow_kg - rq.mtow_kg:+.0f}) | {r.info['fuel_usable_kg']:.0f} kg | "
                                       f"{r.info['lift_to_drag']:.1f} |" if r.closed else "does not close | | |"))
     out.append("")
+
+    # airfoil comparison (owner question: Selig S1223)
+    out += ["## 6. Wing airfoil: baseline NLF vs Selig S1223", "",
+            "S1223 values at this Reynolds number (~3-4 million) are estimates: it was designed and tested near 200,000. "
+            "Wing size re-searched for each airfoil (span 12-16 m, wing loading 600-2,200 N/m², aspect ratio ≤ 16).", "",
+            "| Wing | MTOW | Fuel | Cruise L/D | Glide | Cruise lift coeff. | Section drag | Stall speed | Engine load |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    from pdrone.quadplane import AIRFOILS, section_cd
+    def best_wing(af):
+        rows = []
+        for span, wl in itertools.product((12.0, 14.0, 16.0), (600.0, 800.0, 1000.0, 1200.0, 1500.0, 1800.0, 2200.0)):
+            qq = replace(q, wing=replace(q.wing, airfoil=af, span_m=span, wing_loading_n_m2=wl))
+            r = size_quadplane(qq)
+            if r.closed and r.info["wing_aspect_ratio"] <= 16:
+                rows.append((r.mtow_kg, span, wl))
+        return min(rows)
+    _, sp, wl = best_wing("s1223")
+    for label, qq in (("Baseline NLF 16 %", q),
+                      ("S1223, same wing", replace(q, wing=replace(q.wing, airfoil="s1223"))),
+                      (f"S1223, wing resized ({sp:.0f} m, {wl:.0f} N/m²)", replace(q, wing=replace(q.wing, airfoil="s1223", span_m=sp, wing_loading_n_m2=wl)))):
+        r = size_quadplane(qq)
+        i = r.info
+        V = i["cruise_speed_mps"]
+        cl = r.mtow_kg * G / (0.5 * qq.base.mission.rho * V * V * i["wing_area_m2"])
+        out.append(f"| {label} | {r.mtow_kg:,.0f} kg | {i['fuel_usable_kg']:.0f} kg | {i['lift_to_drag']:.1f} | {i['glide_ratio']:.1f} : 1 | "
+                   f"{cl:.2f} | {section_cd(AIRFOILS[qq.wing.airfoil], cl):.4f} | {i['stall_speed_mps'] * 3.6:.0f} km/h | {i['engine_load_cruise'] * 100:.0f} % |")
+    out.append("")
     return "\n".join(out)
 
 

@@ -29,12 +29,55 @@ from .sizing import _golden_min, hover_power_shaft
 
 
 @dataclass
+class Airfoil:
+    """Section polar at the wing's Reynolds number (~3-4 million: 1 m chord, 50-60 m/s).
+    cd = cd_min + k_cd * (cl - cl_min_drag)^2, with k_low_cd used below cl_min_drag."""
+    name: str
+    cd_min: float
+    cl_min_drag: float
+    k_cd: float
+    k_low_cd: float
+    cl_max: float             # wing maximum lift, flaps included where the section has them
+    cm: float                 # section pitching moment (nose-down negative)
+    structure_factor: float   # wing structure mass vs the baseline section
+    note: str = ""
+
+
+AIRFOILS = {
+    # Baseline: a natural-laminar-flow section of the NLF(1)-0416 / NACA 63-4xx class, 15-16 %
+    # thick, with simple flaps. Tuned so drag matches the previous fixed cd0 = 0.008 in cruise.
+    "nlf_16": Airfoil("NLF 16 % (baseline)", cd_min=0.0078, cl_min_drag=0.55, k_cd=0.010, k_low_cd=0.010,
+                      cl_max=2.0, cm=-0.08, structure_factor=1.00,
+                      note="low drag at cruise lift; flaps for landing"),
+    # Selig S1223: 12 % thick, 8.7 % camber, very high lift. Designed and tested near
+    # Re 200,000 (cl_max ~2.2). No published data at Re 3-4 million: these are estimates.
+    # Low-drag range sits at high lift (cl ~1.0-1.6); below cl ~0.8 the strongly
+    # cambered lower surface separates and drag climbs quickly. The large nose-down moment
+    # needs a stiffer (heavier) torsion box, and the thin cusped trailing edge is hard to
+    # build stiff; no flaps needed.
+    "s1223": Airfoil("Selig S1223", cd_min=0.0105, cl_min_drag=1.25, k_cd=0.012, k_low_cd=0.020,
+                     cl_max=2.3, cm=-0.27, structure_factor=1.10,
+                     note="high-lift, low-Reynolds section; estimates at this Reynolds number"),
+}
+
+
+def section_cd(a: Airfoil, cl: float) -> float:
+    k = a.k_cd if cl >= a.cl_min_drag else a.k_low_cd
+    return a.cd_min + k * (cl - a.cl_min_drag) ** 2
+
+
+def trim_drag_factor(a: Airfoil) -> float:
+    """Tandem wings trim the sections' nose-down moment by shifting lift between them;
+    the uneven split raises induced drag a little. ~1 % per 0.1 of |cm| beyond 0.05."""
+    return 1.0 + 0.10 * max(0.0, abs(a.cm) - 0.05)
+
+
+@dataclass
 class Wing:
     span_m: float = 16.0              # each wing (tandem: both the same span); fits inside the rotor width
     wing_loading_n_m2: float = 1000.0 # total weight / total area of both wings (design search optimum)
-    cd0_wing: float = 0.008           # profile drag per wing area
+    airfoil: str = "nlf_16"           # key in AIRFOILS; sets profile drag, max lift, structure
     oswald_e: float = 0.75            # tandem-wing span efficiency (interference included)
-    cl_max: float = 2.0               # with simple flaps; sets stall speed
     kg_per_m2: float = 10.0           # wing structure incl. flaps/controls (high aspect ratio)
     fins_kg: float = 25.0             # vertical fins / end plates
     # idea 8 (stall behaviour seen on tandem-wing VTOLs such as BlackFly): front wing mounted
@@ -78,7 +121,7 @@ def wing_area(q: QuadplaneDesign, weight_n: float) -> float:
 
 def stall_speed(q: QuadplaneDesign, weight_n: float, rho: float | None = None) -> float:
     rho = rho or q.base.mission.rho
-    return math.sqrt(2 * weight_n / (rho * wing_area(q, weight_n) * q.wing.cl_max))
+    return math.sqrt(2 * weight_n / (rho * wing_area(q, weight_n) * AIRFOILS[q.wing.airfoil].cl_max))
 
 
 def stall_order(q: QuadplaneDesign, lift_split_front: float = 0.5) -> str:
@@ -97,8 +140,10 @@ def cruise_drag(q: QuadplaneDesign, weight_n: float, V: float, rho: float | None
     p = q.parts
     S = wing_area(q, area_weight_n or weight_n)
     qd = 0.5 * rho * V * V
-    f = p.body_f_m2 + p.boom_f_m2 + p.stopped_rotor_f_m2 + S * q.wing.cd0_wing
-    induced = weight_n ** 2 / (qd * math.pi * q.wing.span_m ** 2 * q.wing.oswald_e)
+    a = AIRFOILS[q.wing.airfoil]
+    cl = weight_n / (qd * S)
+    f = p.body_f_m2 + p.boom_f_m2 + p.stopped_rotor_f_m2 + S * section_cd(a, cl)
+    induced = weight_n ** 2 / (qd * math.pi * q.wing.span_m ** 2 * q.wing.oswald_e) * trim_drag_factor(a)
     return qd * f + induced
 
 
@@ -173,7 +218,7 @@ def size_quadplane(q: QuadplaneDesign, mtow_guess: float = 3000.0, max_mtow: flo
         masses["lift_motors"] = n_lift * p_motor_cont / 1000 / eq.motor_kw_per_kg
         masses["pushers"] = p.n_pushers * (p_push_each / 1000 / eq.motor_kw_per_kg + p.prop_kg_each)
         S = wing_area(q, W)
-        masses["wings"] = S * q.wing.kg_per_m2 + q.wing.fins_kg
+        masses["wings"] = S * q.wing.kg_per_m2 * AIRFOILS[q.wing.airfoil].structure_factor + q.wing.fins_kg
         masses["fuselage_booms"] = p.structure_frac * mtow
         masses["landing_gear_wheels"] = b.frac.landing_gear_wheels * mtow + eq.taxi_motors_kg
         masses["hv_wiring"] = p.wiring_frac * mtow

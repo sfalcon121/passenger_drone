@@ -57,19 +57,19 @@ freedom-to-operate search: Joby, Archer, Wisk, Beta and others hold many eVTOL p
 
 | | Wingless multicopter | Tandem-wing quadplane |
 |---|---|---|
-| Takeoff weight | **3,067 kg** | 3,430 kg |
+| Takeoff weight | **3,067 kg** | 3,431 kg |
 | Fuel for the mission | 384 kg | **279 kg (−27 %)** |
-| Cruise speed | 162 km/h | **197 km/h** |
+| Cruise speed | 162 km/h | **199 km/h** |
 | Engine load in cruise | 35 % | **31 %** |
 | Cruise lift-to-drag | 6.1 | **12.6** |
 | Continuous hover | **unlimited** | unlimited |
-| Climb at full weight | **15.8 m/s** | 5.8 m/s |
-| Range, design tanks, still air / 25 kt | **749** / **535 km** | 688 / 517 km |
+| Climb at full weight | **15.8 m/s** | 5.7 m/s |
+| Range, design tanks, still air / 25 kt | **749** / **535 km** | 686 / 517 km |
 | Glide with total power loss | none | **11 : 1** |
 | Footprint | **14.3 × 14.3 m** | 14.3 × 16.7 m |
 | Lift motors running | whole flight | **~3 % of the flight** |
 | FAA category | special-class rotorcraft | powered-lift (SFAR / AC 21.17-4 path) |
-| Sensitivity to estimate errors | moderate (biggest risk: the rotor stack) | **high**: heavier wings alone add ~455 kg; all five pessimistic cases together: 4,951 kg |
+| Sensitivity to estimate errors | moderate (biggest risk: the rotor stack) | **high**: heavier wings alone add ~375 kg; all five pessimistic cases together: 4,473 kg |
 
 ## Reading the result
 
@@ -86,6 +86,38 @@ freedom-to-operate search: Joby, Archer, Wisk, Beta and others hold many eVTOL p
   pessimistic cases happen together).
 - **V8 budget version:** doesn't suit the quadplane (4,078 kg). The V8 stays the budget
   option for the multicopter.
+
+## Wing airfoil: why not the Selig S1223 (owner question, 2026-12-12)
+
+The wing uses a natural-laminar-flow section, 15–16 % thick (NLF(1)-0416 / NACA 63-4xx class),
+with simple flaps. The model now carries a drag polar per airfoil (`pdrone/quadplane.py`,
+`AIRFOILS`), so sections can be compared directly. The Selig S1223 was checked as a swap, both
+on the same wing and with the wing re-sized to suit it (`docs/generated/quadplane_study.md` §6):
+
+| Wing | Takeoff weight | Fuel per trip | Cruise L/D | Glide | Stall speed | Engine load |
+|---|---|---|---|---|---|---|
+| **Baseline NLF (kept)** | **3,431 kg** | **279 kg** | **12.7** | **11.3 : 1** | 108 km/h | 31 % |
+| S1223, same wing | 3,849 kg (+418) | 371 kg (+33 %) | 10.9 | 10.1 : 1 | 101 km/h | 36 % |
+| S1223, best re-sized wing (12 m span) | 3,538 kg (+107) | 368 kg (+32 %) | 9.6 | 9.0 : 1 | 135 km/h | 46 % |
+
+Why it loses here:
+
+- **It's built for a different job.** The S1223 is a high-lift section designed for slow model
+  aircraft and heavy-lift competitions (Reynolds number ~200,000). Its low-drag range sits at
+  lift coefficients of about 1.0–1.6. This aircraft cruises at about 0.6, where the strongly
+  cambered underside separates and the section drag is about twice the NLF's.
+- **Sizing the wing to suit it doesn't rescue it.** A smaller, more heavily loaded wing raises the
+  cruise lift coefficient only to ~0.9, and raises the stall speed to 135 km/h, so transitions
+  happen faster and with less margin.
+- **Robustness costs:** a very large nose-down pitching moment (about −0.27 vs −0.08) needs a
+  stiffer, heavier wing torsion box and more trim, and the thin cusped trailing edge is hard to
+  build stiff and keep undamaged.
+- **Uncertain data:** there are no published S1223 measurements at this wing's Reynolds number
+  (~3–4 million); the values used are estimates, and they're more likely optimistic than not.
+
+Its one real advantage, about 15 % more maximum lift without flaps, matters less here because
+the lift rotors carry the aircraft at low speed. **Where the S1223 does fit:** the sub-55 lb
+scale model (doc 08). Its wing flies at the low Reynolds numbers the S1223 was designed for.
 
 ## Open engineering items specific to the quadplane
 

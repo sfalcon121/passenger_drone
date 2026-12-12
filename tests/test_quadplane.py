@@ -53,5 +53,23 @@ class TestQuadplane(unittest.TestCase):
         self.assertGreater(r2.mtow_kg, self.r.mtow_kg + 300)
 
 
+class TestAirfoil(unittest.TestCase):
+    """Doc 14: Selig S1223 vs the baseline NLF section."""
+
+    def test_s1223_has_more_lift_but_more_drag_at_cruise_lift(self):
+        from pdrone.quadplane import AIRFOILS, section_cd
+        nlf, s = AIRFOILS["nlf_16"], AIRFOILS["s1223"]
+        self.assertGreater(s.cl_max, nlf.cl_max)
+        self.assertGreater(section_cd(s, 0.6), section_cd(nlf, 0.6))
+
+    def test_s1223_wing_burns_more_fuel(self):
+        q = default_quadplane()
+        base = size_quadplane(q)
+        s = size_quadplane(replace(q, wing=replace(q.wing, airfoil="s1223")))
+        self.assertTrue(base.closed and s.closed)
+        self.assertGreater(s.info["fuel_usable_kg"], base.info["fuel_usable_kg"])
+        self.assertLess(s.info["lift_to_drag"], base.info["lift_to_drag"])
+
+
 if __name__ == "__main__":
     unittest.main()

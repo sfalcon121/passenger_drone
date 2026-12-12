@@ -7,7 +7,7 @@ come second; cost third.
 | Role | Design | Why |
 |---|---|---|
 | **Primary** | Wingless multicopter, 600 kW **turbogenerator** (2 generators), 7.0 m stacked rotors, 8 battery modules, amphibious floats (doc 16) | Most robust on every criterion below |
-| Efficiency alternative | Tandem-wing quadplane, turboshaft (doc 14) | 27 % less fuel, 197 km/h, can glide; more complex and more sensitive to estimate errors |
+| Efficiency alternative | Tandem-wing quadplane, turboshaft (doc 14) | 27 % less fuel, 199 km/h, can glide; more complex and more sensitive to estimate errors |
 | Budget alternative | Wingless multicopter, 600 hp marine-duty **V8** generator (doc 09) | Cheapest to buy and service; heavier, less hover and climb |
 
 ## Robustness scorecard
@@ -29,7 +29,7 @@ come second; cost third.
 | Two-motor failure | Survivable in all phases (24/24 cross-arm) | Same | Lift: same in hover; pusher: either one holds cruise |
 | Generator failure | One of two fails: **mission continues** | One fails: divert | One fails: continues |
 | Total power loss | Parachutes (target from 15 m) | Same | **Glide 11:1 plus parachutes**: the quadplane's one clear safety advantage |
-| Hover reserve / climb | **unlimited / 15.8 m/s** | 39 min / 10.5 m/s | unlimited / 5.8 m/s |
+| Hover reserve / climb | **unlimited / 15.8 m/s** | 39 min / 10.5 m/s | unlimited / 5.7 m/s |
 | Fuel and fire | Jet-A/SAF: low volatility; battery fire confined to one module | Gasoline: more volatile | Jet-A/SAF |
 | Certification maturity | Special-class rotorcraft, custom criteria | Car engine has no FAA type certificate | Powered-lift: clearer rule path, but more systems to show compliance for |
 
