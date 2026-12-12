@@ -1,4 +1,7 @@
-# 14 · Tandem-wing hybrid quadplane
+# 14 · Tandem-wing hybrid quadplane (efficiency alternative)
+
+**Status:** efficiency alternative. The primary design is the wingless multicopter, chosen
+as the most robust (doc 15).
 
 A winged VTOL version of the aircraft: rotors for takeoff and landing, wings in cruise.
 Model: `pdrone/quadplane.py`. Numbers: `docs/generated/quadplane_study.md` (regenerate with

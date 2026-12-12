@@ -1,7 +1,7 @@
 # 10 · What the aircraft can do
 
-**Primary design** = 600 shp-class turboshaft generator, 7.0 m rotors: chosen for the best
-efficiency, performance and range. **Budget alternative** = 600 hp marine-duty V8 generator
+**Primary design** = 600 shp-class turboshaft generator, 7.0 m rotors: chosen as the most
+robust (doc 15). **Budget alternative** = 600 hp marine-duty V8 generator
 on the same 7.0 m rotor layout, with structure and motors scaled for its extra weight.
 Both are sized to fly **500 km with full payload into a 25 kt headwind**. Values come from
 `docs/generated/analysis_report.md` §7 and are conceptual estimates (±15–25 %).

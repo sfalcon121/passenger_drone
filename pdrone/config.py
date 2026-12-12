@@ -30,7 +30,7 @@ class Rotors:
     layout: str = "stacked_x8"             # see pdrone.allocation.LAYOUTS
     n_arms: int = 4
     rotors_per_arm: int = 2
-    diameter_m: float = 7.0                # owner decision: best efficiency/performance/range; needs collective pitch
+    diameter_m: float = 7.0                # primary design (most robust, doc 15); needs collective pitch
     figure_of_merit: float = 0.75         # good large-rotor value
     stack_interference: float = 1.16       # induced-power factor for a 2-rotor stack vs 1 rotor
     torque_to_thrust_m: float = 0.11       # Q/T = R*Cq/Ct, for yaw authority

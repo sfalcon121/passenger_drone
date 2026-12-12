@@ -8,7 +8,7 @@ design can go before licensed engineering, testing and the FAA take over.
 
 ## Result in one paragraph
 
-**Primary design** (chosen for best efficiency, performance and range): a 4-arm aircraft with
+**Primary design** (chosen as the most robust: sturdy, low maintenance, safest; doc 15): a 4-arm aircraft with
 **two stacked, co-rotating, 7.0 m variable-pitch rotors per arm** (8 motors) and a
 **series-hybrid** powertrain with a **600 shp-class turboshaft generator**. It closes at
 **MTOW ≈ 3,172 kg (6,994 lb)** and carries **1,400 lb 500 km into a 25 kt headwind** (770 km
@@ -22,9 +22,9 @@ parachutes, or a 6-arm layout. The **budget alternative** swaps in a 600 hp mari
 generator on the same rotor layout (3,708 kg, 757 km). Battery-only reaches ~50 km.
 AUTO mode uses the wind: it picks the cruise altitude with the best winds aloft.
 
-A **winged VTOL version** (doc 14, tandem wings with boom-mounted lift rotors and twin
-pushers) uses 36 % less fuel and cruises at ~200 km/h, at the cost of weight, hover time and
-higher design risk.
+The **efficiency alternative** is a winged VTOL version (doc 14: tandem wings, boom-mounted
+lift rotors, twin pushers). It uses 36 % less fuel and cruises at ~200 km/h, at the cost of
+weight, hover time, complexity and higher design risk.
 
 ## Layout
 
@@ -44,7 +44,8 @@ docs/
   11_path_to_500km.md        what buys range, battery-only requirements, robustness
   12_rotor_efficiency.md     rotor/propeller changes for range and efficiency
   13_wind_energy.md          using the wind: what works (altitude, rising air) and what doesn't
-  14_tandem_quadplane.md     winged VTOL version: tandem wings, boom-mounted lift, twin pushers
+  14_tandem_quadplane.md     efficiency alternative: tandem-wing quadplane
+  15_design_selection.md     why the primary is primary: robustness scorecard and ranking rule
   generated/analysis_report.md   all numbers (regenerate, don't edit)
 pdrone/                      Python, standard library only
   config.py        every assumption, in one place

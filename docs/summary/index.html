@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four-seat hybrid multicopter</title>
-<meta name="claude:search" content="Engineering summary of an open-source four-seat hybrid passenger multicopter reference design. Shows a to-scale top view, the series-hybrid power flow, motor-failure survivability, generator options, capabilities and what it takes to reach 500 km. Reads like a journal article with ruled tables and bar charts.">
+<meta name="claude:search" content="Engineering summary of an open-source four-seat hybrid passenger multicopter reference design. Shows a top view, the series-hybrid power flow, motor-failure survivability, generator options, capabilities, what it takes to reach 500 km, wind use and why the robust design was chosen over a winged version. Reads like a journal article with ruled tables and bar charts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +58,7 @@ footer{font-size:14px;color:var(--mute)}
 <header class="band"><div class="wrap hero">
   <div>
     <h1>A four-seat hybrid multicopter carries 1,400 lb 500 km into a 25 kt headwind</h1>
-    <p class="lede">Conceptual reference design for a wingless passenger multicopter: four arms, two stacked 7&nbsp;m rotors per arm, and a series-hybrid powertrain with a 600 shp-class turboshaft generator that loafs at about 60&nbsp;% in cruise. It closes at a takeoff weight of 3,172&nbsp;kg with every requested safety system on board. A marine-duty V8 version is the budget alternative.</p>
+    <p class="lede">Conceptual reference design for a wingless passenger multicopter: four arms, two stacked 7&nbsp;m rotors per arm, and a series-hybrid powertrain with a 600 shp-class turboshaft generator that loafs at about 60&nbsp;% in cruise. It closes at a takeoff weight of 3,172&nbsp;kg with every requested safety system on board. It was chosen as the most robust option: sturdy, low maintenance and safest. A winged version is the efficiency alternative and a marine-duty V8 version the budget alternative.</p>
     <div class="figs">
       <div class="fig"><b>770 km</b><span>range, full payload, still air (550 km into 25 kt)</span></div>
       <div class="fig"><b>3,172 kg</b><span>max takeoff weight (6,994 lb)</span></div>
@@ -108,7 +108,7 @@ footer{font-size:14px;color:var(--mute)}
 </div></header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#failures">Motor failures</a><a href="#power">Hybrid power</a><a href="#engine">Engine choice</a><a href="#capabilities">Capabilities</a><a href="#range">Reaching 500 km</a><a href="#wind">Using the wind</a><a href="#rotors">Rotor efficiency</a><a href="#requirements">Requirements</a><a href="#next">Limits and next steps</a>
+  <a href="#failures">Motor failures</a><a href="#power">Hybrid power</a><a href="#engine">Engine choice</a><a href="#capabilities">Capabilities</a><a href="#range">Reaching 500 km</a><a href="#wind">Using the wind</a><a href="#rotors">Rotor efficiency</a><a href="#choice">Why this design</a><a href="#requirements">Requirements</a><a href="#next">Limits and next steps</a>
 </nav>
 
 <section class="band" id="failures"><div class="wrap two">
@@ -230,6 +230,20 @@ footer{font-size:14px;color:var(--mute)}
   </div>
 </div></section>
 
+<section class="band rule" id="choice"><div class="wrap two">
+  <div>
+    <h2>The most robust design is primary; the winged version saves fuel but adds risk</h2>
+    <p>The owner's rule is robustness first (sturdy, low maintenance, safest), then efficiency, performance and range, then cost. The wingless multicopter with a turboshaft generator wins sturdiness and maintenance outright and safety on balance. It has no slender wings, no rotors that stop and lock, no transition between rotor-borne and wing-borne flight, and it is the least sensitive to estimate errors.</p>
+    <p>A tandem-wing quadplane (front and rear wings, lift rotors on two booms, twin pushers) burns 36&nbsp;% less fuel, cruises at 199 km/h and can glide 11:1 if all power is lost. But it weighs more, hovers a third as long, adds two transitions per flight, and does not close if several estimates come in pessimistic.</p>
+  </div>
+  <div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Criterion</th><th>Multicopter (primary)</th><th>Quadplane</th></tr></thead>
+      <tbody id="pick"></tbody>
+    </table></div>
+  </div>
+</div></section>
+
 <section class="band rule" id="requirements"><div class="wrap">
   <h2>Requirement status</h2>
   <div class="scroll"><table class="stack">
@@ -251,7 +265,7 @@ footer{font-size:14px;color:var(--mute)}
 </div></section>
 
 <footer class="band rule"><div class="wrap">
-  <p>Generated from the open-source <code>pdrone</code> analysis package (Python, standard library only, 59 tests). Every number traces to <code>docs/generated/analysis_report.md</code> and the lever studies in docs 11 and 12. Sizing assumptions use the advanced but available 2026 hardware set.</p>
+  <p>Generated from the open-source <code>pdrone</code> analysis package (Python, standard library only, 67 tests). Every number traces to <code>docs/generated/analysis_report.md</code> and the lever studies in docs 11 and 12. Sizing assumptions use the advanced but available 2026 hardware set.</p>
 </div></footer>
 
 <script>
@@ -319,6 +333,9 @@ const lab={ok:'Met',mid:'Met with caveats',no:'Not met'};
 document.getElementById('reqs').innerHTML=reqs.map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]}">${lab[r[1]]}</td><td>${esc(r[2])}</td></tr>`).join('');
 
 bars('alt',[['150 m, 18 kt headwind',964,'b2'],['450 m, 25 kt headwind',1081,'w'],['900 m, 12 kt headwind',909,'b2'],['1,500 m, 8 kt tailwind',736]],1100,v=>v.toLocaleString('en-US')+' kWh');
+
+const pick=[['Takeoff weight','3,172 kg','3,505 kg'],['Fuel per trip','486 kg','309 kg'],['Cruise speed','162 km/h','199 km/h'],['Continuous hover','28 min','10 min'],['Climb','10.4 m/s','5.7 m/s'],['Glide with no power','no','11 : 1'],['Transitions per flight','none','2'],['Motors and mechanisms','8 motors','10 motors, rotor locks, flaps'],['If estimates slip','still closes','may not close'],['Footprint','14.3 × 14.3 m','14.3 × 16.7 m']];
+document.getElementById('pick').innerHTML=pick.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
 
 document.getElementById('steps').innerHTML=[
  'Sub-55 lb scale model, 8 motors in stacked pairs, PX4 autopilot: kill two motors in flight',

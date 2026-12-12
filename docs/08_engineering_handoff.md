@@ -9,8 +9,9 @@ test facilities and the FAA. Everything below needs them.
    move to 6 arms** (`coax_hex12`: 12 motors, survives all 66 two-motor failures,
    motors half the size, no longer a quadcopter). Next analysis step: size it with
    `sizing.py` (needs a 6-arm geometry function) and compare MTOW and footprint.
-2. **Decided:** primary design = 600 shp turboshaft generator, 7.0 m rotors; budget
-   alternative = 600 hp marine-duty V8 on the same rotor layout (doc 09). Battery-only is not
+2. **Decided (doc 15):** primary = wingless multicopter with a 600 shp turboshaft generator
+   and 7.0 m rotors, the most robust option. Efficiency alternative = tandem-wing quadplane
+   (doc 14). Budget alternative = 600 hp marine-duty V8 generator (doc 09). Battery-only is not
    an option for 500 km (~50 km).
 3. **FREESTYLE scope:** passengers allowed (likely uncertifiable) or test/training only.
 4. **Parachute philosophy:** cluster (both needed: 10.6 m/s on one) or fully redundant (each
