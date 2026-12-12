@@ -22,6 +22,10 @@ parachutes, or a 6-arm layout. The **budget alternative** swaps in a 600 hp mari
 generator on the same rotor layout (3,708 kg, 757 km). Battery-only reaches ~50 km.
 AUTO mode uses the wind: it picks the cruise altitude with the best winds aloft.
 
+A **winged VTOL version** (doc 14, tandem wings with boom-mounted lift rotors and twin
+pushers) uses 36 % less fuel and cruises at ~200 km/h, at the cost of weight, hover time and
+higher design risk.
+
 ## Layout
 
 ```
@@ -40,6 +44,7 @@ docs/
   11_path_to_500km.md        what buys range, battery-only requirements, robustness
   12_rotor_efficiency.md     rotor/propeller changes for range and efficiency
   13_wind_energy.md          using the wind: what works (altitude, rising air) and what doesn't
+  14_tandem_quadplane.md     winged VTOL version: tandem wings, boom-mounted lift, twin pushers
   generated/analysis_report.md   all numbers (regenerate, don't edit)
 pdrone/                      Python, standard library only
   config.py        every assumption, in one place
@@ -50,6 +55,7 @@ pdrone/                      Python, standard library only
   hybrid.py        power management + 500 km mission simulation
   performance.py   payload-range, hover ceiling/endurance, climb, failures
   windops.py       wind-aware cruise altitude and rising-air planning
+  quadplane.py     tandem-wing hybrid quadplane sizing and range
   modes.py         flight-mode manager
   envelope.py      envelope protection (bank, vortex ring, ground, geofence)
   collision.py     sensor fusion + collision avoidance
@@ -58,7 +64,8 @@ pdrone/                      Python, standard library only
   interfaces.py    swappable propulsion units, FCC interface, triplex voter
 tools/run_analysis.py        regenerates docs/generated/analysis_report.md
 tools/lever_studies.py       regenerates docs/generated/lever_studies.md
-tests/                       59 unit tests
+tools/quadplane_study.py     regenerates docs/generated/quadplane_study.md
+tests/                       67 unit tests
 ```
 
 ## Use

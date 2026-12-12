@@ -85,6 +85,20 @@ def coax_hex12(kq_n: float) -> tuple[list[Rotor], float]:
     return rotors, kq_n
 
 
+def stacked_rect8(kq_n: float, ax: float = 0.6, ay: float = 0.8) -> tuple[list[Rotor], float]:
+    """Tandem-wing quadplane lift system: 4 stacked co-rotating pairs at the
+    ends of two fore-aft booms, i.e. a rectangle (+-ax forward, +-ay lateral,
+    normalised so the hub distance from centre is 1). Spin alternates around
+    the rectangle like an X quad."""
+    n = math.hypot(ax, ay)
+    pts = [(ax, ay, 1), (-ax, ay, -1), (-ax, -ay, 1), (ax, -ay, -1)]
+    rotors = []
+    for k, (x, y, s) in enumerate(pts):
+        rotors.append(Rotor(f"P{k + 1}U", x / n, y / n, s, k))
+        rotors.append(Rotor(f"P{k + 1}L", x / n, y / n, s, k))
+    return rotors, kq_n
+
+
 LAYOUTS = {"quad_x": quad_x, "coax_x8": coax_x8, "stacked_x8": stacked_x8, "coax_hex12": coax_hex12}
 
 
