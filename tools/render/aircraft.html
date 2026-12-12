@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conceptual render</title>
+<!-- Generic conceptual render of the reference designs, built from the sizing dimensions
+     (docs/04, docs/14). Not an engineering model. Open with
+     ?model=primary|quadplane&view=front|top|water. tools/render_images.sh renders PNGs. -->
+<style>
+  html,body{margin:0;height:100%;background:#e9edf2;overflow:hidden;font-family:system-ui,sans-serif}
+  canvas{display:block}
+  .cap{position:fixed;left:28px;bottom:22px;color:#2a3340;font-size:20px;line-height:1.35}
+  .cap b{font-size:26px;display:block}
+  .cap small{color:#5b6573;font-size:15px}
+</style>
+</head>
+<body>
+<div class="cap" id="cap"></div>
+<script src="three.min.js"></script>
+<script>
+const P = new URLSearchParams(location.search);
+const MODEL = P.get('model') || 'primary';
+const VIEW = P.get('view') || 'front';
+const W = innerWidth, H = innerHeight;
+
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(VIEW === 'water' ? 0xcfe0ee : 0xe9edf2);
+scene.fog = new THREE.Fog(scene.background, 40, 90);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a96a6, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.6);
+sun.position.set(9, 22, 7);
+sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096);
+Object.assign(sun.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60});
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.8);
+fill.position.set(-10, 8, -6);
+scene.add(fill);
+
+// materials
+const M = (o) => new THREE.MeshStandardMaterial(o);
+const white = M({color: 0xf4f6f8, roughness: 0.35, metalness: 0.05});
+const accent = M({color: 0x257de0, roughness: 0.4});
+const carbon = M({color: 0x2b2f36, roughness: 0.55, metalness: 0.2});
+const metal = M({color: 0x9aa3ad, roughness: 0.35, metalness: 0.7});
+const dark = M({color: 0x15181d, roughness: 0.6});
+const glass = M({color: 0x0b1420, roughness: 0.12, metalness: 0.15});
+const blade = M({color: 0xe8ebee, roughness: 0.4, side: THREE.DoubleSide});
+const bladeTip = M({color: 0xf47230, roughness: 0.45});
+const red = M({color: 0xd23a2a, roughness: 0.5});
+const rubber = M({color: 0x1d1f22, roughness: 0.9});
+const navR = M({color: 0xff2a2a, emissive: 0xff2a2a, emissiveIntensity: 1.5});
+const navG = M({color: 0x22ff66, emissive: 0x22ff66, emissiveIntensity: 1.5});
+
+function solarTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 320;
+  const g = c.getContext('2d');
+  g.fillStyle = '#16264a'; g.fillRect(0, 0, 512, 320);
+  g.strokeStyle = '#8aa0c8'; g.lineWidth = 2;
+  for (let x = 0; x <= 512; x += 512 / 8) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 320); g.stroke(); }
+  for (let y = 0; y <= 320; y += 320 / 5) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const solar = M({map: solarTexture(), roughness: 0.2, metalness: 0.5});
+
+function add(mesh, parent = scene) {
+  mesh.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  parent.add(mesh); return mesh;
+}
+function mesh(geo, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; }
+
+// a body of revolution along +x; profile is [radius, position] from nose (+) to tail (-)
+function lathe(profile, mat, sy = 1, sz = 1) {
+  const pts = profile.map(([r, p]) => new THREE.Vector2(r, p)).reverse();   // tail to nose: outward normals
+  const g = new THREE.LatheGeometry(pts, 64);
+  const m = new THREE.Mesh(g, mat);
+  m.rotation.z = -Math.PI / 2;            // lathe axis y -> x
+  m.scale.set(1, 1, 1);
+  const grp = new THREE.Group(); grp.add(m); grp.scale.set(1, sy, sz); return grp;
+}
+
+// part of a body of revolution (upper side only): a windshield that follows the cabin shape
+function latheShell(profile, mat, sy, phiStart, phiLen) {
+  const pts = profile.map(([r, p]) => new THREE.Vector2(r, p)).reverse();
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 48, phiStart, phiLen), mat);
+  m.rotation.z = -Math.PI / 2;
+  const grp = new THREE.Group(); grp.add(m); grp.scale.set(1, sy, 1); return grp;
+}
+
+// beam between two points (box cross-section w x h)
+function beam(a, b, w, h, mat) {
+  const d = new THREE.Vector3().subVectors(b, a);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d.length()), mat);
+  m.position.copy(a).addScaledVector(d, 0.5);
+  m.lookAt(b);
+  return m;
+}
+
+// tapered, swept rotor blade along +x from rIn to rOut (planform in x-z, thin in y)
+function bladeGeo(rIn, rOut, cRoot, cTip, dir) {
+  const s = new THREE.Shape();
+  const L = rOut;
+  const le = (x, c) => c * 0.3, te = (x, c) => -c * 0.7;
+  const c = (x) => x < 0.7 * L ? cRoot : cRoot + (cTip - cRoot) * (x - 0.7 * L) / (0.3 * L);
+  s.moveTo(rIn, te(rIn, cRoot));
+  s.lineTo(rIn, le(rIn, cRoot));
+  s.lineTo(0.7 * L, le(0, cRoot));
+  s.lineTo(0.9 * L, le(0, cTip));
+  s.lineTo(L, le(0, cTip) - 0.16);            // swept tip
+  s.lineTo(L, te(0, cTip) - 0.12);
+  s.lineTo(0.9 * L, te(0, cTip));
+  s.lineTo(0.7 * L, te(0, cRoot));
+  s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, {depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2});
+  g.rotateX(-Math.PI / 2);                    // planform into x-z
+  if (dir < 0) g.scale(1, 1, -1);
+  return g;
+}
+
+function rotor(radius, nBlades, dir, offsetDeg, pitchDeg = 7, tipBand = true) {
+  const g = new THREE.Group();
+  const geo = bladeGeo(0.32, radius, Math.max(0.16, radius * 0.085), Math.max(0.09, radius * 0.045), dir);
+  for (let i = 0; i < nBlades; i++) {
+    const arm = new THREE.Group();
+    const b = new THREE.Mesh(geo, blade);
+    b.rotation.x = dir * pitchDeg * Math.PI / 180;
+    arm.add(b);
+    if (tipBand) {
+      const t = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, radius * 0.07), bladeTip);
+      t.position.set(radius - 0.32, 0.03, -dir * 0.03);
+      arm.add(t);
+    }
+    arm.rotation.y = (offsetDeg + i * 360 / nBlades) * Math.PI / 180;
+    g.add(arm);
+  }
+  g.add(mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.16, 32), metal));
+  return g;
+}
+
+// stacked co-rotating pair on a nacelle, with two axial-flux motor discs
+function stackedPod(radius, nBlades, dir, yLow, spacing, cantDeg, lights) {
+  const pod = new THREE.Group();
+  pod.add(mesh(new THREE.CapsuleGeometry(0.2, spacing + 0.55, 8, 24), white, 0, yLow + spacing / 2 - 0.05, 0));
+  for (const [y, k] of [[yLow, 0], [yLow + spacing, 1]]) {
+    pod.add(mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.12, 40), carbon, 0, y - 0.13, 0));
+    pod.add(mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.03, 40), accent, 0, y - 0.2, 0));
+    const r = rotor(radius, nBlades, dir, k ? -60 : 0);
+    r.position.y = y;
+    pod.add(r);
+  }
+  const spinner = mesh(new THREE.ConeGeometry(0.22, 0.38, 32), white, 0, yLow + spacing + 0.27, 0);
+  pod.add(spinner);
+  if (lights) pod.add(mesh(new THREE.SphereGeometry(0.07, 16, 8), lights, 0, yLow - 0.45, 0));
+  pod.rotation.z = -cantDeg * Math.PI / 180;     // shafts canted forward (+x is forward)
+  return pod;
+}
+
+function ground() {
+  if (VIEW === 'water') {
+    const wm = M({color: 0x3f7fa8, roughness: 0.15, metalness: 0.3, transparent: true, opacity: 0.88});
+    const w = mesh(new THREE.PlaneGeometry(200, 200), wm, 0, 0.32, 0);
+    w.rotation.x = -Math.PI / 2; w.receiveShadow = true; scene.add(w);
+    const bed = mesh(new THREE.PlaneGeometry(200, 200), M({color: 0x1f4660}), 0, -1, 0);
+    bed.rotation.x = -Math.PI / 2; scene.add(bed);
+  } else {
+    const g = mesh(new THREE.PlaneGeometry(200, 200), M({color: 0xd6dbe1, roughness: 0.95}), 0, 0, 0);
+    g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g);
+  }
+}
+
+// ---------------------------------------------------------------- primary
+function primary() {
+  const CY = 2.2;                       // cabin centreline height
+  const ac = new THREE.Group();
+  // cabin: 2 x 2 seats, ~4.2 m long, 2.0 m wide, 1.6 m tall
+  const cabin = lathe([[0, 2.15], [0.45, 2.02], [0.78, 1.7], [0.96, 1.05], [1.0, 0.3], [0.97, -0.5],
+                       [0.82, -1.3], [0.55, -1.85], [0.36, -2.1], [0, -2.15]], white, 0.8, 1.0);
+  cabin.position.y = CY; ac.add(cabin);
+  for (const sd of [-1, 1]) {
+    const st = mesh(new THREE.BoxGeometry(2.6, 0.09, 0.04), accent, -0.35, CY - 0.18, sd * 0.985);
+    st.rotation.x = sd * -0.12; ac.add(st);
+  }
+  // canopy
+  const ws = latheShell([[0.5, 1.98], [0.78, 1.7], [0.93, 1.25], [0.97, 0.95]].map(([r, p]) => [r * 1.012, p]),
+                       glass, 0.8, Math.PI * 1.13, Math.PI * 0.74);
+  ws.position.y = CY; ac.add(ws);
+  // side windows
+  for (const s of [-1, 1]) {
+    const w = mesh(new THREE.BoxGeometry(1.5, 0.48, 0.05), glass, -0.25, CY + 0.18, s * 0.985);
+    w.rotation.x = s * 0.18; ac.add(w);
+  }
+  // solar roof and parachute bays
+  ac.add(mesh(new THREE.BoxGeometry(2.1, 0.05, 1.25), solar, -0.15, CY + 0.79, 0));
+  for (const s of [-1, 1]) ac.add(mesh(new THREE.BoxGeometry(0.55, 0.08, 0.42), red, -1.45, CY + 0.6, s * 0.3));
+  // turbogenerator exhausts and intakes at the rear
+  for (const s of [-1, 1]) {
+    const ex = mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.45, 24), metal, -1.75, CY + 0.25, s * 0.42);
+    ex.rotation.z = Math.PI / 2 + 0.5; ac.add(ex);
+    ac.add(mesh(new THREE.BoxGeometry(0.5, 0.22, 0.04), dark, -1.0, CY + 0.42, s * 0.86));
+  }
+  // collision-avoidance sensors: nose and roof
+  ac.add(mesh(new THREE.SphereGeometry(0.13, 20, 12), dark, 2.12, CY - 0.18, 0));
+  ac.add(mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.14, 20), dark, 0.75, CY + 0.72, 0));
+
+  // arms and stacked rotor pods at the four diagonal hubs (arm 5.20 m)
+  const a = 5.2 / Math.SQRT2, yLow = 3.35, sp = 0.525;
+  const hubs = [[a, a, 1, navG], [a, -a, -1, navR], [-a, a, -1, null], [-a, -a, 1, null]];
+  for (const [x, z, dir, lt] of hubs) {
+    const root = new THREE.Vector3(x * 0.16, CY + 0.35, z * 0.16);
+    const tip = new THREE.Vector3(x, yLow - 0.55, z);
+    ac.add(beam(root, tip, 0.3, 0.2, carbon));
+    // arm fairing strake
+    ac.add(beam(new THREE.Vector3(x * 0.2, CY + 0.47, z * 0.2), new THREE.Vector3(x * 0.95, yLow - 0.45, z * 0.95), 0.08, 0.06, accent));
+    const pod = stackedPod(3.5, 3, dir, yLow, sp, 4, lt);
+    pod.position.set(x, 0, z);
+    ac.add(pod);
+  }
+
+  // amphibious float gear: two pontoons with retractable wheels
+  for (const s of [-1, 1]) {
+    const fl = lathe([[0, 3.0], [0.22, 2.75], [0.38, 2.2], [0.44, 1.2], [0.44, -1.6], [0.36, -2.5], [0.12, -2.95], [0, -3.0]], white, 0.9, 1.0);
+    fl.position.set(0, 0.6, s * 1.75); ac.add(fl);
+    const keel = lathe([[0, 2.9], [0.3, 2.4], [0.4, 1.2], [0.4, -1.6], [0.3, -2.5], [0, -2.9]], accent, 0.45, 1.03);
+    keel.position.set(0, 0.45, s * 1.75); ac.add(keel);
+    for (const x of [-1.0, 1.0]) {
+      ac.add(beam(new THREE.Vector3(x, 0.95, s * 1.75), new THREE.Vector3(x * 0.85, CY - 0.62, s * 0.7), 0.12, 0.2, carbon));
+    }
+    if (VIEW !== 'water') for (const x of [-1.5, 1.5]) {
+      const wh = mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.2, 28), rubber, x, 0.27, s * 1.75);
+      wh.rotation.x = Math.PI / 2; ac.add(wh);
+    }
+  }
+  if (VIEW !== 'water') ac.position.y = 0.0; else ac.position.y = 0.05;
+  return add(ac);
+}
+
+// ---------------------------------------------------------------- quadplane
+function airfoilWing(span, chord, mat) {
+  const s = new THREE.Shape();
+  const n = 24, t = 0.15;
+  const up = [], lo = [];
+  for (let i = 0; i <= n; i++) {
+    const x = 1 - Math.cos(i / n * Math.PI / 2 * 2) / 2 - 0.5;  // 0..1 cosine spacing
+    const xc = (1 - Math.cos(i / n * Math.PI)) / 2;
+    const yt = 5 * t * (0.2969 * Math.sqrt(xc) - 0.126 * xc - 0.3516 * xc ** 2 + 0.2843 * xc ** 3 - 0.1015 * xc ** 4);
+    const yc = 0.04 * (xc < 0.4 ? (2 * 0.4 * xc - xc * xc) / 0.16 : ((1 - 0.8) + 2 * 0.4 * xc - xc * xc) / 0.36);
+    up.push([xc, yc + yt]); lo.push([xc, yc - yt]);
+  }
+  s.moveTo(-up[0][0] * chord, up[0][1] * chord);
+  for (const [x, y] of up) s.lineTo(-x * chord, y * chord);
+  for (const [x, y] of lo.reverse()) s.lineTo(-x * chord, y * chord);
+  const g = new THREE.ExtrudeGeometry(s, {depth: span, bevelEnabled: false, steps: 1});
+  g.translate(chord * 0.3, 0, -span / 2);
+  return new THREE.Mesh(g, mat);
+}
+
+function quadplane() {
+  const ac = new THREE.Group();
+  const CY = 1.75;
+  const fus = lathe([[0, 3.6], [0.45, 3.35], [0.72, 2.8], [0.86, 1.8], [0.88, 0.4], [0.8, -1.0],
+                     [0.55, -2.4], [0.3, -3.3], [0, -3.6]], white, 0.95, 1.0);
+  fus.position.y = CY; ac.add(fus);
+  const can = mesh(new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.55), glass, 2.15, CY + 0.05, 0);
+  can.scale.set(1.15, 0.62, 0.76); can.rotation.z = -0.55; ac.add(can);
+  for (const s of [-1, 1]) ac.add(mesh(new THREE.BoxGeometry(1.4, 0.42, 0.05), glass, 0.6, CY + 0.2, s * 0.86));
+  ac.add(mesh(new THREE.BoxGeometry(1.8, 0.05, 1.0), solar, -0.1, CY + 0.82, 0));
+  for (const s of [-1, 1]) ac.add(mesh(new THREE.BoxGeometry(0.5, 0.08, 0.36), red, -1.3, CY + 0.7, s * 0.26));
+
+  // tandem wings: front low, rear high (front wing stalls first)
+  const fw = airfoilWing(16, 1.07, white); fw.position.set(1.9, CY - 0.55, 0); fw.rotation.z = 0.035; ac.add(fw);
+  const rw = airfoilWing(16, 1.07, white); rw.position.set(-2.0, CY + 0.72, 0); ac.add(rw);
+  for (const s of [-1, 1]) {                       // rear wing tip fins
+    const fin = mesh(new THREE.BoxGeometry(1.0, 1.1, 0.06), white, -2.3, CY + 1.2, s * 8.0); ac.add(fin);
+  }
+  ac.add(beam(new THREE.Vector3(-2.0, CY + 0.3, 0), new THREE.Vector3(-2.0, CY + 0.72, 0), 0.6, 0.3, white));
+
+  // booms with lift pods ahead of the front wing and behind the rear wing
+  const bz = 4.85, yB = CY + 0.45;
+  for (const s of [-1, 1]) {
+    ac.add(beam(new THREE.Vector3(5.3, yB, s * bz), new THREE.Vector3(-5.5, yB, s * bz), 0.26, 0.28, white));
+    ac.add(beam(new THREE.Vector3(1.9, CY - 0.5, s * bz), new THREE.Vector3(1.9, yB, s * bz), 0.18, 0.5, carbon));
+    ac.add(beam(new THREE.Vector3(-2.0, yB, s * bz), new THREE.Vector3(-2.0, CY + 0.74, s * bz), 0.18, 0.5, carbon));
+    for (const [x, dir, lt] of [[3.67, s, s > 0 ? navG : navR], [-3.67, -s, null]]) {
+      const pod = stackedPod(3.5, 2, dir, yB + 0.75, 0.525, 0, lt);
+      pod.position.set(x, 0, s * bz);
+      // blades locked fore-aft for cruise
+      pod.children.filter(c => c.isGroup).forEach(r => r.rotation.y = 0);
+      ac.add(pod);
+    }
+    // pusher at the rear-wing / boom junction
+    const nac = lathe([[0, 0.5], [0.22, 0.3], [0.24, -0.4], [0.12, -0.8], [0, -0.85]], white, 1, 1);
+    nac.position.set(-2.6, yB, s * bz); ac.add(nac);
+    const prop = rotor(0.85, 5, 1, 0, 18, false);
+    prop.rotation.z = Math.PI / 2;
+    prop.position.set(-3.47, yB, s * bz);
+    ac.add(prop);
+  }
+  // tricycle wheels
+  const wheels = [[2.6, 0], [-0.6, 0.9], [-0.6, -0.9]];
+  for (const [x, z] of wheels) {
+    ac.add(beam(new THREE.Vector3(x, CY - 0.6, z * 0.7), new THREE.Vector3(x, 0.32, z), 0.08, 0.08, metal));
+    const wh = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.18, 28), rubber, x, 0.3, z);
+    wh.rotation.x = Math.PI / 2; ac.add(wh);
+  }
+  return add(ac);
+}
+
+ground();
+const isQ = MODEL === 'quadplane';
+isQ ? quadplane() : primary();
+
+const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 300);
+const target = new THREE.Vector3(0, isQ ? 2.0 : 2.6, 0);
+if (VIEW === 'top') { cam.position.set(0.01, 34, 0); cam.up.set(1, 0, 0); }
+else if (VIEW === 'side') cam.position.set(0, 3.2, 30);
+else if (VIEW === 'water') cam.position.set(-12.5, 6.2, 13.5);
+else if (VIEW === 'close') cam.position.set(6, 3.5, 3.0);
+else cam.position.set(18.5, 7.0, 8.5);
+cam.lookAt(target);
+renderer.render(scene, cam);
+
+const caps = {
+  primary: ['Primary: four-seat hybrid multicopter', '8 × 7 m rotors in stacked pairs · 600 kW turbogenerator · amphibious float gear · 14.3 m footprint'],
+  quadplane: ['Efficiency alternative: tandem-wing quadplane', '16 m tandem wings · 4 stacked lift pods (blades locked for cruise) · 2 pushers · 14.3 × 16.7 m'],
+};
+const [t, s] = caps[isQ ? 'quadplane' : 'primary'];
+document.getElementById('cap').innerHTML = `<b>${t}</b>${s}<br><small>Generic conceptual render from the sizing dimensions; not an engineering model.</small>`;
+document.title = 'done';
+</script>
+</body>
+</html>

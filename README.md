@@ -4,6 +4,11 @@
 
 > ⚠️ Nothing here is flight-qualified. Do not fly passengers in anything built from this reference.
 
+![Primary design: four-seat hybrid multicopter on amphibious floats](docs/images/primary_front.png)
+
+<sub>Generic conceptual render built from the sizing dimensions; not an engineering model. More views
+(on water, top, tandem-wing alternative) in `docs/images/`; regenerate with `tools/render_images.sh`.</sub>
+
 ## Purpose
 
 This repository exists to keep a 4-seat hybrid passenger multicopter concept freely available
